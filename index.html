@@ -2300,6 +2300,47 @@ body,html{font-family:Nunito,sans-serif}
   #kt .kt-harf button.yanlis{background:#fee2e2;border-color:#ef4444}
   #kt .kt-not{font-size:.8rem;color:#6b7280;margin-top:16px}
   #kt .kt-not button{color:#2563eb;font-weight:800;background:none;border:0;padding:0;text-decoration:underline}
+
+  /* etkilesimli sablonlar */
+  #kt .kt-yon{font-size:.85rem;margin:8px 0 6px;color:#374151}
+  #kt .kt-es{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+  #kt .kt-es>div{display:flex;flex-direction:column;gap:6px}
+  #kt .kt-es button,#kt .kt-secim button,#kt .kt-durak-sik button{border:2px solid #e5e7eb;background:#fff;border-radius:10px;padding:8px 10px;font-weight:800;font-size:.85rem;text-align:left;color:#1f2937}
+  #kt .kt-es button.secili,#kt .kt-secim button.secili{border-color:var(--renk);background:#f5f3ff}
+  #kt .kt-es button.dogru,#kt .kt-durak-sik button.dogru{border-color:var(--ok);background:#dcfce7;color:#166534}
+  #kt .kt-es button.yanlis,#kt .kt-durak-sik button.yanlis{animation:kt-titre .3s;border-color:#ef4444}
+  #kt .kt-harita svg{width:100%;max-width:640px;display:block;border-radius:12px;background:#bbf7d0}
+  #kt .kt-durak{cursor:pointer}
+  #kt .kt-durak circle{fill:#fff;stroke:var(--renk);stroke-width:4;transition:.2s}
+  #kt .kt-durak text{font:900 15px Nunito,sans-serif;fill:#4c1d95;pointer-events:none}
+  #kt .kt-durak text.ad{font-size:13px;fill:#1f2937;paint-order:stroke;stroke:#fff;stroke-width:4px}
+  #kt .kt-durak:hover circle,#kt .kt-durak.aktif circle{fill:#ede9fe;r:20}
+  #kt .kt-durak.tamam circle{fill:var(--ok);stroke:#166534}
+  #kt .kt-durak.tamam text{fill:#fff}
+  #kt .kt-durak.tamam text.ad{fill:#166534}
+  #kt .kt-harita-panel{margin-top:8px;background:#fff;border-radius:10px;padding:10px 12px;font-size:.88rem;max-width:640px;min-height:44px}
+  #kt .kt-alinti{font-style:italic;color:#4b5563;border-left:3px solid var(--renk);padding-left:8px}
+  #kt .kt-durak-sik{display:flex;flex-wrap:wrap;gap:6px}
+  #kt .kt-sahne{margin-top:8px;background:#1e1b4b;color:#e0e7ff;border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.5}
+  #kt .kt-secim{display:flex;flex-direction:column;gap:6px}
+  #kt .kt-secim-sonuc{margin-top:8px;border-radius:10px;padding:10px 12px;font-size:.88rem;font-weight:700}
+  #kt .kt-secim-sonuc.iyi{background:#dcfce7;color:#166534}
+  #kt .kt-secim-sonuc.dur{background:#fef3c7;color:#92400e}
+  #kt .kt-sim{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  #kt .kt-ay{width:150px;height:150px;flex-shrink:0}
+  #kt .kt-sim-sag{flex:1;min-width:180px}
+  #kt .kt-sim-ad{font-weight:900;font-size:1.15rem;color:#111827}
+  #kt .kt-sim-gun{font-size:.8rem;color:#6b7280;font-weight:800}
+  #kt .kt-sim input[type=range]{width:100%;margin:8px 0;accent-color:#7c3aed}
+  #kt .kt-gorev{list-style:none;margin:0;padding:0;font-size:.85rem;font-weight:800;color:#6b7280}
+  #kt .kt-gorev li.tamam{color:var(--ok)}
+  #kt .kt-oynatici{display:block;width:100%;max-width:560px;aspect-ratio:16/9;margin-top:8px;border-radius:12px;background:#111}
+  #kt .kt-video-alt{font-size:.78rem;font-weight:800;color:#6b7280;margin-top:4px}
+  /* demo ipucu */
+  #kt .ipucu,#kt-modal .ipucu{border-color:#22c55e !important;border-style:dashed !important;position:relative}
+  #kt-modal .kt-sik.ipucu::after,#kt .kt-durak-sik .ipucu::after,#kt .kt-secim .ipucu::after{content:"✓ doğru cevap";margin-left:8px;font-size:.68rem;font-weight:900;color:#fff;background:#22c55e;border-radius:999px;padding:1px 7px;white-space:nowrap}
+  #kt .kt-es-no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ede9fe;color:#6d28d9;font-size:.7rem;font-weight:900;margin-right:6px}
+  #kt-modal .kt-demo-dugme{display:block;margin:-8px 0 10px auto;border:0;background:#f0fdf4;color:#166534;font-weight:800;font-size:.75rem;border-radius:999px;padding:4px 10px}
   /* ogretmen */
   #kt .kt-ogr-serit{background:#1f2937;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:.85rem;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   #kt .kt-ogr-serit span{background:#e6007e;border-radius:999px;padding:2px 10px;font-size:.72rem}
@@ -2354,8 +2395,11 @@ body,html{font-family:Nunito,sans-serif}
     dijital: {ad: "Dijital", renk: "var(--dij)"},
   };
   const ESIK = 0.7;
+  // Prototip demo: dogru cevaplari isaretle (kitabi okumamis inceleyici icin). Varsayilan acik.
+  let DEMO = true; try { DEMO = localStorage.getItem("kt-demo") !== "0"; } catch (e) {}
+  const ipucu = dogru => DEMO && dogru ? " ipucu" : "";
   const KATEGORI = [
-    ["dijital", "Dijital Kitaplar", "Kitabı Derslig'de oku. Okuma bitince sorular, sonuç ve zenginleştirme içerikleri aynı akışta gelir."],
+    ["dijital", "Dijital Kitaplar", "Kitabı Derslig'de oku. Okuma bitince sorular, sonuç ve etkinlikler aynı akışta gelir."],
     ["zengin", "Zenginleştirilmiş Kitaplar", "Okulunun anlaşmalı yayınevinden. Kitap bölümlere ayrılır; bölümün sorularını doğru cevaplayınca o bölümün video, bilgi kartı ve etkinliği açılır, en sonda genel değerlendirme gelir."],
     ["standart", "Standart Kitaplar", "Kitap elinde ya da kütüphanende. Okuyunca değerlendirme sorularını çöz; %70 ve üzeri doğruyla kitap “Okundu” olur."],
     ["sesli", "Sesli Kitaplar", "Derslig'in sesli kitap arşivi. Dinle, hayal et."],
@@ -2418,12 +2462,26 @@ body,html{font-family:Nunito,sans-serif}
          {s: "Tosbi nehir kıyısında kiminle tanıştı?", c: ["Leylek Lale", "Balık Pul", "Kurbağa Vırak", "Kunduz Kemal"], d: 2},
          {s: "Tosbi nehri nasıl geçti?", c: ["Yüzerek", "Köprüden", "Bir kayıkla", "Kocaman bir nilüfer yaprağının üstünde"], d: 3},
          {s: "\"Kıyı\" kelimesi ne demektir?", c: ["Suyun kenarındaki kara", "Suyun en derin yeri", "Bir tür balık", "Yağmurlu hava"], d: 0}],
-        zen: {tur: "Video", ad: "Nehirler denize nasıl ulaşır?", icerik: {video: "2:40"}}},
+        zen: [{tur: "Eşleştirme", ad: "Kelimeleri anlamlarıyla eşleştir", icerik: {eslestir: [
+          ["Kıyı", "Suyun kenarındaki kara"], ["Akıntı", "Suyun bir yöne doğru akması"],
+          ["Nilüfer", "Suda yetişen, yaprakları geniş bir bitki"], ["Kararlı", "Vazgeçmeyen, azimli"]]}},
+          {tur: "Video", ad: "Nehirler denize nasıl ulaşır?", icerik: {video: "0:33", src: "v/3796fb717648aecd.mp4", poster: "v/58a6e7ad234fa86c.jpg"}}]},
        {ad: "Denize Kavuşma", sayfalar: "29-40", sorular: [
          {s: "Tosbi denize vardığında ne gördü?", c: ["Bir gemi", "Kumsalda yumurtlayan kaplumbağaları", "Fırtına", "Boş bir sahil"], d: 1},
          {s: "Tosbi ailesini nasıl tanıdı?", c: ["Seslerinden", "İsimlerinden", "Kabuklarındaki aynı desenden", "Tanıyamadı"], d: 2},
          {s: "Tosbi yolculuğun sonunda nasıl hissetti?", c: ["Mutlu ve gururlu", "Pişman", "Kızgın", "Korkmuş"], d: 0}],
-        zen: {tur: "Etkinlik", ad: "Tosbi'nin rotasını sırala", icerik: {sirala: ["Bahçe", "Çayır", "Nehir", "Kumsal", "Deniz"]}}},
+        zen: [{tur: "Etkileşimli Harita", ad: "Tosbi'nin rotasında gezin", icerik: {harita: [
+          {ad: "Bahçe", x: 70, y: 200, alinti: "Tosbi her sabah bahçe duvarının dibinde güneşlenir, uzaklardan gelen tuzlu rüzgârı koklardı.",
+           soru: {s: "Tosbi neyin kokusunu alıyordu?", c: ["Tuzlu deniz rüzgârının", "Çiçeklerin", "Taze ekmeğin"], d: 0}},
+          {ad: "Çayır", x: 190, y: 105, alinti: "Çayırdaki otlar Tosbi'nin başından yüksekti; yolunu güneşe bakarak buldu.",
+           soru: {s: "Tosbi yönünü nasıl buldu?", c: ["Haritaya bakarak", "Güneşe bakarak", "Kuşlara sorarak"], d: 1}},
+          {ad: "Nehir", x: 330, y: 170, alinti: "Vırak, “Şu nilüfer yaprağına bin, akıntı seni karşıya götürür!” dedi.",
+           soru: {s: "Nehri geçmenin yolunu kim gösterdi?", c: ["Leylek Lale", "Kurbağa Vırak", "Balık Pul"], d: 1}},
+          {ad: "Kumsal", x: 450, y: 120, alinti: "Kumsalda minik ayak izleri denize doğru uzanıyordu.",
+           soru: {s: "Ayak izleri nereye uzanıyordu?", c: ["Ormana", "Bahçeye", "Denize"], d: 2}},
+          {ad: "Deniz", x: 548, y: 55, alinti: "Dalgaların arasından aynı desenli kabuklar ona doğru yüzdü: ailesi!",
+           soru: {s: "Tosbi ailesini neden tanıdı?", c: ["Aynı desenli kabuklarından", "Seslerinden", "Renklerinden"], d: 0}}]}},
+          {tur: "Etkinlik", ad: "Tosbi'nin rotasını sırala", icerik: {sirala: ["Bahçe", "Çayır", "Nehir", "Kumsal", "Deniz"]}}]},
      ],
      final: [
        {s: "Hikâyede yerler hangi sırayla geçer?", c: ["Deniz → nehir → bahçe", "Bahçe → nehir → deniz", "Nehir → bahçe → deniz", "Bahçe → deniz → nehir"], d: 1},
@@ -2448,12 +2506,15 @@ body,html{font-family:Nunito,sans-serif}
          {s: "Ormanda Ece'ye kim yol gösterdi?", c: ["Tilki Kurnaz", "Sincap Fındık", "Ayı Bal", "Baykuş Bilge"], d: 3},
          {s: "Bilge, harfleri geri vermek için ne istedi?", c: ["Bir sepet elma", "Bir bilmecenin çözülmesini", "Şarkı söylenmesini", "Ormanın temizlenmesini"], d: 1},
          {s: "\"Bilmece\" ne demektir?", c: ["Bir tür ağaç", "Uzun bir masal", "İpuçlarından tahmin edilerek çözülen soru", "Yanlış cevap"], d: 2}],
-        zen: {tur: "Etkinlik", ad: "Eksik harfi bul", icerik: {harf: [["K_TAP", "İ", ["A", "İ", "U"]], ["OR_AN", "M", ["M", "N", "T"]], ["B_YKUŞ", "A", ["E", "O", "A"]]]}}},
+        zen: [{tur: "Etkinlik", ad: "Eksik harfi bul", icerik: {harf: [["K_TAP", "İ", ["A", "İ", "U"]], ["OR_AN", "M", ["M", "N", "T"]], ["B_YKUŞ", "A", ["E", "O", "A"]]]}},
+          {tur: "Eşleştirme", ad: "Kelime avı", icerik: {eslestir: [
+            ["Bilmece", "İpuçlarından tahmin edilerek çözülen soru"], ["Bilge", "Çok bilgili ve akıllı"],
+            ["Ünlü harf", "Sesli harf: a, e, ı, i, o, ö, u, ü"], ["Kaybolmak", "Bulunamaz hâle gelmek"]]}}]},
        {ad: "Harflerin Dönüşü", sayfalar: "33-48", sorular: [
          {s: "Harfler kitaba nasıl geri döndü?", c: ["Rüzgâr getirdi", "Ece kelimeleri yüksek sesle okuyunca", "Baykuş taşıdı", "Kendiliğinden"], d: 1},
          {s: "Ece sonunda neyi anladı?", c: ["Ormanın korkunç olduğunu", "Kitapların sıkıcı olduğunu", "Baykuşların konuşamadığını", "Okumanın harfleri yaşattığını"], d: 3},
          {s: "Hikâye nerede biter?", c: ["Ece'nin odasında", "Ormanda", "Okulda", "Kütüphanede"], d: 0}],
-        zen: {tur: "Sesli Anlatım", ad: "Yazarın sesinden: Harfler neden kaçar?", icerik: {video: "3:15"}}},
+        zen: {tur: "Sesli Anlatım", ad: "Yazarın sesinden: Harfler neden kaçar?", icerik: {video: "0:43", src: "v/d9f0c27901425b8e.mp4", poster: "v/b9f8f55ac7909a4e.jpg"}}},
      ],
      final: [
        {s: "Olaylar hangi sırayla gerçekleşir?", c: ["Bilmece çözülür → harfler kaybolur → harfler döner", "Harfler kaybolur → bilmece çözülür → harfler döner", "Harfler döner → harfler kaybolur → bilmece çözülür", "Harfler kaybolur → harfler döner → bilmece çözülür"], d: 1},
@@ -2484,7 +2545,7 @@ body,html{font-family:Nunito,sans-serif}
          "Bitkilerin büyümek için suya, ışığa, havaya ve toprağa ihtiyacı vardır.",
          "Yapraklar güneş ışığını kullanarak bitkinin besinini üretir.",
          "Fazla su da bitkiye zarar verebilir; kökler çürüyebilir."]}},
-       {tur: "Video", ad: "Bir tohumun büyüme yolculuğu", icerik: {video: "2:05"}},
+       {tur: "Video", ad: "Bir tohumun büyüme yolculuğu", icerik: {video: "0:35", src: "v/d96c2dcb10870e69.mp4", poster: "v/2152c464d495a2e6.jpg"}},
      ]},
     {id: "sincap", tip: "dijital", kapak: "kirmizi-semsiyeli-sincap.webp", ad: "Kırmızı Şemsiyeli Sincap", yazar: "Ayla Gündüz",
      yayinevi: "Anlaşmalı yayınevi", sayfa: 26, sinif: "2-3. Sınıf", tur: "Hikâye",
@@ -2512,7 +2573,17 @@ body,html{font-family:Nunito,sans-serif}
          {s: "Fırtınalı gecede ne oldu?", c: ["Ada sular altında kaldı", "Fenerin ışığı söndü", "Rıza Dede kayboldu", "Bir balina kıyıya vurdu"], d: 1},
          {s: "Rıza Dede neden fenere çıkamadı?", c: ["Ayağı burkulduğu için", "Uyuduğu için", "Kapı kilitli olduğu için", "Adada olmadığı için"], d: 0},
          {s: "\"Cesaret\" kelimesinin anlamı nedir?", c: ["Yorgunluk", "Korkusuzca davranabilme gücü", "Telaş", "Üzüntü"], d: 1}],
-        zen: {tur: "Video", ad: "Fırtına nasıl oluşur?", icerik: {video: "2:30"}}},
+        zen: [{tur: "Seçimli Hikâye", ad: "Sen Arda olsaydın?", icerik: {secim: {
+          sahne: "Fırtına uğulduyor, fenerin ışığı söndü. Rıza Dede ayağını burktu, merdivenleri çıkamıyor. Uzakta, dalgaların arasında küçük bir teknenin ışığı görünüyor.",
+          soru: "Sen Arda olsaydın ne yapardın?",
+          secenekler: [
+            {m: "Rıza Dede'ye yedek lambanın yerini sorar, dikkatle fenere çıkarım.", iyi: true,
+             s: "Rıza Dede tarifi verir, sen de merdivenleri tek tek, tutunarak çıkarsın. Kitapta Arda da tam olarak bunu yapıyor: sakin kalıp büyüğünden yol tarifi alıyor."},
+            {m: "Korkup odama saklanırım.", iyi: false,
+             s: "Korkmak çok doğal. Ama ışık yanmazsa tekne kayalıklara yaklaşabilir. Korkuyla birlikte yapabileceğin küçük bir adım var mı?"},
+            {m: "Köye koşup yardım çağırırım.", iyi: false,
+             s: "Yardım istemek akıllıca! Ama köy uzak ve fırtına çok güçlü; tekne o kadar bekleyebilir mi? Arda yakındaki birinden yardım alıyor."}]}}},
+          {tur: "Video", ad: "Fırtına nasıl oluşur?", icerik: {video: "0:38", src: "v/612f0dc276cad253.mp4", poster: "v/4a4d78249dd5dfd2.jpg"}}]},
        {ad: "Işığın Sırrı", sayfalar: "31-44", sorular: [
          {s: "Arda feneri nasıl yeniden yaktı?", c: ["Bir el feneriyle", "Ateş yakarak", "Rıza Dede'nin tarif ettiği yedek lambayı takarak", "Elektrikçi çağırarak"], d: 2},
          {s: "Fenerin ışığı yanınca ne oldu?", c: ["Bir balıkçı teknesi limana güvenle ulaştı", "Fırtına hemen durdu", "Ada karardı", "Gemi kayalara çarptı"], d: 0},
@@ -2534,11 +2605,12 @@ body,html{font-family:Nunito,sans-serif}
          {s: "Ela'nın en sevdiği şey neydi?", c: ["Futbol oynamak", "Gökyüzünü izlemek", "Resim yapmak", "Yüzmek"], d: 1},
          {s: "Ela'nın roketi ne renkti?", c: ["Mavi", "Kırmızı", "Turuncu", "Yeşil"], d: 2},
          {s: "Ela yolculuğa ne zaman çıktı?", c: ["Okul gezisinde", "Rüyasında", "Doğum gününde", "Yaz tatilinde"], d: 1}],
-        zen: {tur: "Bilgi Kartı", ad: "Ay hakkında 4 bilgi", icerik: {liste: [
+        zen: [{tur: "Bilgi Kartı", ad: "Ay hakkında 4 bilgi", icerik: {liste: [
           "Ay, Dünya'nın tek doğal uydusudur.",
           "Ay kendi ışığını üretmez; Güneş'ten aldığı ışığı yansıtır.",
           "Ay'da hava olmadığı için ses yayılmaz.",
-          "İnsanlar Ay'a ilk kez 1969'da ayak bastı."]}}},
+          "İnsanlar Ay'a ilk kez 1969'da ayak bastı."]}},
+          {tur: "Mini Simülasyon", ad: "Ay'ın evreleri", icerik: {ay: ["İlk Dördün", "Dolunay", "Son Dördün"]}}]},
        {ad: "Ay'a Yolculuk", sayfalar: "14-27", sorular: [
          {s: "Ela Ay'da neden zıplayarak yürüdü?", c: ["Ay'da yer çekimi az olduğu için", "Ayakkabıları yaylı olduğu için", "Oyun oynadığı için", "Yer çok sıcak olduğu için"], d: 0},
          {s: "Ela Ay'dan bakınca Dünya'yı nasıl gördü?", c: ["Simsiyah", "Mavi ve beyaz bir bilye gibi", "Kırmızı", "Hiç göremedi"], d: 1},
@@ -2548,7 +2620,7 @@ body,html{font-family:Nunito,sans-serif}
          {s: "Ela Dünya'ya dönünce ne yapmaya karar verdi?", c: ["Bir daha uzaya gitmemeye", "Doğayı korumaya", "Roketini satmaya", "Astronot olmayı bırakmaya"], d: 1},
          {s: "Ela'nın uyandığında elinde ne vardı?", c: ["Bir Ay taşı resmi", "Bir yıldız", "Roket oyuncağı", "Hiçbir şey"], d: 0},
          {s: "Hikâyede hangi duygu en çok öne çıkar?", c: ["Korku", "Kıskançlık", "Merak", "Öfke"], d: 2}],
-        zen: {tur: "Sesli Anlatım", ad: "Bir astronotun günü", icerik: {video: "3:00"}}},
+        zen: {tur: "Sesli Anlatım", ad: "Bir astronotun günü", icerik: {video: "0:39", src: "v/5f8496b7b0ceb629.mp4", poster: "v/bd547791ab30f21f.jpg"}}},
      ],
      final: [
        {s: "Ela'nın yolculuğu hangi sırayla geçer?", c: ["Ay → roket → Dünya", "Roket → Ay → Dünya'ya dönüş", "Dünya'ya dönüş → Ay → roket", "Roket → Dünya → Ay"], d: 1},
@@ -2695,6 +2767,8 @@ body,html{font-family:Nunito,sans-serif}
   function zenIcerik(k, z, anahtar) {
     const c = z.icerik;
     if (c.liste) return `<ul>${c.liste.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    if (c.video && c.src) return `<video class="kt-oynatici" controls preload="none" playsinline poster="${c.poster}" src="${c.src}" aria-label="${esc(z.ad)}"></video>
+      <div class="kt-video-alt">▶ ${esc(z.ad)} · ${c.video}</div>`;
     if (c.video) return `<div class="kt-video" data-video="${esc(z.ad)}"><span>${esc(z.ad)} · ${c.video}</span></div>`;
     if (c.sirala) {
       const st = (oku()[k.id] || {}).zen || {};
@@ -2702,16 +2776,90 @@ body,html{font-family:Nunito,sans-serif}
       const karisik = [...c.sirala].sort((a, b) => (a.length * 7 + a.charCodeAt(0)) % 5 - (b.length * 7 + b.charCodeAt(0)) % 5);
       return `<div style="font-size:.85rem;margin-top:6px">${esc(c.yonerge || "Yerlere Tosbi'nin geçtiği sırayla dokun.")}</div>
         <div class="kt-sirala" data-sirala="${anahtar}" data-kitap="${k.id}" data-dogru="${esc(c.sirala.join("|"))}" data-adim="${bitti ? c.sirala.length : 0}">
-        ${karisik.map(x => `<button class="${bitti ? "yapildi" : ""}">${esc(x)}</button>`).join("")}</div>
+        ${karisik.map(x => `<button class="${bitti ? "yapildi" : ""}" data-ad="${esc(x)}">${DEMO ? `<span class="kt-es-no">${c.sirala.indexOf(x) + 1}</span>` : ""}${esc(x)}</button>`).join("")}</div>
         <div class="kt-etk-sonuc">${bitti ? "Harika! Doğru sıraladın." : ""}</div>`;
     }
     if (c.harf) return `<div style="font-size:.85rem;margin-top:6px">Kelimedeki eksik harfi seç.</div>` + c.harf.map(([kel, dogru, sec]) =>
-      `<div class="kt-harf" data-harf="${dogru}"><span style="min-width:80px;letter-spacing:.12em">${kel}</span>${sec.map(h => `<button>${h}</button>`).join("")}</div>`).join("");
+      `<div class="kt-harf" data-harf="${dogru}"><span style="min-width:80px;letter-spacing:.12em">${kel}</span>${sec.map(h => `<button class="${ipucu(h === dogru).trim()}">${h}</button>`).join("")}</div>`).join("");
+    const id = k.id + ":" + anahtar;
+    ETK[id] = {k, c, anahtar};
+    const bitti = ((oku()[k.id] || {}).zen || {})[anahtar];
+    const rozet = `<div class="kt-etk-sonuc" data-etk-sonuc="${id}">${bitti ? "✓ Tamamlandı" : ""}</div>`;
+    if (c.eslestir) {
+      const sag = c.eslestir.map((p, i) => i).sort((a, b) => ((a * 7 + 3) % 5) - ((b * 7 + 3) % 5));
+      return `<div class="kt-yon">Önce bir kelimeye, sonra onun anlamına dokun.</div>
+        <div class="kt-es" data-etk="${id}" data-tamam="0">
+          <div>${c.eslestir.map(([kel], i) => `<button data-es-sol="${i}">${DEMO ? `<span class="kt-es-no">${i + 1}</span>` : ""}${esc(kel)}</button>`).join("")}</div>
+          <div>${sag.map(i => `<button data-es-sag="${i}">${DEMO ? `<span class="kt-es-no">${i + 1}</span>` : ""}${esc(c.eslestir[i][1])}</button>`).join("")}</div>
+        </div>${rozet}`;
+    }
+    if (c.harita) {
+      const D = c.harita;
+      return `<div class="kt-yon">Haritadaki duraklara dokun; alıntıyı oku ve soruyu cevapla. Doğru cevapladığın durak yeşile döner.</div>
+        <div class="kt-harita" data-etk="${id}">
+        <svg viewBox="0 0 600 260" role="img" aria-label="${esc(z.ad)}">
+          <rect width="600" height="260" fill="#bbf7d0"/>
+          <path d="M0 0H260V260H0Z" fill="#86efac"/>
+          <path d="M290 0C330 60 270 120 320 170S300 240 330 260H370C340 230 360 190 350 160S380 70 340 0Z" fill="#60a5fa"/>
+          <path d="M420 0H600V260H420C470 200 400 120 450 60Z" fill="#fde68a"/>
+          <path d="M500 0H600V260H540C560 200 500 120 530 60Z" fill="#3b82f6"/>
+          <polyline points="${D.map(d => d.x + "," + d.y).join(" ")}" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+          ${D.map((d, i) => `<g class="kt-durak" data-durak="${i}" tabindex="0" role="button" aria-label="${esc(d.ad)}">
+            <circle cx="${d.x}" cy="${d.y}" r="17"/><text x="${d.x}" y="${d.y + 5}" text-anchor="middle">${i + 1}</text>
+            <text class="ad" x="${d.x}" y="${d.y + 36}" text-anchor="middle">${esc(d.ad)}</text></g>`).join("")}
+        </svg>
+        <div class="kt-harita-panel">Bir durağa dokun.</div></div>${rozet}`;
+    }
+    if (c.secim) {
+      const s = c.secim;
+      return `<div class="kt-sahne">${esc(s.sahne)}</div>
+        <div class="kt-yon" style="font-weight:900;color:#111827">${esc(s.soru)}</div>
+        <div class="kt-secim" data-etk="${id}">${s.secenekler.map((o, j) => `<button class="${ipucu(o.iyi).trim()}" data-sec="${j}">${esc(o.m)}</button>`).join("")}</div>
+        <div class="kt-secim-sonuc" hidden></div>${rozet}`;
+    }
+    if (c.ay) {
+      return `<div class="kt-yon">Kaydırıcıyla günleri ilerlet, Ay'ın şeklinin nasıl değiştiğini izle. Aşağıdaki evreleri bul!</div>
+        <div class="kt-sim" data-etk="${id}">
+          <svg viewBox="0 0 120 120" class="kt-ay"><rect width="120" height="120" rx="14" fill="#1e1b4b"/>
+            <circle cx="60" cy="60" r="44" fill="#334155"/><path class="isik" fill="#fde68a"/></svg>
+          <div class="kt-sim-sag">
+            <div class="kt-sim-ad">Yeni Ay</div><div class="kt-sim-gun">0. gün</div>
+            <input type="range" min="0" max="29" value="0" data-sim="${id}" aria-label="Gün">
+            <ul class="kt-gorev">${c.ay.map(g => `<li data-gorev="${esc(g)}">☐ ${esc(g)}</li>`).join("")}</ul>
+          </div></div>${rozet}`;
+    }
     return "";
+  }
+  const ETK = {};
+  function etkBitti(id, mesaj) {
+    const e = ETK[id]; if (!e) return;
+    guncelle(e.k.id, s => { s.zen = s.zen || {}; s.zen[e.anahtar] = true; });
+    const r = document.querySelector(`[data-etk-sonuc="${id}"]`); if (r) r.textContent = "✓ " + mesaj;
+  }
+  function ayEvresi(gun) {
+    if (gun <= 1 || gun >= 29) return "Yeni Ay";
+    if (gun <= 6) return "Hilal";
+    if (gun <= 8) return "İlk Dördün";
+    if (gun <= 13) return "Şişkin Ay";
+    if (gun <= 16) return "Dolunay";
+    if (gun <= 21) return "Şişkin Ay";
+    if (gun <= 23) return "Son Dördün";
+    return "Hilal";
+  }
+  function ayCiz(kok, gun) {
+    const p = gun / 29.5, r = 44, cx = 60, cy = 60, k = Math.cos(2 * Math.PI * p), rx = Math.abs(k) * r;
+    const buyuyen = p <= 0.5;
+    const d = gun <= 0 || gun >= 29.5 ? "" :
+      `M${cx} ${cy - r}A${r} ${r} 0 0 ${buyuyen ? 1 : 0} ${cx} ${cy + r}A${rx} ${r} 0 0 ${buyuyen ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0)} ${cx} ${cy - r}Z`;
+    kok.querySelector(".isik").setAttribute("d", d);
+    const ad = ayEvresi(gun);
+    kok.querySelector(".kt-sim-ad").textContent = ad + (ad === "Hilal" ? (buyuyen ? " (büyüyen)" : " (küçülen)") : "");
+    kok.querySelector(".kt-sim-gun").textContent = gun + ". gün";
+    return ad;
   }
   function zenKutu(k, z, acik, anahtar, kilitYazi) {
     return `<div class="kt-zen ${acik ? "" : "kilitli"}" style="--renk:${TIP[k.tip].renk}">
-      <div class="kt-zen-bas">${acik ? "✨" : "🔒"} Zenginleştirme · ${esc(z.tur)}: ${esc(z.ad)}</div>
+      <div class="kt-zen-bas">${acik ? "✨" : "🔒"} ${esc(z.tur)}: ${esc(z.ad)}</div>
       ${acik ? zenIcerik(k, z, anahtar) : `<div style="font-size:.8rem;font-weight:700;margin-top:4px">${kilitYazi}</div>`}</div>`;
   }
   function detay(id) {
@@ -2729,7 +2877,7 @@ body,html{font-family:Nunito,sans-serif}
       const b = st.bolum || k.bolumler.map(() => false);
       const hepsi = b.every(Boolean);
       akis = `<div class="kt-kutu" style="--renk:${TIP[k.tip].renk}"><h3>Bölümler</h3>
-        <div style="font-size:.85rem;color:#4b5563">Her bölümü okuduktan sonra sorularını çöz. Tüm sorular doğru olunca o bölümün zenginleştirme içeriği açılır ve sıradaki bölüme geçersin.</div>
+        <div style="font-size:.85rem;color:#4b5563">Her bölümü okuduktan sonra sorularını çöz. Tüm sorular doğru olunca o bölümün video ve etkinlikleri açılır ve sıradaki bölüme geçersin.</div>
         ${k.bolumler.map((bo, i) => {
           const tamam = b[i], acik = !tamam && (i === 0 || b[i - 1]);
           return `<div class="kt-adim ${tamam ? "tamam" : acik ? "acik" : ""}"><div class="kt-no">${tamam ? "✓" : i + 1}</div><div class="kt-govde">
@@ -2737,7 +2885,7 @@ body,html{font-family:Nunito,sans-serif}
             <div class="kt-alt">Sayfa ${bo.sayfalar} · ${bo.sorular.length} soru ${tamam ? "· tamamlandı" : ""}</div>
             ${acik ? `<button class="btn btn-secondary btn-sm" data-sinav="bolum" data-i="${i}">Bölüm Sorularını Çöz</button>` :
               tamam ? "" : `<div class="kt-kilit">🔒 Önce ${i}. bölümü tamamla</div>`}
-            ${zenKutu(k, bo.zen, tamam, "b" + i, "Bu bölümün sorularını doğru cevaplayınca açılır.")}
+            ${[].concat(bo.zen).map((z, j) => zenKutu(k, z, tamam, "b" + i + (j ? "-" + j : ""), "Bu bölümün sorularını doğru cevaplayınca açılır.")).join("")}
           </div></div>`;
         }).join("")}
         <div class="kt-adim ${st.okundu ? "tamam" : hepsi ? "acik" : ""}"><div class="kt-no">${st.okundu ? "✓" : "★"}</div><div class="kt-govde">
@@ -2847,9 +2995,10 @@ body,html{font-family:Nunito,sans-serif}
     const q = sv.sorular[sv.i], n = sv.sorular.length;
     pencere(`<div class="kt-m-bas"><div><small>${esc(sv.ust)}</small><h4>${esc(sv.baslik)}</h4></div><button class="kt-kapat" data-m="kapat" aria-label="Kapat">×</button></div>
       <div class="kt-ilerle"><i style="width:${100 * sv.i / n}%"></i></div>
+      <button class="kt-demo-dugme" data-demo>${DEMO ? "🙈 Doğru cevapları gizle" : "💡 Doğru cevapları göster"}</button>
       <div style="font-size:.8rem;font-weight:800;color:#6b7280;margin-bottom:4px">Soru ${sv.i + 1} / ${n}</div>
       <div class="kt-soru">${esc(q.s)}</div>
-      ${q.c.map((c, j) => `<button class="kt-sik ${sv.cev[sv.i] === j ? "secili" : ""}" data-sik="${j}">${"ABCD"[j]}) ${esc(c)}</button>`).join("")}
+      ${q.c.map((c, j) => `<button class="kt-sik ${sv.cev[sv.i] === j ? "secili" : ""}${ipucu(j === q.d)}" data-sik="${j}">${"ABCD"[j]}) ${esc(c)}</button>`).join("")}
       <div class="kt-m-alt">${sv.i ? `<button class="btn btn-gray btn-sm" data-m="geri">Önceki</button>` : ""}
         <button class="btn btn-secondary btn-sm" data-m="ileri" ${sv.cev[sv.i] === undefined ? "disabled" : ""}>${sv.i === n - 1 ? "Bitir" : "Sonraki"}</button></div>`);
   }
@@ -2863,7 +3012,7 @@ body,html{font-family:Nunito,sans-serif}
     pencere(`<div class="kt-m-bas"><div><small>${esc(sv.ust)}</small><h4>${esc(sv.baslik)}</h4></div><button class="kt-kapat" data-m="kapat" aria-label="Kapat">×</button></div>
       <div class="kt-halka" style="background:conic-gradient(${renk} ${yuzde * 3.6}deg,#e5e7eb 0)"><div>%${yuzde}</div></div>
       <div class="kt-sonuc-bas">${gecti ? sv.basari : "Az kaldı!"}</div>
-      <div class="kt-sonuc-alt">${dogru}/${n} doğru. ${gecti ? sv.basariAlt : sv.tam ? "Zenginleştirmeyi açmak için bölümün tüm sorularını doğru cevaplamalısın." : `Kitabın “Okundu” olması için en az %${ESIK * 100} gerekiyor.`}</div>
+      <div class="kt-sonuc-alt">${dogru}/${n} doğru. ${gecti ? sv.basariAlt : sv.tam ? "Bölümün video ve etkinliklerini açmak için tüm soruları doğru cevaplamalısın." : `Kitabın “Okundu” olması için en az %${ESIK * 100} gerekiyor.`}</div>
       ${!gecti && yanlis.length ? `<div class="kt-yanlislar">Gözden geçir: ${yanlis.map(x => x + ". soru").join(", ")}</div>` : ""}
       <div class="kt-m-alt" style="justify-content:center">${gecti ? "" : `<button class="btn btn-gray btn-sm" data-m="tekrar">Tekrar Dene</button>`}
         <button class="btn btn-secondary btn-sm" data-m="kapat">${gecti ? "Devam" : "Kitaba Dön"}</button></div>`);
@@ -2877,7 +3026,7 @@ body,html{font-family:Nunito,sans-serif}
       basari: "Tebrikler, kitap okundu!", basariAlt: "Kitabın “Okundu” olarak işaretlendi ve öğretmenine iletildi.",
       bitti: (g, y) => guncelle(k.id, s => { s.deneme = true; s.sonPuan = y; if (g) { s.okundu = true; s.puan = Math.max(y, s.puan || 0); s.tarih = bugun(); } })});
     if (tur === "bolum") { const bo = k.bolumler[i]; sinavAc({ust: k.ad, baslik: `${i + 1}. Bölüm: ${bo.ad}`, sorular: bo.sorular, tam: true,
-      basari: "Bölüm tamam!", basariAlt: `“${bo.zen.ad}” içeriği açıldı.${i < k.bolumler.length - 1 ? " Sıradaki bölüme geçebilirsin." : " Şimdi genel değerlendirme seni bekliyor."}`,
+      basari: "Bölüm tamam!", basariAlt: `${[].concat(bo.zen).map(z => "“" + z.ad + "”").join(" ve ")} açıldı.${i < k.bolumler.length - 1 ? " Sıradaki bölüme geçebilirsin." : " Şimdi genel değerlendirme seni bekliyor."}`,
       bitti: g => { if (g) guncelle(k.id, s => { s.bolum = s.bolum || k.bolumler.map(() => false); s.bolum[i] = true; }); }}); }
     if (tur === "final") sinavAc({ust: k.ad, baslik: "Genel Değerlendirme", sorular: k.final,
       basari: "Tebrikler, kitap okundu!", basariAlt: "Tüm bölümleri ve genel değerlendirmeyi tamamladın. Öğretmenin görebilir.",
@@ -2886,24 +3035,26 @@ body,html{font-family:Nunito,sans-serif}
 
   // ---------- olaylar ----------
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-git],[data-filtre],[data-sinav],[data-m],[data-sik],[data-video],.kt-sirala button,.kt-harf button,[data-sifirla],[data-okuyucu-yok]");
+    const t = e.target.closest("[data-git],[data-filtre],[data-sinav],[data-m],[data-sik],[data-video],.kt-sirala button,.kt-harf button,[data-sifirla],[data-okuyucu-yok],[data-demo],[data-demo-sayfa]");
     if (!t || !(t.closest("#kt") || t.closest("#kt-modal"))) return;
     if (t.dataset.git) { e.preventDefault(); git(t.dataset.git); return; }
     if (t.dataset.okuyucuYok !== undefined) { e.preventDefault(); bildir("Prototipte dijital okuyucu yalnız 3D Gözlüklü Horoz ZO için hazır."); return; }
     if (t.dataset.filtre) { filtre = t.dataset.filtre; liste(); return; }
     if (t.dataset.sinav) { sinavBaslat(t.dataset.sinav, +t.dataset.i); return; }
     if (t.dataset.sik !== undefined) { sv.cev[sv.i] = +t.dataset.sik; soruCiz(); return; }
+    if (t.dataset.demo !== undefined) { DEMO = !DEMO; try { localStorage.setItem("kt-demo", DEMO ? "1" : "0"); } catch (x) {} return soruCiz(); }
     if (t.dataset.m === "kapat") return kapat();
     if (t.dataset.m === "geri") { sv.i--; return soruCiz(); }
     if (t.dataset.m === "ileri") { if (sv.i < sv.sorular.length - 1) { sv.i++; soruCiz(); } else sonucCiz(); return; }
     if (t.dataset.m === "tekrar") { sv.i = 0; sv.cev = []; return soruCiz(); }
     if (t.dataset.video) { bildir("Prototip: burada yayınevinin videosu / sesli anlatımı oynar."); return; }
+    if (t.dataset.demoSayfa !== undefined) { DEMO = !DEMO; try { localStorage.setItem("kt-demo", DEMO ? "1" : "0"); } catch (x) {} ciz(); return; }
     if (t.dataset.sifirla !== undefined) { try { localStorage.removeItem(ANAHTAR); } catch (x) {} bellek = null; bildir("Kitap durumları örnek hâline döndü."); ciz(); return; }
     const sr = t.closest(".kt-sirala");
     if (sr) {
       const dogru = sr.dataset.dogru.split("|"), adim = +sr.dataset.adim;
       if (adim >= dogru.length || t.classList.contains("yapildi")) return;
-      if (t.textContent === dogru[adim]) {
+      if ((t.dataset.ad || t.textContent) === dogru[adim]) {
         t.classList.add("yapildi"); sr.dataset.adim = adim + 1;
         if (adim + 1 === dogru.length) { guncelle(sr.dataset.kitap, s => { s.zen = s.zen || {}; s.zen[sr.dataset.sirala] = true; });
           sr.nextElementSibling.textContent = "Harika! Doğru sıraladın."; }
@@ -2915,6 +3066,67 @@ body,html{font-family:Nunito,sans-serif}
       if (t.textContent === hr.dataset.harf) { const sp = hr.querySelector("span"); sp.textContent = sp.textContent.replace("_", hr.dataset.harf); } }
   });
 
+  const titre = el => { el.classList.remove("yanlis"); void el.offsetWidth; el.classList.add("yanlis"); };
+  // etkilesimli sablonlar: eslestirme, harita, secimli hikaye
+  document.addEventListener("click", e => {
+    const kap = e.target.closest("[data-etk]");
+    if (!kap || !kap.closest("#kt")) return;
+    const id = kap.dataset.etk, E = ETK[id]; if (!E) return;
+    const b = e.target.closest("button,.kt-durak");
+    if (!b) return;
+    // --- eslestirme ---
+    if (b.dataset.esSol !== undefined) {
+      if (b.classList.contains("dogru")) return;
+      kap.querySelectorAll("[data-es-sol]").forEach(x => x.classList.toggle("secili", x === b));
+      kap.dataset.sol = b.dataset.esSol; return;
+    }
+    if (b.dataset.esSag !== undefined) {
+      if (b.classList.contains("dogru")) return;
+      if (kap.dataset.sol === undefined) { bildir("Önce soldan bir kelime seç."); return; }
+      const sol = kap.querySelector(`[data-es-sol="${kap.dataset.sol}"]`);
+      if (b.dataset.esSag === kap.dataset.sol) {
+        sol.classList.remove("secili"); sol.classList.add("dogru"); b.classList.add("dogru");
+        delete kap.dataset.sol;
+        if (kap.querySelectorAll("[data-es-sag].dogru").length === E.c.eslestir.length) etkBitti(id, "Tüm kelimeleri eşleştirdin!");
+      } else titre(b);
+      return;
+    }
+    // --- harita ---
+    if (b.classList.contains("kt-durak")) {
+      const i = +b.dataset.durak, d = E.c.harita[i], panel = kap.querySelector(".kt-harita-panel");
+      kap.querySelectorAll(".kt-durak").forEach(x => x.classList.toggle("aktif", x === b));
+      panel.innerHTML = `<div class="kt-alinti">“${esc(d.alinti)}”</div><div style="font-weight:900;margin:6px 0">${i + 1}. ${esc(d.ad)} · ${esc(d.soru.s)}</div>
+        <div class="kt-durak-sik">${d.soru.c.map((c, j) => `<button class="${ipucu(j === d.soru.d).trim()}" data-durak-c="${j}" data-durak-i="${i}">${esc(c)}</button>`).join("")}</div>`;
+      return;
+    }
+    if (b.dataset.durakC !== undefined) {
+      const i = +b.dataset.durakI, d = E.c.harita[i];
+      if (+b.dataset.durakC === d.soru.d) {
+        b.classList.add("dogru");
+        kap.querySelector(`.kt-durak[data-durak="${i}"]`).classList.add("tamam");
+        if (kap.querySelectorAll(".kt-durak.tamam").length === E.c.harita.length) etkBitti(id, "Tüm durakları keşfettin!");
+      } else titre(b);
+      return;
+    }
+    // --- secimli hikaye ---
+    if (b.dataset.sec !== undefined) {
+      const o = E.c.secim.secenekler[+b.dataset.sec], sonuc = kap.nextElementSibling;
+      kap.querySelectorAll("button").forEach(x => x.classList.toggle("secili", x === b));
+      sonuc.hidden = false; sonuc.className = "kt-secim-sonuc " + (o.iyi ? "iyi" : "dur");
+      sonuc.innerHTML = esc(o.s) + (o.iyi ? "" : "<br><b>Başka bir seçeneği de dene.</b>");
+      if (o.iyi) etkBitti(id, "Arda gibi düşündün!");
+    }
+  });
+  // mini simulasyon (Ay evreleri)
+  document.addEventListener("input", e => {
+    const t = e.target; if (!t.dataset || !t.dataset.sim) return;
+    const kap = t.closest(".kt-sim"), id = t.dataset.sim, E = ETK[id];
+    const ad = ayCiz(kap, +t.value);
+    const li = kap.querySelector(`[data-gorev="${ad}"]`);
+    if (li && !li.classList.contains("tamam")) { li.classList.add("tamam"); li.textContent = "☑ " + ad + " bulundu"; }
+    if (E && kap.querySelectorAll(".kt-gorev li.tamam").length === E.c.ay.length) etkBitti(id, "Ay'ın evrelerini keşfettin!");
+  });
+
   function ciz() {
     if (!kt()) return;
     const h = decodeURIComponent((location.hash || "").slice(1));
@@ -2923,7 +3135,7 @@ body,html{font-family:Nunito,sans-serif}
     else liste();
     if (h === "ogretmen" || h.startsWith("kitap-") || h === "kitaplar" || !h) {
       const n = document.createElement("div"); n.className = "kt-not";
-      n.innerHTML = `Prototip: ilerleme bu tarayıcıda saklanır. <button data-sifirla>Örnek duruma sıfırla</button>`;
+      n.innerHTML = `Prototip: ilerleme bu tarayıcıda saklanır. <button data-sifirla>Örnek duruma sıfırla</button> · <button data-demo-sayfa>${DEMO ? "Doğru cevap ipuçlarını gizle" : "Doğru cevap ipuçlarını göster"}</button>`;
       kt().appendChild(n);
     }
   }
