@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitaplar H5P Şablonları</title>
+<meta name="claude:search" content="Derslig Kitaplar modülü için üç H5P şablonunun tanıtım sayfası: zenginleştirilmiş kitap, dijital okuma ve sadece değerlendirme. Her şablonun karşıladığı ihtiyaçlar, ekran akışı, doldurulacak alanlar ve kuralları turkuaz-beyaz kartlarla anlatılır. Her bölümde uygun, değişmeli veya soru seçilip not yazılabilen geri bildirim kutusu vardır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+/* VOICE: net, sıcak, ürün dokümanı; öğretmen değil ekip okuyacak
+   IDEA: şablon kataloğu — her şablon bir "kitap sırtı" rengiyle ayrılan spesifikasyon kartı
+   PICTURE: üç kitabın üç farklı yolculuğunu gösteren akış şeridi (kapak → ekranlar → Okundu)
+   COLOUR: Derslig turkuazı baskın, pembe vurgu, sarı/turuncu destek; beyaz zemin
+   TYPE: Nunito 900 başlık + Nunito gövde; LAYOUT: tek kolon bantlar, 1180px içerik */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f8,#0d1a1c);--card:light-dark(#fff,#152628);--ink:light-dark(#17222a,#e8f2f3);--soft:light-dark(#5b6873,#9fb3b6);--line:light-dark(#e2e8ec,#24393c);--tq:#03b0b9;--tq2:light-dark(#e3f6f7,#123236);--pk:#e50069;--pk2:light-dark(#fde6f0,#3a1426);--or:#fa861b;--or2:light-dark(#fff0e2,#3a2614);--ye:#f7be48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+.k{font-size:13px;color:var(--soft)}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--tq);color:#fff;padding:clamp(28px,4vw,52px) 0 0;overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:16ch}
+.hero p{font-size:17px;max-width:60ch;margin:14px 0 0;font-weight:600;opacity:.95}
+.hero .k{color:#fff;opacity:.85;font-weight:700}
+.yol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.yk{background:#fff;color:#17222a;border-radius:20px 20px 0 0;padding:18px 18px 22px;position:relative}
+.yk b{font-size:18px;font-weight:900;display:block}
+.yk small{color:#5b6873;font-weight:700}
+.sirt{position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:20px 0 0 0}
+.adim{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.adim span{font-size:12px;font-weight:800;border-radius:8px;padding:4px 8px;background:#f3f6f8}
+.adim i{font-style:normal;color:#9aa6ae;font-size:12px}
+.adim .son{background:#2ecc71;color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:7px 14px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--tq);color:var(--tq);outline:none}
+.nav .say{background:var(--pk);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px}
+@media(max-width:820px){.yol{grid-template-columns:1fr}.yk{border-radius:16px;margin-bottom:-6px}.hero{padding-bottom:20px}.yk:last-child{margin-bottom:0}}
+</style>
+<header class="hero">
+  <div class="w">
+    <span class="k">Derslig · Kitaplar modülü · tasarım isteği</span>
+    <h1>Üç kitap tipi, üç H5P şablonu</h1>
+    <p>Okuldaki her kitabı ölçebilmek için üç şablon kuruyoruz. Kitap Derslig'de olmasa da, bölüm bölüm okunsa da, tamamı dijital olsa da öğrenci aynı soru ve sonuç deneyimini yaşar. Bu sayfa her şablonun hangi ihtiyacı karşıladığını ve tasarımda ne beklediğimizi anlatıyor.</p>
+    <div class="yol" aria-label="Üç şablonun akışı">
+      <div class="yk"><span class="sirt" style="background:var(--or)"></span><b>Zenginleştirilmiş kitap</b><small>Basılı kitap, bölüm bölüm</small>
+        <div class="adim"><span>Bölüm oku</span><i>→</i><span>3 soru</span><i>→</i><span>Ek içerik açılır</span><i>→</i><span>Final</span><i>→</i><span class="son">Okundu</span></div></div>
+      <div class="yk"><span class="sirt" style="background:var(--pk)"></span><b>Dijital okuma</b><small>Kitabın tamamı Derslig'de</small>
+        <div class="adim"><span>Sayfa sayfa oku</span><i>→</i><span>Değerlendirme</span><i>→</i><span class="son">Okundu</span><i>→</i><span>Ek içerikler</span></div></div>
+      <div class="yk"><span class="sirt" style="background:var(--tq)"></span><b>Sadece değerlendirme</b><small>Kitap Derslig'de yok</small>
+        <div class="adim"><span>Kitabı elden oku</span><i>→</i><span>“Okudum”</span><i>→</i><span>Değerlendirme</span><i>→</i><span class="son">Okundu</span></div></div>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Bölümler"><div class="w">
+  <a href="#ihtiyac">İhtiyaçlar</a><a href="#zengin">1 · Zenginleştirilmiş</a><a href="#dijital">2 · Dijital okuma</a><a href="#degerlendirme">3 · Sadece değerlendirme</a><a href="#ortak">Ortak parçalar</a><a href="#sorular">Açık sorular</a><a href="#gb-ozet">Geri bildirimlerim<span id="nav-say" class="say" hidden></span></a>
+</div></nav>
+
+<style>
+.tablo{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;font-weight:900}
+td{font-size:15px}
+td.c{text-align:center;font-weight:900;font-size:18px;width:15%}
+.var{color:var(--tq)}.yok{color:var(--line)}
+tr:last-child td{border-bottom:0}
+.alt{font-size:13px;color:var(--soft);display:block;font-weight:600}
+h2{font-size:clamp(26px,3.4vw,36px)}
+.giris{max-width:68ch;color:var(--soft);margin:10px 0 22px;font-size:17px}
+</style>
+<section id="ihtiyac" class="band"><div class="w">
+  <h2>Hangi ihtiyacı hangi şablon karşılıyor?</h2>
+  <p class="giris">Okullar bize üç farklı durumla geliyor. Her şablon bir durumu çözüyor; ihtiyaçların çoğu ortak soru ve sonuç parçasıyla karşılanıyor.</p>
+  <div class="tablo"><table class="stack">
+    <thead><tr><th>İhtiyaç</th><th>Zenginleştirilmiş</th><th>Dijital okuma</th><th>Sadece değerlendirme</th></tr></thead>
+    <tbody>
+      <tr><td><b>Okulun kendi kitap listesini ölçmek</b><span class="alt">Kitap Derslig'de olmasa da okuduğunu anlama ölçülsün</span></td><td class="c var">✓</td><td class="c yok">–</td><td class="c var">✓</td></tr>
+      <tr><td><b>Okumayı süreç içinde takip etmek</b><span class="alt">Öğrenci kitabın neresinde, takıldığı bölüm hangisi</span></td><td class="c var">✓</td><td class="c var">✓</td><td class="c yok">–</td></tr>
+      <tr><td><b>Kitabı merak uyandıran içerikle büyütmek</b><span class="alt">Bölüm sonu ödül gibi açılan ek içerik</span></td><td class="c var">✓</td><td class="c var">✓</td><td class="c yok">–</td></tr>
+      <tr><td><b>Kitaba erişimi olmayan öğrenciye kitabı vermek</b><span class="alt">Basılı kitap şartı yok</span></td><td class="c yok">–</td><td class="c var">✓</td><td class="c yok">–</td></tr>
+      <tr><td><b>Yayınevi iş birliğine zemin</b><span class="alt">Yayınevi içeriği ve kitabı Derslig'de görünür olur</span></td><td class="c var">✓</td><td class="c var">✓</td><td class="c yok">–</td></tr>
+      <tr><td><b>Öğretmenin görev verip sonuç görmesi</b><span class="alt">Okundu, puan, beceri dağılımı</span></td><td class="c var">✓</td><td class="c var">✓</td><td class="c var">✓</td></tr>
+      <tr><td><b>Beceri bazlı gelişim</b><span class="alt">Her soru bir beceriye bağlı; karne ve öneri buradan beslenir</span></td><td class="c var">✓</td><td class="c var">✓</td><td class="c var">✓</td></tr>
+      <tr><td><b>Hızlı ölçeklenme</b><span class="alt">Yeni kitap = künye + sorular</span></td><td class="c yok">–</td><td class="c yok">–</td><td class="c var">✓</td></tr>
+    </tbody></table></div>
+  <div class="gb" data-gb="ihtiyac" data-ad="İhtiyaç eşleşmesi"></div>
+</div></section>
+
+<style>
+.sablon{background:var(--card);border-radius:22px;border-right:6px solid var(--renk);padding:clamp(20px,3vw,34px);display:grid;gap:22px}
+.s-ust{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.no{width:52px;height:52px;border-radius:16px;background:var(--renk);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none}
+.s-ust h2{font-size:clamp(26px,3.2vw,34px)}
+.s-ust p{margin:6px 0 0;color:var(--soft);font-size:17px;max-width:62ch}
+.kim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kim div{background:var(--zemin);border-radius:14px;padding:12px}
+.kim b{display:block;font-size:14px;margin-bottom:2px}
+.kim span{font-size:14px}
+h3{font-size:19px;margin-bottom:10px}
+.akis{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;counter-reset:a}
+.ekr{border:2px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;position:relative;background:var(--card)}
+.ekr::before{counter-increment:a;content:counter(a);width:26px;height:26px;border-radius:50%;background:var(--renk);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.ekr b{font-size:15px;line-height:1.25}
+.ekr span{font-size:13px;color:var(--soft);line-height:1.4}
+.ekr.vurgu{border-color:var(--renk);background:var(--zemin)}
+.iki{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.liste{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.not{font-size:13px;color:var(--soft);margin:0}
+@media(max-width:900px){.kim{grid-template-columns:repeat(2,minmax(0,1fr))}.akis{grid-template-columns:repeat(2,minmax(0,1fr))}.iki{grid-template-columns:1fr}}
+@media(max-width:420px){.kim,.akis{grid-template-columns:1fr}}
+</style>
+<section id="zengin" class="band"><div class="w">
+  <article class="sablon" style="--renk:var(--or);--zemin:var(--or2)">
+    <div class="s-ust"><span class="no">1</span><div><h2>Zenginleştirilmiş kitap şablonu</h2>
+      <p>Öğrenci basılı kitabı bölüm bölüm okur. Her bölümün sonunda kısa sorular çözer; geçerse o bölüme ait ek içerik ve sonraki bölüm açılır. En sonda final değerlendirmesi var.</p></div></div>
+    <div class="kim">
+      <div><b>Öğrenci</b><span>Uzun kitabı küçük hedeflere böler, her bölümde bir ödül açar.</span></div>
+      <div><b>Öğretmen</b><span>Sınıfın hangi bölümde takıldığını görür, okumayı süreç boyunca izler.</span></div>
+      <div><b>Okul</b><span>Kendi okuma listesindeki kitaplar Derslig'de canlanır.</span></div>
+      <div><b>Yayınevi</b><span>Kitabına dijital değer katar; okul, Derslig ve yayınevi anlaşmasıyla gelir.</span></div>
+    </div>
+    <div><h3>Ekran akışı</h3>
+      <div class="akis" style="--n:7">
+        <div class="ekr"><b>Giriş</b><span>Kapak, künye, bölüm listesi: kilitli / açık / bitti</span></div>
+        <div class="ekr"><b>Bölüm ekranı</b><span>“1–16. sayfaları oku”, “Okudum, soruları aç”</span></div>
+        <div class="ekr"><b>Bölüm soruları</b><span>3 soru, tek tek</span></div>
+        <div class="ekr"><b>Bölüm sonucu</b><span>Geçti: ek içerik + sonraki bölüm. Kaldı: “Tekrar gözden geçir”</span></div>
+        <div class="ekr vurgu"><b>Ek içerik</b><span>Serbest alan: bilgi, video, etkinlik, oyun</span></div>
+        <div class="ekr"><b>Final</b><span>Tüm bölümler bitince, 8–10 soru</span></div>
+        <div class="ekr"><b>Sonuç</b><span>Okundu ya da tekrar dene</span></div>
+      </div></div>
+    <div class="iki">
+      <div><h3>İçerik ekibi neyi doldurur</h3><ul class="liste"><li>Künye ve kapak</li><li>Bölüm sayısı (2–3)</li><li>Her bölüm: ad, sayfa aralığı, 3 soru, ek içerik</li><li>Final soruları (8–10)</li></ul></div>
+      <div><h3>Kurallar</h3><ul class="liste"><li>Bölümler sırayla açılır</li><li>Bölüm geçmek için 3 sorudan 2 doğru</li><li>Final %70 ve üstü → Okundu</li></ul></div>
+      <div><h3>Derslig'e bildirir</h3><ul class="liste"><li>Her bölümün cevapları ve sonucu</li><li>Ek içeriğin açıldığı / görüldüğü</li><li>Final cevapları ve sonucu</li></ul></div>
+    </div>
+    <p class="not">Örnek kitap: Tosbi'nin Uzun Yolculuğu (prototipteki kurgusal içerik).</p>
+    <div class="gb" data-gb="zengin" data-ad="1 · Zenginleştirilmiş kitap şablonu"></div>
+  </article>
+</div></section>
+
+<section id="dijital" class="band" style="padding-top:0"><div class="w">
+  <article class="sablon" style="--renk:var(--pk);--zemin:var(--pk2)">
+    <div class="s-ust"><span class="no">2</span><div><h2>Dijital okuma şablonu</h2>
+      <p>Kitabın tamamı şablonun içinde okunur, ardından değerlendirme yapılır. Kitap bitince ek içerikler açılır.</p></div></div>
+    <div class="kim">
+      <div><b>Öğrenci</b><span>Elinde kitap olmasa da okur; kaldığı sayfadan devam eder.</span></div>
+      <div><b>Öğretmen</b><span>Kimin ne kadar okuduğunu sayfa sayfa görür.</span></div>
+      <div><b>Okul</b><span>Kitap tedarik sorunu olmadan herkes aynı kitabı okur.</span></div>
+      <div><b>Yayınevi</b><span>Kitabı lisanslı ve indirilemez biçimde sunar.</span></div>
+    </div>
+    <div><h3>Ekran akışı</h3>
+      <div class="akis" style="--n:6">
+        <div class="ekr"><b>Giriş</b><span>Kapak, künye, “Okumaya başla” / “Kaldığın yerden devam et”</span></div>
+        <div class="ekr vurgu"><b>Okuyucu</b><span>Sayfa çevirme, ilerleme çubuğu, sayfa numarası</span></div>
+        <div class="ekr"><b>Son sayfa</b><span>“Okumayı bitir, sorulara geç”</span></div>
+        <div class="ekr"><b>Değerlendirme</b><span>8–10 soru, tek tek</span></div>
+        <div class="ekr"><b>Sonuç</b><span>Okundu ya da tekrar dene; kitaba dönülebilir</span></div>
+        <div class="ekr"><b>Ek içerikler</b><span>Okundu sonrası, 0–3 adet, serbest alan</span></div>
+      </div></div>
+    <div class="iki">
+      <div><h3>İçerik ekibi neyi doldurur</h3><ul class="liste"><li>Künye ve kapak</li><li>Kitap sayfaları</li><li>Değerlendirme soruları</li><li>Ek içerikler</li></ul></div>
+      <div><h3>Kurallar</h3><ul class="liste"><li>Sorular son sayfaya gelmeden açılmaz</li><li>%70 ve üstü → Okundu</li></ul></div>
+      <div><h3>Derslig'e bildirir</h3><ul class="liste"><li>Kalınan sayfa</li><li>Okumanın bittiği</li><li>Değerlendirme cevapları ve sonucu</li></ul></div>
+    </div>
+    <p class="not">Örnek kitap: 3D Gözlüklü Horoz ZO (prototipteki kurgusal içerik).</p>
+    <div class="gb" data-gb="dijital" data-ad="2 · Dijital okuma şablonu"></div>
+  </article>
+</div></section>
+
+<section id="degerlendirme" class="band" style="padding-top:0"><div class="w">
+  <article class="sablon" style="--renk:var(--tq);--zemin:var(--tq2)">
+    <div class="s-ust"><span class="no">3</span><div><h2>Sadece değerlendirme şablonu</h2>
+      <p>Kitap Derslig'de yok. Öğrenci basılı kitabı okur; burada yalnız okuduğunu anlamayı ölçeriz.</p></div></div>
+    <div class="kim">
+      <div><b>Öğrenci</b><span>Okuduğu her kitap Derslig'de sayılır.</span></div>
+      <div><b>Öğretmen</b><span>Sınıf listesindeki her kitap için ölçme aracı olur.</span></div>
+      <div><b>Okul</b><span>Mevcut kütüphanesi ve okuma listesi hemen işe yarar.</span></div>
+      <div><b>Derslig</b><span>Yeni kitap eklemek hızlı: künye ve sorular yeterli.</span></div>
+    </div>
+    <div><h3>Ekran akışı</h3>
+      <div class="akis" style="--n:4">
+        <div class="ekr"><b>Kitap kartı</b><span>Kapak, künye, “Bu kitabı elindeki basılı kitaptan okuyorsun”</span></div>
+        <div class="ekr vurgu"><b>Hazırlık</b><span>Soru sayısı, tahmini süre, %70 kuralı, “Kitabı baştan sona okudum” onayı</span></div>
+        <div class="ekr"><b>Sorular</b><span>8–10 soru, tek tek</span></div>
+        <div class="ekr"><b>Sonuç</b><span>Okundu ya da tekrar dene</span></div>
+      </div></div>
+    <div class="iki">
+      <div><h3>İçerik ekibi neyi doldurur</h3><ul class="liste"><li>Künye</li><li>Kapak</li><li>Sorular</li></ul></div>
+      <div><h3>Kurallar</h3><ul class="liste"><li>Onay kutusu işaretlenmeden başlamaz</li><li>%70 ve üstü → Okundu</li></ul></div>
+      <div><h3>Derslig'e bildirir</h3><ul class="liste"><li>Cevaplar ve sonuç</li></ul></div>
+    </div>
+    <p class="not">Örnek kitap: Bulut Toplayan Kız Mavi (prototipteki kurgusal içerik).</p>
+    <div class="gb" data-gb="degerlendirme" data-ad="3 · Sadece değerlendirme şablonu"></div>
+  </article>
+</div></section>
+
+<style>
+.ortak{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.oc{background:var(--card);border-radius:18px;padding:18px;border-right:4px solid var(--ye)}
+.oc b{display:block;font-size:17px;font-weight:900;margin-bottom:6px}
+.oc p{margin:0;font-size:15px}
+.soru{background:var(--card);border-radius:18px;padding:6px 18px;border:1px solid var(--line)}
+.soru li{padding:12px 0;border-bottom:1px solid var(--line)}
+.soru li:last-child{border-bottom:0}
+.soru ol{margin:0;padding-left:20px}
+.soru b{display:block}
+.soru span{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.ortak{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ortak{grid-template-columns:1fr}}
+</style>
+<section id="ortak" class="band" style="padding-top:0"><div class="w">
+  <h2>Üç şablonda ortak olanlar</h2>
+  <p class="giris">Öğrenci hangi kitabı okursa okusun aynı soru ve sonuç deneyimini yaşar. Bu parçalar bir kez tasarlanır, üç şablonda kullanılır.</p>
+  <div class="ortak">
+    <div class="oc"><b>Soru ekranı</b><p>Soru metni, 3–4 şık, seç ve onayla, “Soru 3/8” sayacı. Her soru: soru, şıklar, doğru cevap, beceri etiketi.</p></div>
+    <div class="oc"><b>Sonuç ekranı</b><p>Doğru yüzdesi, Okundu rozeti ya da tekrar dene, bu kitapta beceri dağılımı.</p></div>
+    <div class="oc"><b>Derslig'e bildirim</b><p>Cevaplar ve sonuç her şablonda. Puan, %70 eşiği ve deneme sayısını şablon değil Derslig hesaplar; kural tek yerden değişir.</p></div>
+    <div class="oc"><b>Görünüm</b><p>1–4. sınıf için iri butonlar, az yazı. Masaüstü ve 390 px mobil. Derslig renkleri ve Nunito.</p></div>
+  </div>
+  <div class="gb" data-gb="ortak" data-ad="Ortak parçalar"></div>
+</div></section>
+
+<section id="sorular" class="band" style="padding-top:0"><div class="w">
+  <h2>Karar bekleyen sorular</h2>
+  <p class="giris">Tasarım başlamadan netleşmesi iyi olur; prototip şimdilik öneriyle çalışıyor.</p>
+  <div class="soru"><ol>
+    <li><b>Okundu eşiği ve deneme hakkı</b><span>Öneri: %70, en fazla 3 deneme, her denemede şık sırası karışık.</span></li>
+    <li><b>Zenginleştirilmiş bölüm kuralı</b><span>Öneri: 3 sorudan 2 doğru. Okulun yayınevi anlaşması yoksa kitap “sadece değerlendirme” gibi davranır.</span></li>
+    <li><b>Soru sayısı</b><span>Öneri: kitabın sayfa sayısına göre 8–12.</span></li>
+    <li><b>Beceri seti</b><span>Öneri: 6 beceri (Bilgiyi Bulma, Neden-Sonuç, Söz Anlamı, Olay Sırası, Çıkarım, Ana Fikir); etiketi içerik ekibi koyar.</span></li>
+    <li><b>Sesli kitaplar</b><span>Mevcut arşiv bu şablonlara taşınacak mı, ayrı mı kalacak?</span></li>
+  </ol></div>
+  <div class="gb" data-gb="sorular" data-ad="Karar bekleyen sorular"></div>
+</div></section>
+
+<style>
+.gb{margin-top:18px;background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.sablon .gb{background:var(--bg)}
+.gb-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gb-ust b{font-size:15px}
+.secim{display:flex;gap:6px;flex-wrap:wrap}
+.secim button{font:inherit;font-size:14px;font-weight:800;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.secim button[aria-pressed=true][data-d=uygun]{background:#2ecc71;border-color:#2ecc71;color:#fff}
+.secim button[aria-pressed=true][data-d=degismeli]{background:var(--or);border-color:var(--or);color:#fff}
+.secim button[aria-pressed=true][data-d=soru]{background:var(--pk);border-color:var(--pk);color:#fff}
+.gb textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);resize:vertical}
+.gb textarea:focus,.secim button:focus-visible,.btn:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.gb-alt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.durum{font-size:13px;color:var(--soft)}
+.btn{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:0 22px;border-radius:24px;border:0;background:var(--tq);color:#fff;cursor:pointer}
+.btn.ik{background:var(--card);color:var(--tq);box-shadow:inset 0 0 0 2px var(--tq)}
+.ozet{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;border-right:6px solid var(--pk)}
+.oz-liste{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.oz-liste li{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:8px}
+.etk{font-size:12px;font-weight:900;border-radius:8px;padding:2px 8px;flex:none;color:#fff}
+.etk.uygun{background:#2ecc71}.etk.degismeli{background:var(--or)}.etk.soru{background:var(--pk)}.etk.not{background:var(--soft)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--soft)}
+</style>
+<section id="gb-ozet" class="band" style="padding-top:0"><div class="w">
+  <div class="ozet">
+    <h2>Geri bildirimlerim</h2>
+    <p class="giris" style="margin:0">Her bölümün altındaki kutudan seçim yap ve not yaz. Notlar otomatik kaydedilir; Claude bu sayfadaki geri bildirimleri okuyup şablonları ve prototipi günceller.</p>
+    <div class="gb" data-gb="genel" data-ad="Genel" style="margin-top:0"></div>
+    <ul id="oz-liste" class="oz-liste"></ul>
+    <div class="gb-alt"><span id="kayit-yeri" class="durum">Kayıt yeri kontrol ediliyor…</span>
+      <button type="button" class="btn" id="kopyala">Tümünü kopyala</button></div>
+  </div>
+</div></section>
+<footer><div class="w">Derslig Kitaplar modülü · TASLAK · 9 Aralık 2026. Örnek kitap adları prototipteki kurgusal içeriktir.</div></footer>
+
+<script>
+{
+const DURUM={uygun:"Uygun",degismeli:"Değişmeli",soru:"Sorum var"};
+const kutular=[...document.querySelectorAll(".gb")];
+const veri={};
+let db=null,kaynak="yerel";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function yerelOku(){try{return JSON.parse(localStorage.getItem("kitap-sablon-gb")||"{}")}catch(e){return{}}}
+function yerelYaz(){try{localStorage.setItem("kitap-sablon-gb",JSON.stringify(veri))}catch(e){}}
+kutular.forEach(k=>{
+  const id=k.dataset.gb;
+  k.innerHTML=`<div class="gb-ust"><b>Geri bildirim · ${esc(k.dataset.ad)}</b><div class="secim" role="group" aria-label="Değerlendirme">${Object.keys(DURUM).map(d=>`<button type="button" data-d="${d}" aria-pressed="false">${DURUM[d]}</button>`).join("")}</div></div>
+  <label class="k" for="t-${id}">Notun</label><textarea id="t-${id}" placeholder="Ne eklenmeli, ne değişmeli, ne çıkarılmalı?"></textarea>
+  <div class="gb-alt"><span class="durum" id="d-${id}"></span></div>`;
+});
+function ciz(id){
+  const k=document.querySelector(`.gb[data-gb="${id}"]`);if(!k)return;
+  const v=veri[id]||{};
+  k.querySelectorAll(".secim button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.d===v.durum)));
+  const t=k.querySelector("textarea");if(document.activeElement!==t)t.value=v.not||"";
+}
+function ozet(){
+  const ad=Object.fromEntries(kutular.map(k=>[k.dataset.gb,k.dataset.ad]));
+  const dolu=kutular.map(k=>k.dataset.gb).filter(id=>veri[id]&&(veri[id].durum||veri[id].not));
+  document.getElementById("oz-liste").innerHTML=dolu.length?dolu.map(id=>{const v=veri[id];return `<li><span class="etk ${v.durum||"not"}">${esc(DURUM[v.durum]||"Not")}</span><span><b>${esc(ad[id])}</b>${v.not?"<br>"+esc(v.not):""}</span></li>`}).join(""):'<li class="durum">Henüz geri bildirim yok.</li>';
+  const n=document.getElementById("nav-say");n.textContent=dolu.length;n.hidden=!dolu.length;
+}
+const zaman={};
+const saat=n=>n?new Date(n).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"";
+function kaydet(id){
+  const el=document.getElementById("d-"+id);
+  veri[id]={...(veri[id]||{}),guncel:Date.now()};
+  ozet();yerelYaz();
+  clearTimeout(zaman[id]);
+  el.textContent="Kaydediliyor…";
+  zaman[id]=setTimeout(async()=>{
+    if(db){try{await db.doc("geribildirim/"+id).set({bolum:id,durum:veri[id].durum||"",not:veri[id].not||"",guncel:veri[id].guncel});el.textContent="Kaydedildi · "+saat(veri[id].guncel)}catch(e){el.textContent="Paylaşılan kayıt yapılamadı; bu tarayıcıda saklandı."}}
+    else el.textContent="Bu tarayıcıda saklandı · "+saat(veri[id].guncel);
+  },600);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".secim button");if(b){const id=b.closest(".gb").dataset.gb;const v=veri[id]||{};veri[id]={...v,durum:v.durum===b.dataset.d?"":b.dataset.d};ciz(id);kaydet(id);}
+});
+document.addEventListener("input",e=>{
+  if(e.target.matches(".gb textarea")){const id=e.target.closest(".gb").dataset.gb;veri[id]={...(veri[id]||{}),not:e.target.value};kaydet(id);}
+});
+document.getElementById("kopyala").addEventListener("click",async()=>{
+  const ad=Object.fromEntries(kutular.map(k=>[k.dataset.gb,k.dataset.ad]));
+  const metin="Kitaplar H5P şablonları — geri bildirim\n\n"+kutular.map(k=>k.dataset.gb).filter(id=>veri[id]&&(veri[id].durum||veri[id].not)).map(id=>`• ${ad[id]}: [${DURUM[veri[id].durum]||"Not"}] ${veri[id].not||""}`).join("\n");
+  const b=document.getElementById("kopyala");
+  try{await navigator.clipboard.writeText(metin);b.textContent="Kopyalandı ✓"}catch(e){b.textContent="Kopyalanamadı"}
+  setTimeout(()=>b.textContent="Tümünü kopyala",1800);
+});
+Object.assign(veri,yerelOku());
+kutular.forEach(k=>ciz(k.dataset.gb));ozet();
+const yer=document.getElementById("kayit-yeri");
+yer.textContent="Notlar bu tarayıcıda saklanıyor; “Tümünü kopyala” ile paylaşabilirsin.";
+if(window.claude&&window.claude.use){
+  window.claude.use("db").then(d=>{
+    if(!d)return;
+    db=d;kaynak="ortak";
+    yer.textContent="Notlar sayfaya kaydediliyor; Claude okuyabilir.";
+    const sure=setTimeout(()=>{yer.textContent="Kayıtlar yüklenemedi; notlar bu tarayıcıda saklanıyor."},10000);
+    db.collection("geribildirim").onSnapshot(s=>{
+      clearTimeout(sure);
+      s.docs.forEach(x=>{const v=x.data();const id=v.bolum;if(!id)return;const yerel=veri[id];if(!yerel||!yerel.guncel||(+v.guncel>=+yerel.guncel))veri[id]={durum:v.durum||"",not:v.not||"",guncel:+v.guncel||0};ciz(id)});
+      ozet();
+    },()=>{clearTimeout(sure);yer.textContent="Kayıtlar yüklenemedi; notlar bu tarayıcıda saklanıyor."});
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>

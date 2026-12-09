@@ -1,0 +1,34 @@
+{
+  "html_sha256": "fe8678148228ae5cd52073fc461f7accc556775eb65913641b143d8861c84d73",
+  "status": "GEÇTİ",
+  "tool": "Playwright scrollWidth ölçümü",
+  "timestamp": "2026-12-09T18:51:19+00:00",
+  "olcumler": [
+    {
+      "genislik": 390,
+      "ekran": "liste",
+      "yatay_tasma_px": 0
+    },
+    {
+      "genislik": 390,
+      "ekran": "adalar",
+      "yatay_tasma_px": 0
+    },
+    {
+      "genislik": 390,
+      "ekran": "detay",
+      "yatay_tasma_px": 0
+    },
+    {
+      "genislik": 390,
+      "ekran": "soru",
+      "yatay_tasma_px": 0
+    },
+    {
+      "genislik": 390,
+      "ekran": "karne",
+      "yatay_tasma_px": 0
+    }
+  ],
+  "html_bayt": 1472137
+}

@@ -1,0 +1,14 @@
+{
+  "version": "6.1.0",
+  "family": "panel",
+  "html": "kitaplar-ogrenci-akisi.html",
+  "html_sha256": "fe8678148228ae5cd52073fc461f7accc556775eb65913641b143d8861c84d73",
+  "title": "Kitaplar — Öğrenci akışı (TASLAK)",
+  "active": "Sesli Kitaplar",
+  "baseline": false,
+  "sources": {
+    "icerik.html": "3890afdc4130611df8be4309061d624927edfcb1dc2f29121bb24e9f7bfa0c10",
+    "davranis.js": "6baf2a38b693730d9bb47852f5accd9694cb98327d69c7506696b55cb402c8cf",
+    "gorunum.css": "d42ac5cdf9bef52ffa351ac8b006a3bb78ce6ea32f3b4df5cb04f57e5b7c0c0f"
+  }
+}

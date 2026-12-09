@@ -1,0 +1,156 @@
+{
+  "html_sha256": "fe8678148228ae5cd52073fc461f7accc556775eb65913641b143d8861c84d73",
+  "status": "GEÇTİ",
+  "tool": "Playwright Chromium (python), 1280×900 + 390×844",
+  "timestamp": "2026-12-09T18:51:19+00:00",
+  "checks": [
+    {
+      "id": "T01",
+      "requirement": "REQ-01",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "22 kart"
+    },
+    {
+      "id": "T15",
+      "requirement": "REQ-15",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "özet 5 kitap %82, devam kartı, 4 öneri; seri/hedef yok; liste altta"
+    },
+    {
+      "id": "T18",
+      "requirement": "REQ-18",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "aktif 3 (1 acil), tamamlanan 2, menü sayacı 3"
+    },
+    {
+      "id": "T17",
+      "requirement": "REQ-17",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "10 ay, 6 gelecek pasif; Ekim 2 kitap / 62 sayfa; Aralık boş"
+    },
+    {
+      "id": "T11a",
+      "requirement": "REQ-11",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "sayfa içi gezinme beceri karnesine kaydırır (top 102)"
+    },
+    {
+      "id": "T12a",
+      "requirement": "REQ-12",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "filtre/arama/boş durum"
+    },
+    {
+      "id": "T02",
+      "requirement": "REQ-02",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "künye+tip açıklaması+ödev"
+    },
+    {
+      "id": "T03",
+      "requirement": "REQ-03",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "onaysız başlatılamaz"
+    },
+    {
+      "id": "T04",
+      "requirement": "REQ-04",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "seçimsiz onay pasif; tüm sorular gezildi"
+    },
+    {
+      "id": "T05",
+      "requirement": "REQ-05",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "eşik altı tekrar; %100 → Okundu"
+    },
+    {
+      "id": "T06",
+      "requirement": "REQ-06",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "başta 2 bölüm+final kilitli; bölüm geçince açılır"
+    },
+    {
+      "id": "T07",
+      "requirement": "REQ-07",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "zenginleştirme içeriği: Deniz kaplumbağaları hakkında 4 bilgi"
+    },
+    {
+      "id": "T08",
+      "requirement": "REQ-08",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "final → Okundu"
+    },
+    {
+      "id": "T12b",
+      "requirement": "REQ-12",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "kayıt hatası, seçim korunur, tekrar dene"
+    },
+    {
+      "id": "T09",
+      "requirement": "REQ-09",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "son sayfada bitir; 6 beceri satırı"
+    },
+    {
+      "id": "T16",
+      "requirement": "REQ-16",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "okuyucu H5P.InteractiveBook, içerik H5P.Accordion"
+    },
+    {
+      "id": "T15b",
+      "requirement": "REQ-15",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "okumalar sonrası özet 8 kitap; görevler 0 aktif/5 tamam; Aralık 3 kitap"
+    },
+    {
+      "id": "T10",
+      "requirement": "REQ-10",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "dinlendi"
+    },
+    {
+      "id": "T11",
+      "requirement": "REQ-11",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "karne Kitaplar sayfasında; okunan 8, dinlenen 2"
+    },
+    {
+      "id": "T19",
+      "requirement": "REQ-19",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "4 ada; Zenginleştirilmiş adada 4 kitap, 1/4 okundu; haritaya dönüş"
+    },
+    {
+      "id": "T20",
+      "requirement": "REQ-20",
+      "status": "GEÇTİ",
+      "method": "playwright-otomatik",
+      "note": "okumalar sonrası lig sırası 2., puan 715"
+    }
+  ],
+  "console_errors": []
+}

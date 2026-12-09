@@ -1,0 +1,627 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "request": {
+    "summary": "Derslig Kitaplar modülünde öğrencinin 3 kitap tipini (Standart, Zenginleştirilmiş, Tam dijital) ve mevcut sesli kitapları bulma, okuma, değerlendirme, Okundu ve Okuma Karnem akışını tek prototipte göstermek.",
+    "in_scope": [
+      "Öğrenci Kitaplar listesi ve ödevler",
+      "Kitap detayı",
+      "Standart kitap okudum beyanı + değerlendirme",
+      "Zenginleştirilmiş bölüm/kilit/zenginleştirme/final",
+      "Tam dijital okuyucu + değerlendirme",
+      "Sesli kitap dinleme",
+      "Okuma Karnem (beceri, rozet, geçmiş)",
+      "Boş ve hata durumları, mobil"
+    ],
+    "out_of_scope": [
+      "Öğretmen, okul yöneticisi ve içerik editörü ekranları",
+      "Gerçek kayıt, API, yetki",
+      "Yayınevi anlaşma/lisans süreci",
+      "Okuma hızı ve sesli okuma (akıcılık) ölçümü"
+    ],
+    "impacts": [
+      "ui",
+      "data",
+      "state",
+      "auth",
+      "existing_data",
+      "personal_data"
+    ]
+  },
+  "sources": [
+    {
+      "id": "SRC-01",
+      "kind": "ui",
+      "status": "verified",
+      "reference": "github.com/dimai-derslig/okudugunu-anlama-prototip (index.html, okuma.html)",
+      "revision": "0f7669e",
+      "observed_at": "2026-12-09T13:30:00+03:00",
+      "finding": "Kitap verisi, sorular, beceri etiketli Horoz ZO soruları, zenginleştirme içerikleri ve sayfa görselleri."
+    },
+    {
+      "id": "SRC-02",
+      "kind": "ui",
+      "status": "verified",
+      "reference": "Derslig Prototip paketi assets/panel-shell.html (öğrenci çevresi)",
+      "revision": "v6.1.0",
+      "observed_at": "2026-12-09T13:30:00+03:00",
+      "finding": "Menüde “Kitaplar” yok, “Sesli Kitaplar” var."
+    },
+    {
+      "id": "SRC-03",
+      "kind": "codebase",
+      "status": "unavailable",
+      "reference": "Derslig ana codebase",
+      "revision": "",
+      "observed_at": "",
+      "finding": "Erişim yok"
+    },
+    {
+      "id": "SRC-04",
+      "kind": "schema",
+      "status": "unavailable",
+      "reference": "Derslig DB şeması",
+      "revision": "",
+      "observed_at": "",
+      "finding": "Erişim yok"
+    }
+  ],
+  "coverage": [
+    {
+      "topic": "scope",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-10",
+        "DEC-15"
+      ]
+    },
+    {
+      "topic": "roles",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-05",
+        "DEC-08"
+      ]
+    },
+    {
+      "topic": "data",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-01",
+        "DEC-07",
+        "DEC-16",
+        "DEC-18"
+      ]
+    },
+    {
+      "topic": "lifecycle",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-02",
+        "DEC-09"
+      ]
+    },
+    {
+      "topic": "ui",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-03",
+        "DEC-04",
+        "DEC-14",
+        "DEC-17",
+        "DEC-19"
+      ]
+    },
+    {
+      "topic": "validation",
+      "applicability": "not_applicable",
+      "reason": "Serbest metin girişi yok; yalnız seçenek seçimi",
+      "decision_ids": []
+    },
+    {
+      "topic": "concurrency",
+      "applicability": "not_applicable",
+      "reason": "Öğrenci yalnız kendi denemesini yazar; tekrar gönderim REQ-13 içinde",
+      "decision_ids": []
+    },
+    {
+      "topic": "integrations",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-06"
+      ]
+    },
+    {
+      "topic": "privacy",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-13",
+        "DEC-20"
+      ]
+    },
+    {
+      "topic": "performance",
+      "applicability": "not_applicable",
+      "reason": "Hacim codebase erişimiyle ölçülecek; prototipte değerlendirilemedi",
+      "decision_ids": []
+    },
+    {
+      "topic": "migration",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-12"
+      ]
+    },
+    {
+      "topic": "rollout",
+      "applicability": "applicable",
+      "reason": "İlgili karar(lar) bağlı",
+      "decision_ids": [
+        "DEC-11"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-01",
+      "topic": "data",
+      "title": "Beceri seti ve soru-beceri etiketi",
+      "question": "Prototip 6 beceri (Bilgiyi Bulma, Neden-Sonuç, Söz Anlamı, Olay Sırası, Çıkarım, Ana Fikir) kullanıyor; PIRLS 4-5 süreç tanımlar. Etiketi içerik ekibi mi koyacak?",
+      "recommendation": "6 beceri + her soruya içerik ekibi tarafından tek beceri etiketi",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Prototip 6 beceri (Bilgiyi Bulma, Neden-Sonuç, Söz Anlamı, Olay Sırası, Çıkarım, Ana Fikir) kullanıyor; PIRLS 4-5 süreç tanımlar. Etiketi içerik ekibi mi koyacak?",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-04",
+        "REQ-05",
+        "REQ-11"
+      ]
+    },
+    {
+      "id": "DEC-02",
+      "topic": "lifecycle",
+      "title": "Okundu eşiği ve tekrar deneme",
+      "question": "%70 ve sınırsız tekrar prototipte. Sınırsız tekrar ezberle geçmeye açık.",
+      "recommendation": "%70; en fazla 3 deneme, denemeler arası soru sırası/seçenekler karışık",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "%70 ve sınırsız tekrar prototipte. Sınırsız tekrar ezberle geçmeye açık.",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-05",
+        "REQ-08"
+      ]
+    },
+    {
+      "id": "DEC-03",
+      "topic": "ui",
+      "title": "Standart kitapta soru sayısı",
+      "question": "Prototipte 8 soru. Kısa kitapta fazla, uzun kitapta az olabilir.",
+      "recommendation": "Sayfa sayısına göre 8-12 soru",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Prototipte 8 soru. Kısa kitapta fazla, uzun kitapta az olabilir.",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-04"
+      ]
+    },
+    {
+      "id": "DEC-04",
+      "topic": "ui",
+      "title": "Menü yeri",
+      "question": "Shell'de “Kitaplar” menüsü yok; prototip “Sesli Kitaplar”ı aktif gösteriyor.",
+      "recommendation": "“Sesli Kitaplar” menüsü “Kitaplar” olarak yeniden adlandırılır, sesli kitaplar sekme olur",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Shell'de “Kitaplar” menüsü yok; prototip “Sesli Kitaplar”ı aktif gösteriyor.",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "DEC-05",
+      "topic": "roles",
+      "title": "Zenginleştirilmiş bölüm kuralı ve erişim",
+      "question": "Bölüm 3 soru, 2 doğru ile açılıyor. Tip 2 erişimi okul+yayınevi anlaşmasına bağlı.",
+      "recommendation": "2/3 kuralı; anlaşması olmayan okulda kitap Standart gibi davranır",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Bölüm 3 soru, 2 doğru ile açılıyor. Tip 2 erişimi okul+yayınevi anlaşmasına bağlı.",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-06",
+        "REQ-07"
+      ]
+    },
+    {
+      "id": "DEC-06",
+      "topic": "integrations",
+      "title": "İçerik formatı: H5P",
+      "question": "Dijital kitap ve zenginleştirme içerikleri hangi yapıda açılacak?",
+      "recommendation": "Derslig H5P yapısı",
+      "decision": "Her türlü içerik (dijital kitap, bilgi kartı, eşleştirme, video, sıralama vb.) Derslig H5P yapısıyla açılır.",
+      "rationale": "Mehmet Özdemir, 9 Aralık 2026 sohbet talimatı",
+      "status": "approved",
+      "authority": {
+        "kind": "user",
+        "reference": "Mehmet Özdemir sohbet mesajı, 2026-12-09 13:53"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-09",
+        "REQ-16"
+      ]
+    },
+    {
+      "id": "DEC-07",
+      "topic": "data",
+      "title": "Sesli kitabın karnedeki yeri",
+      "question": "Değerlendirme olmadığı için Okundu sayılmıyor.",
+      "recommendation": "“Dinlendi” ayrı sayaç; okunan kitaba eklenmez",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Değerlendirme olmadığı için Okundu sayılmıyor.",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-10",
+        "REQ-11"
+      ]
+    },
+    {
+      "id": "DEC-08",
+      "topic": "roles",
+      "title": "Okuma görevleri altyapısı",
+      "question": "“Okuma görevlerim” mevcut Ödevlerim/Haftalık Ödevler altyapısına mı bağlanacak, ayrı mı? Görev tipleri: tüm kitap, bölüm, sesli dinleme?",
+      "recommendation": "Mevcut ödev altyapısına “okuma görevi” tipi; ilk sürümde tüm kitap görevi",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Ödev ve son gün kurgusal. Mevcut Ödevlerim/Haftalık Ödevler ile ilişki belirsiz.",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-18",
+        "REQ-14"
+      ]
+    },
+    {
+      "id": "DEC-09",
+      "topic": "lifecycle",
+      "title": "Yarıda bırakma ve kayıt",
+      "question": "Prototip cevapları bellekte tutuyor; her cevap mı, test sonu mu kaydedilir?",
+      "recommendation": "Her cevap anında kaydedilir; kaldığı sorudan devam",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Prototip cevapları bellekte tutuyor; her cevap mı, test sonu mu kaydedilir?",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-12",
+        "REQ-13"
+      ]
+    },
+    {
+      "id": "DEC-10",
+      "topic": "scope",
+      "title": "Standart kitap “okudum” beyanı",
+      "question": "Okuduğunu kanıtlama yok; ISBN ile öğrencinin kendi kitabını eklemesi açık.",
+      "recommendation": "Beyan + değerlendirme yeterli; ISBN ekleme v2",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Okuduğunu kanıtlama yok; ISBN ile öğrencinin kendi kitabını eklemesi açık.",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-02",
+        "REQ-03"
+      ]
+    },
+    {
+      "id": "DEC-11",
+      "topic": "rollout",
+      "title": "Yayına alma",
+      "question": "Hangi okullarla pilot? Tüm B2B okullara mı açılır?",
+      "recommendation": "Önce 10-20 pilot özel okul, 1 dönem; sonra tüm B2B okullar",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Hangi okullarla pilot? Tüm B2B okullara mı açılır?",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-01"
+      ]
+    },
+    {
+      "id": "DEC-12",
+      "topic": "migration",
+      "title": "Mevcut sesli kitap verisi",
+      "question": "Sesli kitap arşivi ve dinleme geçmişi yeni karneye taşınacak mı?",
+      "recommendation": "Arşiv aynen kalır; geçmiş dinlemeler karneye geriye dönük eklenmez",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Sesli kitap arşivi ve dinleme geçmişi yeni karneye taşınacak mı?",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-10"
+      ]
+    },
+    {
+      "id": "DEC-13",
+      "topic": "privacy",
+      "title": "Okuma verisinin görünürlüğü",
+      "question": "Beceri ve puanları öğretmen, veli, okul yöneticisi görecek mi?",
+      "recommendation": "Öğretmen ve okul yöneticisi sınıf bazında; veli kendi çocuğunu",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Beceri ve puanları öğretmen, veli, okul yöneticisi görecek mi?",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-11",
+        "REQ-14"
+      ]
+    },
+    {
+      "id": "DEC-15",
+      "topic": "scope",
+      "title": "Değerlendirme soruları nerede çalışır?",
+      "question": "Sorular H5P şablonunun (özel HTML blok) içinde mi gösterilir, puan/eşik/deneme kim hesaplar?",
+      "recommendation": "Soru ekranı şablonda; puan, %70 eşiği ve deneme sayısı Derslig tarafında hesaplanır, şablon cevapları bildirir",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Sorular H5P şablonunun (özel HTML blok) içinde mi gösterilir, puan/eşik/deneme kim hesaplar?",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-04",
+        "REQ-05"
+      ]
+    },
+    {
+      "id": "DEC-14",
+      "topic": "ui",
+      "title": "Kitaplar giriş paneli",
+      "question": "Seri ve hedef sistemi yok; panel yalnız mevcut veriden mi beslenmeli?",
+      "recommendation": "Okuma özetim, devam et, ödevler, beceri önerisi",
+      "decision": "Seri ve hedef gösterilmez (sistemde yok). Panel yalnız okuma özeti, devam, ödev ve öneriden oluşur; site ders kartı tasarımına uyar.",
+      "rationale": "Mehmet Özdemir geri bildirimi: site tasarımına uygun değil, seri yok, hedef yok",
+      "status": "approved",
+      "authority": {
+        "kind": "user",
+        "reference": "Mehmet Özdemir sohbet mesajı, 2026-12-09 13:58"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-15"
+      ]
+    },
+    {
+      "id": "DEC-16",
+      "topic": "data",
+      "title": "Öneri mantığı",
+      "question": "“Senin için öneriler” neye göre seçilir: en zayıf beceri, sınıf düzeyi, öğretmen listesi?",
+      "recommendation": "Okunmamış, ödev olmayan kitaplardan; en zayıf beceriyi çok ölçen (önce Zenginleştirilmiş) 4 kitap",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Öneri, beceri etiketlerine (DEC-01) bağlı",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-15"
+      ]
+    },
+    {
+      "id": "DEC-17",
+      "topic": "ui",
+      "title": "Okuma Karnem sayfaya gömülü",
+      "question": "Karne ayrı sayfa mı, Kitaplar sayfasında mı?",
+      "recommendation": "Kitaplar sayfasında; okuma geçmişi aylık grafikte, beceri karnesi ayrı bölüm; rozetler çıkarıldı",
+      "decision": "Okuma Karnem ayrı ekran olmaktan çıktı, Kitaplar sayfasına yedirildi; aylık okuma grafiği eklendi; “Öğretmenimin verdiği kitaplar” → “Okuma görevlerim”.",
+      "rationale": "Mehmet Özdemir talimatı",
+      "status": "approved",
+      "authority": {
+        "kind": "user",
+        "reference": "Mehmet Özdemir sohbet mesajı, 2026-12-09 21:09"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-11",
+        "REQ-17",
+        "REQ-18"
+      ]
+    },
+    {
+      "id": "DEC-18",
+      "topic": "data",
+      "title": "Aylık grafik ve dönem",
+      "question": "Grafik eğitim yılı (Eylül–Haziran) mı, son 12 ay mı? Sesli kitaplar grafiğe girer mi?",
+      "recommendation": "Eğitim yılı; yalnız Okundu kitaplar (sesli ayrı sayaç); ay = değerlendirmenin geçildiği tarih",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Veri ve raporlama tanımı",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-17"
+      ]
+    },
+    {
+      "id": "DEC-19",
+      "topic": "ui",
+      "title": "Giriş sayfası: A Panel mi, B Okuma adaları mı?",
+      "question": "İki giriş tasarımı prototipte yan yana. A bilgi yoğun, sitenin kart diline yakın; B oyunlaştırılmış, 1–4. sınıfa daha çekici ama özet/grafik/karne ikinci tıkta.",
+      "recommendation": "Okul öncesi/1–4. sınıfta B, 5+ sınıfta A; ya da B + “Okuma karnem” butonuyla A",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "İki giriş tasarımı prototipte yan yana. A bilgi yoğun, sitenin kart diline yakın; B oyunlaştırılmış, 1–4. sınıfa daha çekici ama özet/grafik/karne ikinci tıkta.",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-15",
+        "REQ-19"
+      ]
+    },
+    {
+      "id": "DEC-20",
+      "topic": "privacy",
+      "title": "Okuma Ligi kuralları",
+      "question": "Lig grubu sınıf mı, okul mu, Derslig geneli mi? Puan kuralı (kitap +50, doğru +5, sesli +10)? Bireysel sıralama zayıf okuyucuyu caydırabilir; mevcut Derslig Ligleri ile birleşir mi?",
+      "recommendation": "Sınıf içi, aylık, 10’luk gruplar; ilk 3 üst gruba; mevcut Ligler altyapısıyla aynı mantık; soru tekrarı puanı şişirmesin diye kitap başına puan bir kez",
+      "decision": "AÇIK — prototip önerilen davranışla gösteriyor, onay yok",
+      "rationale": "Lig grubu sınıf mı, okul mu, Derslig geneli mi? Puan kuralı (kitap +50, doğru +5, sesli +10)? Bireysel sıralama zayıf okuyucuyu caydırabilir; mevcut Derslig Ligleri ile birleşir mi?",
+      "status": "open",
+      "authority": {
+        "kind": "user",
+        "reference": "Karar sahibi Mehmet Özdemir; onay bekliyor"
+      },
+      "source_ids": [
+        "SRC-01"
+      ],
+      "requirement_ids": [
+        "REQ-20"
+      ]
+    }
+  ],
+  "technical_mappings": [],
+  "frontend_contract": {
+    "entry": "Öğrenci paneli > Kitaplar (DEC-04)",
+    "roles": "Öğrenci (okulu Derslig B2B)",
+    "states": "Okunmadı, Devam ediyor, Tekrar dene, Okundu; sesli: Dinle/Dinlendi; bölüm: kilitli/açık/bitti",
+    "interaction": "Tek soru/ekran, seçim+onay; bölüm kilitleri; zenginleştirme açılışı; içerikler H5P oynatıcıda; giriş ekranı öğrenci paneli + liste",
+    "persistence": "Prototipte bellek; üründe sunucu (DEC-09)",
+    "mobile": "390px yatay taşma yok; ızgara 2 sütun"
+  },
+  "backend_contracts": [],
+  "scope_changes": [],
+  "open_questions": [
+    "DEC-01: Beceri seti ve soru-beceri etiketi",
+    "DEC-02: Okundu eşiği ve tekrar deneme",
+    "DEC-03: Standart kitapta soru sayısı",
+    "DEC-04: Menü yeri",
+    "DEC-05: Zenginleştirilmiş bölüm kuralı ve erişim",
+    "DEC-07: Sesli kitabın karnedeki yeri",
+    "DEC-08: Okuma görevleri altyapısı",
+    "DEC-09: Yarıda bırakma ve kayıt",
+    "DEC-10: Standart kitap “okudum” beyanı",
+    "DEC-11: Yayına alma",
+    "DEC-12: Mevcut sesli kitap verisi",
+    "DEC-13: Okuma verisinin görünürlüğü",
+    "DEC-15: Değerlendirme soruları nerede çalışır?",
+    "DEC-16: Öneri mantığı",
+    "DEC-18: Aylık grafik ve dönem",
+    "DEC-19: Giriş sayfası: A Panel mi, B Okuma adaları mı?",
+    "DEC-20: Okuma Ligi kuralları"
+  ],
+  "review": {
+    "status": "pending",
+    "reviewer": "",
+    "checked_at": "",
+    "conclusion": "",
+    "contradictions": [],
+    "decision_sha256": "",
+    "artifact_hashes": {}
+  }
+}

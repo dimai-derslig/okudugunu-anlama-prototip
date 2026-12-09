@@ -1,0 +1,39 @@
+{
+  "errors": [
+    "Karar kaydı ready değil; TASLAK olarak sun",
+    "İlgili güncel codebase kanıtı eksik",
+    "Veri etkisi için DB şema kanıtı eksik",
+    "DEC-01: karar açık/onaysız",
+    "DEC-02: karar açık/onaysız",
+    "DEC-03: karar açık/onaysız",
+    "DEC-04: karar açık/onaysız",
+    "DEC-05: karar açık/onaysız",
+    "DEC-07: karar açık/onaysız",
+    "DEC-08: karar açık/onaysız",
+    "DEC-09: karar açık/onaysız",
+    "DEC-10: karar açık/onaysız",
+    "DEC-11: karar açık/onaysız",
+    "DEC-12: karar açık/onaysız",
+    "DEC-13: karar açık/onaysız",
+    "DEC-15: karar açık/onaysız",
+    "DEC-16: karar açık/onaysız",
+    "DEC-18: karar açık/onaysız",
+    "DEC-19: karar açık/onaysız",
+    "DEC-20: karar açık/onaysız",
+    "Codebase eşlemesi olmayan kabul kriteri var",
+    "Veri etkisinin şema eşlemesi eksik",
+    "İşlem sözleşmesi olmayan backend kabul kriteri var",
+    "Açık ürün/teknik karar var",
+    "MD nihai devir durumu tutarsız",
+    "Anlam/tutarlılık incelemesi eksik",
+    "Kararlar incelemeden sonra değişmiş/inceleme hash eksik",
+    "İncelenen HTML/MD/kabul/geliştirici manifesti kaydı eksik veya fazla"
+  ],
+  "status": "FAIL",
+  "scope": "Statik teslim tutarlılığı; işlev/görünüm/codebase kanıtı değildir",
+  "warnings": [
+    "REQ-13: KOŞULMADI",
+    "REQ-14: KOŞULMADI"
+  ],
+  "handoff_status": "BLOCKED"
+}

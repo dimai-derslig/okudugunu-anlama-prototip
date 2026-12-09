@@ -1,0 +1,27 @@
+{
+  "html_sha256": "fe8678148228ae5cd52073fc461f7accc556775eb65913641b143d8861c84d73",
+  "status": "GEÇTİ",
+  "tool": "Playwright ekran görüntüsü + göz kontrolü (Claude)",
+  "timestamp": "2026-12-09T18:51:19+00:00",
+  "screenshots": [
+    "dogrulama/ekran/01-liste-1280.png",
+    "dogrulama/ekran/02-detay-standart.png",
+    "dogrulama/ekran/03-sonuc-okundu.png",
+    "dogrulama/ekran/04-zengin-bolumler.png",
+    "dogrulama/ekran/05-zen.png",
+    "dogrulama/ekran/06-okuyucu.png",
+    "dogrulama/ekran/07-soru-hata.png",
+    "dogrulama/ekran/08-sesli.png",
+    "dogrulama/ekran/09-karne-1280.png",
+    "dogrulama/ekran/10-panel-sonra.png",
+    "dogrulama/ekran/11-grafik-ekim.png",
+    "dogrulama/ekran/12-adalar.png",
+    "dogrulama/ekran/13-ada-zengin.png",
+    "dogrulama/ekran/m-adalar.png",
+    "dogrulama/ekran/m-detay.png",
+    "dogrulama/ekran/m-karne.png",
+    "dogrulama/ekran/m-liste.png",
+    "dogrulama/ekran/m-soru.png"
+  ],
+  "note": "Liste, detay, zengin bölümler, sonuç, karne ve mobil ekranlar incelendi. Derslig canlı ekranıyla piksel karşılaştırması yapılmadı."
+}

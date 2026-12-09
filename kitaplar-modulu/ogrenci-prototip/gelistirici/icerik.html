@@ -1,0 +1,337 @@
+<div id="kp" class="kp">
+
+  <aside class="kp-rehber" aria-label="Prototip akış rehberi">
+    <div class="kp-rehber-ust">
+      <span class="kp-taslak">TASLAK</span>
+      <strong>Prototip akış rehberi</strong>
+      <span class="kp-rehber-not">Bu şerit üründe görünmez; akışlar arasında geçiş içindir.</span>
+    </div>
+    <div class="kp-akislar" role="tablist" aria-label="Öğrenci akışları">
+      <button type="button" role="tab" data-akis="standart">1 · Standart kitap</button>
+      <button type="button" role="tab" data-akis="zengin">2 · Zenginleştirilmiş</button>
+      <button type="button" role="tab" data-akis="dijital">3 · Tam dijital</button>
+      <button type="button" role="tab" data-akis="sesli">4 · Sesli kitap</button>
+      <button type="button" role="tab" data-akis="karne">5 · Özet, grafik &amp; karne</button>
+    </div>
+    <ol id="kp-adimlar" class="kp-adimlar" aria-label="Akış adımları"></ol>
+    <div class="kp-tasarim" role="group" aria-label="Giriş sayfası tasarımı">
+      <span>Giriş sayfası tasarımı:</span>
+      <button type="button" data-tasarim="A">A · Panel</button>
+      <button type="button" data-tasarim="B">B · Okuma adaları</button>
+    </div>
+    <div class="kp-rehber-alt">
+      <label class="kp-sec"><input type="checkbox" id="kp-hata-sim"> Kayıt hatası simüle et</label>
+      <button type="button" class="kp-link" id="kp-sifirla">Demoyu sıfırla</button>
+    </div>
+  </aside>
+
+  <!-- 1. KİTAPLAR LİSTESİ -->
+  <section class="kp-ekran" data-ekran="liste" data-requirement="REQ-01">
+    <div class="kp-baslik"><h1>Kitaplar</h1></div>
+    <div class="kp-cizgi"></div>
+    <nav class="kp-sayfa-nav" aria-label="Sayfa içi bölümler" data-requirement="REQ-11">
+      <button type="button" data-kaydir="kp-b-ozet">📊 Okuma özetim</button>
+      <button type="button" data-kaydir="kp-b-gorev">📝 Okuma görevlerim <span id="kp-nav-gorev" class="kp-nav-sayi"></span></button>
+      <button type="button" data-kaydir="kp-b-karne">🎯 Beceri karnem</button>
+      <button type="button" data-kaydir="kp-b-oneri">✨ Önerilen</button>
+      <button type="button" data-kaydir="kp-b-kitaplar">📚 Tüm kitaplar</button>
+    </nav>
+    <div class="kp-dash" data-requirement="REQ-15">
+      <section id="kp-b-ozet" class="kp-dash-blok">
+        <h2 class="kp-bolum-baslik">OKUMA ÖZETİM</h2>
+        <div class="kp-ozet-izgara">
+          <div class="kp-ozet-kart kp-c1"><b id="kp-dash-okunan"></b><span>Okuduğum kitap</span></div>
+          <div class="kp-ozet-kart kp-c2"><b id="kp-dash-sayfa"></b><span>Okuduğum sayfa</span></div>
+          <div class="kp-ozet-kart kp-c3"><b id="kp-dash-anlama"></b><span>Okuduğunu anlama</span></div>
+          <div class="kp-ozet-kart kp-c4"><b id="kp-dash-dinlenen"></b><span>Dinlediğim sesli kitap</span></div>
+        </div>
+      </section>
+      <div class="kp-dash-alt">
+        <section class="kp-dash-blok">
+          <h2 class="kp-bolum-baslik">KALDIĞIN YERDEN DEVAM ET</h2>
+          <div id="kp-dash-devam" class="kp-devam"></div>
+        </section>
+        <section id="kp-b-gorev" class="kp-dash-blok" data-requirement="REQ-18">
+          <div class="kp-bolum-ust">
+            <h2 class="kp-bolum-baslik">OKUMA GÖREVLERİM</h2>
+            <div class="kp-mini-sekme" role="tablist" aria-label="Görev durumu">
+              <button type="button" role="tab" data-gorev-sekme="aktif">Aktif <span id="kp-g-aktif-n"></span></button>
+              <button type="button" role="tab" data-gorev-sekme="tamam">Tamamlanan <span id="kp-g-tamam-n"></span></button>
+            </div>
+          </div>
+          <div id="kp-gorevler" class="kp-gorev-liste"></div>
+        </section>
+      </div>
+      <div class="kp-dash-alt kp-dash-alt-esit">
+        <section class="kp-dash-blok" data-requirement="REQ-17">
+          <div class="kp-bolum-ust">
+            <h2 class="kp-bolum-baslik">AYLIK OKUMA</h2>
+            <div class="kp-mini-sekme" role="tablist" aria-label="Grafik ölçüsü">
+              <button type="button" role="tab" data-olcu="kitap">Kitap</button>
+              <button type="button" role="tab" data-olcu="sayfa">Sayfa</button>
+            </div>
+          </div>
+          <div class="kp-grafik-kart">
+            <div id="kp-grafik" class="kp-grafik" role="group" aria-label="2026-2027 eğitim yılı aylık okuma"></div>
+            <div class="kp-ay-detay">
+              <strong id="kp-ay-baslik"></strong>
+              <ul id="kp-ay-liste" class="kp-gecmis"></ul>
+              <p id="kp-ay-bos" class="kp-kucuk" hidden>Bu ay henüz kitap bitirmedin.</p>
+            </div>
+          </div>
+        </section>
+        <section id="kp-b-karne" class="kp-dash-blok" data-requirement="REQ-11">
+          <h2 class="kp-bolum-baslik">BECERİ KARNEM</h2>
+          <div class="kp-karne-kart">
+            <p class="kp-kucuk">Bitirdiğin kitapların sorularındaki doğru oranın.</p>
+            <div id="kp-k-beceri"></div>
+            <p id="kp-k-oneri" class="kp-oneri"></p>
+          </div>
+        </section>
+      </div>
+      <section id="kp-b-oneri" class="kp-dash-blok">
+        <h2 class="kp-bolum-baslik">SENİN İÇİN ÖNERİLER</h2>
+        <p id="kp-dash-oneri-not" class="kp-kucuk"></p>
+        <div id="kp-dash-oneri" class="kp-oneri-satir"></div>
+      </section>
+    </div>
+    <h2 id="kp-b-kitaplar" class="kp-bolum-baslik kp-liste-baslik">TÜM KİTAPLAR</h2>
+    <div class="kp-filtre">
+      <div class="kp-sekmeler" role="tablist" aria-label="Kitap türü">
+        <button type="button" role="tab" data-filtre="tumu">Tümü</button>
+        <button type="button" role="tab" data-filtre="dijital">Dijital</button>
+        <button type="button" role="tab" data-filtre="zengin">Zenginleştirilmiş</button>
+        <button type="button" role="tab" data-filtre="standart">Standart</button>
+        <button type="button" role="tab" data-filtre="sesli">Sesli</button>
+      </div>
+      <div class="kp-filtre-sag">
+        <label class="kp-gizli" for="kp-ara">Kitap ara</label>
+        <input id="kp-ara" class="form-control" type="search" placeholder="Kitap veya yazar ara">
+        <label class="kp-gizli" for="kp-durum">Durum</label>
+        <select id="kp-durum" class="form-control">
+          <option value="tumu">Tüm durumlar</option>
+          <option value="yeni">Okunmadı</option>
+          <option value="devam">Devam ediyor</option>
+          <option value="okundu">Okundu</option>
+        </select>
+      </div>
+    </div>
+    <div id="kp-izgara" class="kp-izgara"></div>
+    <div id="kp-bos" class="kp-bos" hidden data-requirement="REQ-12">
+      <strong>Bu filtreye uygun kitap yok.</strong>
+      <span>Aramayı temizle veya başka bir tür seç.</span>
+      <button type="button" class="btn" id="kp-filtre-temizle">Filtreleri temizle</button>
+    </div>
+  </section>
+
+  <!-- 1B. OKUMA ADALARI (giriş tasarımı B) -->
+  <section class="kp-ekran" data-ekran="adalar" data-requirement="REQ-19" hidden>
+    <div class="kp-baslik"><div><h1>Okuma Adaları</h1><span class="kp-kucuk">Her ada bir kitap türü. Kitap bitir, puan topla, ligde yüksel.</span></div><button type="button" class="btn kp-btn-ikincil" data-git="karne">Okuma karnem</button></div>
+    <div class="kp-adalar-izgara">
+      <div class="kp-deniz" aria-label="Kitap adaları haritası">
+        <button type="button" class="kp-ada kp-ada-zengin" data-ada="zengin">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="92" rx="74" ry="14" fill="#03b0b9" opacity=".35"/><path d="M10 88 Q30 52 80 50 Q130 52 150 88 Z" fill="#fcd638"/><path d="M30 80 Q52 34 84 40 Q114 44 128 80 Z" fill="#2ecc71"/><path d="M60 80 Q72 52 96 58 Q110 64 112 80 Z" fill="#27ae60"/><rect x="62" y="64" width="34" height="20" rx="4" fill="#fa861b"/><path d="M62 70 Q79 54 96 70" fill="#f39c12"/><rect x="76" y="68" width="6" height="8" rx="1" fill="#fcd638"/><rect x="108" y="30" width="3" height="40" fill="#111827"/><path d="M111 30 L132 37 L111 44 Z" fill="#e50069"/></svg>
+          <span class="kp-ada-etiket"><b>Zenginleştirilmiş Ada</b><small>Bölüm bölüm oku, her bölümde bir sandık aç</small><span class="kp-ada-ilerleme"><i id="kp-ada-bar-zengin"></i></span><em id="kp-ada-say-zengin"></em></span>
+        </button>
+        <button type="button" class="kp-ada kp-ada-dijital" data-ada="dijital">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="92" rx="74" ry="14" fill="#03b0b9" opacity=".35"/><path d="M12 88 Q34 54 80 52 Q126 54 148 88 Z" fill="#fcd638"/><path d="M36 82 Q56 44 82 48 Q110 50 124 82 Z" fill="#2ecc71"/><rect x="62" y="22" width="40" height="56" rx="6" fill="#111827"/><rect x="66" y="27" width="32" height="44" rx="3" fill="#6c5ce7"/><rect x="70" y="33" width="24" height="3" rx="1.5" fill="#ffffff"/><rect x="70" y="40" width="20" height="3" rx="1.5" fill="#ffffff" opacity=".7"/><rect x="70" y="47" width="22" height="3" rx="1.5" fill="#ffffff" opacity=".7"/><circle cx="82" cy="75" r="2" fill="#ffffff"/><circle cx="118" cy="40" r="5" fill="#fcd638"/><circle cx="44" cy="46" r="3" fill="#ffffff"/></svg>
+          <span class="kp-ada-etiket"><b>Dijital Kitaplar Adası</b><small>Kitabın tamamı burada, sayfa sayfa</small><span class="kp-ada-ilerleme"><i id="kp-ada-bar-dijital"></i></span><em id="kp-ada-say-dijital"></em></span>
+        </button>
+        <button type="button" class="kp-ada kp-ada-standart" data-ada="standart">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="92" rx="74" ry="14" fill="#03b0b9" opacity=".35"/><path d="M14 88 Q36 56 80 54 Q124 56 146 88 Z" fill="#fcd638"/><path d="M40 84 Q60 56 84 58 Q108 60 120 84 Z" fill="#27ae60"/><path d="M70 82 L74 26 L90 26 L94 82 Z" fill="#ffffff"/><rect x="72" y="40" width="20" height="8" fill="#e50069"/><rect x="73" y="60" width="18" height="8" fill="#e50069"/><rect x="70" y="16" width="24" height="12" rx="2" fill="#cc2f3c"/><path d="M68 16 L82 6 L96 16 Z" fill="#111827"/><path d="M94 22 L140 12 L140 32 Z" fill="#fcd638" opacity=".75"/></svg>
+          <span class="kp-ada-etiket"><b>Değerlendirme Adası</b><small>Elindeki kitabı okudun mu? Fener seni sınasın</small><span class="kp-ada-ilerleme"><i id="kp-ada-bar-standart"></i></span><em id="kp-ada-say-standart"></em></span>
+        </button>
+        <button type="button" class="kp-ada kp-ada-sesli" data-ada="sesli">
+          <svg viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="92" rx="74" ry="14" fill="#03b0b9" opacity=".35"/><path d="M12 88 Q34 54 80 52 Q126 54 148 88 Z" fill="#fcd638"/><path d="M34 82 Q54 48 80 50 Q108 52 126 82 Z" fill="#2ecc71"/><path d="M98 24 L98 62" stroke="#e50069" stroke-width="5"/><path d="M98 24 L124 18 L124 30 L98 36 Z" fill="#e50069"/><circle cx="90" cy="64" r="9" fill="#e50069"/><path d="M58 42 L58 70" stroke="#1aa3d9" stroke-width="4"/><circle cx="52" cy="71" r="7" fill="#1aa3d9"/><path d="M40 30 q6 -6 12 0" stroke="#ffffff" stroke-width="3" fill="none"/></svg>
+          <span class="kp-ada-etiket"><b>Sesli Kitaplar Adası</b><small>Dinle, hayal et</small><span class="kp-ada-ilerleme"><i id="kp-ada-bar-sesli"></i></span><em id="kp-ada-say-sesli"></em></span>
+        </button>
+        <button type="button" class="kp-liman" data-kaydir="kp-ada-gorev">
+          <span class="kp-liman-ikon" aria-hidden="true">⚓</span>
+          <span><b>Görev Limanı</b><small id="kp-liman-alt"></small></span>
+        </button>
+      </div>
+      <aside class="kp-adalar-yan">
+        <div class="kp-lig" data-requirement="REQ-20">
+          <div class="kp-lig-ust"><span class="kp-lig-kupa" aria-hidden="true">🏆</span><div><b>Okuma Ligi · Aralık</b><small>3-A · Kitap Kurtları grubu</small></div></div>
+          <div class="kp-lig-ben"><span>Sıran</span><b id="kp-lig-sira"></b><span>Puanın</span><b id="kp-lig-puan"></b></div>
+          <ol id="kp-lig-tablo" class="kp-lig-tablo"></ol>
+          <p class="kp-kucuk">İlk 3 Şubat'ta bir üst gruba çıkar. Puan: bitirilen kitap +50, doğru cevap +5, dinlenen sesli kitap +10.</p>
+          <p class="kp-kucuk kp-ornek">Sınıf arkadaşı adları ve puanları örnektir.</p>
+        </div>
+        <div id="kp-ada-gorev" class="kp-ada-gorev" data-requirement="REQ-18">
+          <h2 class="kp-bolum-baslik">GÖREVLERİM</h2>
+          <div id="kp-ada-gorevler" class="kp-gorev-liste"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 1C. ADA İÇİ -->
+  <section class="kp-ekran" data-ekran="ada" data-requirement="REQ-19" hidden>
+    <button type="button" class="kp-geri" data-git="liste">‹ Haritaya dön</button>
+    <div id="kp-ada-bas" class="kp-ada-bas">
+      <div id="kp-ada-resim" class="kp-ada-resim"></div>
+      <div><h1 id="kp-ada-ad"></h1><p id="kp-ada-alt"></p>
+        <div class="kp-ada-ozet"><b id="kp-ada-okundu"></b><span>okundu</span><b id="kp-ada-puan"></b><span>bu adadan lig puanı</span></div></div>
+    </div>
+    <div id="kp-ada-izgara" class="kp-izgara"></div>
+  </section>
+
+  <!-- 2. KİTAP DETAYI -->
+  <section class="kp-ekran" data-ekran="detay" data-requirement="REQ-02" hidden>
+    <button type="button" class="kp-geri" data-git="liste">‹ Kitaplar</button>
+    <div class="kp-detay">
+      <img id="kp-d-kapak" class="kp-d-kapak" alt="">
+      <div class="kp-d-bilgi">
+        <span id="kp-d-tip" class="kp-rozet"></span>
+        <h1 id="kp-d-ad"></h1>
+        <dl class="kp-kunye">
+          <dt>Yazar</dt><dd id="kp-d-yazar"></dd>
+          <dt>Yayınevi</dt><dd id="kp-d-yayinevi"></dd>
+          <dt>Sayfa</dt><dd id="kp-d-sayfa"></dd>
+          <dt>Sınıf</dt><dd id="kp-d-sinif"></dd>
+          <dt>Tür</dt><dd id="kp-d-tur"></dd>
+        </dl>
+        <p id="kp-d-ozet" class="kp-ozet"></p>
+        <div id="kp-d-odev" class="kp-uyari" hidden></div>
+        <div id="kp-d-aciklama" class="kp-tip-aciklama"></div>
+        <div id="kp-d-cta" class="kp-cta"></div>
+      </div>
+    </div>
+    <div id="kp-bolumler" class="kp-bolumler" hidden data-requirement="REQ-06">
+      <h2>Bölümler</h2>
+      <ol id="kp-bolum-liste"></ol>
+    </div>
+  </section>
+
+  <!-- 3. STANDART: OKUDUM ONAYI -->
+  <section class="kp-ekran" data-ekran="onay" data-requirement="REQ-03" hidden>
+    <button type="button" class="kp-geri" data-git="detay">‹ Kitaba dön</button>
+    <div class="kp-kart kp-onay">
+      <h1>Değerlendirmeye başlamadan önce</h1>
+      <p>Bu kitabı Derslig'de değil, <strong>elindeki basılı kitaptan</strong> okuyorsun. Sorular kitabın tamamından gelir.</p>
+      <ul class="kp-madde">
+        <li id="kp-o-soru"></li>
+        <li>Soruları cevaplarken kitaba bakmadan, hatırladıklarınla cevapla.</li>
+        <li>%70 ve üzeri doğru cevapla kitap <strong>Okundu</strong> olur.</li>
+      </ul>
+      <label class="kp-onay-kutu"><input type="checkbox" id="kp-o-okudum"> Kitabı baştan sona okudum.</label>
+      <button type="button" class="btn" id="kp-o-basla" disabled>Değerlendirmeye başla</button>
+    </div>
+  </section>
+
+  <!-- 4. DİJİTAL OKUYUCU -->
+  <section class="kp-ekran" data-ekran="okuyucu" data-requirement="REQ-09" hidden>
+    <div class="kp-oku-ust">
+      <button type="button" class="kp-geri" data-git="detay">‹ Kitaba dön</button>
+      <strong id="kp-r-ad"></strong>
+      <span id="kp-r-sayfa" class="kp-r-sayfa"></span>
+    </div>
+    <div class="kp-ilerleme" aria-hidden="true"><i id="kp-r-bar"></i></div>
+    <div class="kp-h5p" data-requirement="REQ-16">
+      <div class="kp-h5p-ust"><span class="kp-h5p-logo">H5P</span><span>Interactive Book</span><code>H5P.InteractiveBook</code></div>
+      <figure class="kp-sayfa">
+        <img id="kp-r-img" alt="Kitap sayfası">
+        <figcaption id="kp-r-not" class="kp-r-not"></figcaption>
+      </figure>
+      <div class="kp-h5p-alt">Derslig H5P oynatıcısı · sayfa ilerlemesi xAPI ile kaydedilir</div>
+    </div>
+    <div class="kp-oku-alt">
+      <button type="button" class="btn kp-btn-ikincil" id="kp-r-onceki">Önceki sayfa</button>
+      <button type="button" class="btn" id="kp-r-sonraki">Sonraki sayfa</button>
+      <button type="button" class="btn kp-btn-pembe" id="kp-r-bitir" hidden>Okumayı bitir, sorulara geç</button>
+    </div>
+  </section>
+
+  <!-- 5. DEĞERLENDİRME -->
+  <section class="kp-ekran" data-ekran="soru" data-requirement="REQ-04" hidden>
+    <div class="kp-soru-ust">
+      <span id="kp-s-baslik" class="kp-s-baslik"></span>
+      <span id="kp-s-sayac" class="kp-s-sayac"></span>
+    </div>
+    <div class="kp-ilerleme" aria-hidden="true"><i id="kp-s-bar"></i></div>
+    <div class="kp-kart">
+      <h2 id="kp-s-metin" class="kp-s-metin"></h2>
+      <div id="kp-s-secenekler" class="kp-secenekler" role="radiogroup" aria-labelledby="kp-s-metin"></div>
+      <div id="kp-s-hata" class="kp-hata" role="alert" hidden data-requirement="REQ-12">
+        Cevabın kaydedilemedi. İnternet bağlantını kontrol edip tekrar dene; cevabın kaybolmadı.
+        <button type="button" class="kp-link" id="kp-s-tekrar">Tekrar dene</button>
+      </div>
+      <div class="kp-soru-alt">
+        <button type="button" class="kp-link" id="kp-s-cik">Daha sonra devam et</button>
+        <button type="button" class="btn" id="kp-s-onayla" disabled>Cevabı onayla</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SONUÇ -->
+  <section class="kp-ekran" data-ekran="sonuc" data-requirement="REQ-05 REQ-08" hidden>
+    <div class="kp-kart kp-sonuc">
+      <div id="kp-c-halka" class="kp-halka"><b id="kp-c-yuzde"></b><span>doğru</span></div>
+      <h1 id="kp-c-baslik"></h1>
+      <p id="kp-c-metin"></p>
+      <div id="kp-c-rozet" class="kp-okundu" hidden>✓ Okundu</div>
+      <div id="kp-c-zen" class="kp-zen-acildi" hidden data-requirement="REQ-07">
+        <strong>Yeni içerik açıldı:</strong> <span id="kp-c-zen-ad"></span>
+      </div>
+      <div id="kp-c-beceri" class="kp-c-beceri"></div>
+      <div id="kp-c-cta" class="kp-cta kp-cta-orta"></div>
+    </div>
+  </section>
+
+  <!-- 7. ZENGİNLEŞTİRME -->
+  <section class="kp-ekran" data-ekran="zen" data-requirement="REQ-07" hidden>
+    <button type="button" class="kp-geri" data-git="detay">‹ Kitaba dön</button>
+    <div class="kp-kart kp-zen">
+      <span id="kp-z-tur" class="kp-rozet kp-rozet-turuncu"></span>
+      <h1 id="kp-z-ad"></h1>
+      <div class="kp-h5p" data-requirement="REQ-16">
+        <div class="kp-h5p-ust"><span class="kp-h5p-logo">H5P</span><span id="kp-z-h5p-ad"></span><code id="kp-z-h5p"></code></div>
+        <div class="kp-h5p-govde">
+          <div id="kp-z-video" class="kp-video" hidden>▶ Video</div>
+          <ul id="kp-z-liste" class="kp-madde"></ul>
+        </div>
+        <div class="kp-h5p-alt">Derslig H5P oynatıcısı · tamamlanma xAPI ile kaydedilir</div>
+      </div>
+      <div class="kp-cta"><button type="button" class="btn" id="kp-z-devam">Devam et</button></div>
+    </div>
+  </section>
+
+  <!-- 8. SESLİ KİTAP -->
+  <section class="kp-ekran" data-ekran="sesli" data-requirement="REQ-10" hidden>
+    <button type="button" class="kp-geri" data-git="liste">‹ Kitaplar</button>
+    <div class="kp-kart kp-oynatici">
+      <img id="kp-a-kapak" class="kp-a-kapak" alt="">
+      <div class="kp-a-bilgi">
+        <span class="kp-rozet kp-rozet-pembe">Sesli kitap</span>
+        <h1 id="kp-a-ad"></h1>
+        <div class="kp-ilerleme"><i id="kp-a-bar"></i></div>
+        <div class="kp-a-sure"><span id="kp-a-gecen">0:00</span><span>4:30</span></div>
+        <div class="kp-cta">
+          <button type="button" class="btn kp-btn-pembe" id="kp-a-oynat">▶ Dinle</button>
+          <button type="button" class="btn kp-btn-ikincil" id="kp-a-bitir">Sona atla (demo)</button>
+        </div>
+        <p id="kp-a-durum" class="kp-a-durum"></p>
+        <p class="kp-a-not">Sesli kitaplarda değerlendirme yok; Okuma özetimde “Dinlendi” olarak sayılır, okunan kitap sayısına eklenmez.</p>
+      </div>
+    </div>
+  </section>
+
+  <details class="kp-test">
+    <summary>Test rehberi (insan kontrolü, ~5 dk)</summary>
+    <ol>
+      <li>Kitaplar açılışı: üstteki bölüm düğmeleri ilgili bölüme kaydırır. Okuma özetim, devam et, Okuma görevlerim (Aktif/Tamamlanan, kalan gün), Aylık okuma grafiği (Kitap/Sayfa; aya tıklayınca o ay okunan kitaplar), Beceri karnem ve öneriler görünür; kitap listesi en altta.</li>
+      <li>Liste: “Standart” sekmesine geç, durum filtresini “Okundu” yap → boş durum ve “Filtreleri temizle” görünür.</li>
+      <li>Rehberde “1 · Standart kitap” → detayda künye ve “Kitap Derslig'de değil” açıklaması var; “Okudum, değerlendirmeye geç”.</li>
+      <li>Onay kutusu işaretlenmeden “Değerlendirmeye başla” pasif; işaretleyince açılır.</li>
+      <li>Soruları cevapla: seçim yapmadan “Cevabı onayla” pasif; sayaç ve ilerleme çubuğu ilerler.</li>
+      <li>Yarıdan fazlası yanlış → eşik altı, “Tekrar dene” görünür, Okundu yazmaz. Tekrar deneyip %70+ → “Okundu”.</li>
+      <li>“2 · Zenginleştirilmiş”: Bölüm 2 kilitli; Bölüm 1 sorularında başarılı olunca bilgi kartı H5P oynatıcıda açılır ve Bölüm 2 kilidi kalkar. Tüm bölümler sonrası Final → Okundu.</li>
+      <li>“3 · Tam dijital”: sayfaları çevir; son sayfada “Okumayı bitir” çıkar; 10 soru sonrası sonuç ekranında beceri dağılımı görünür.</li>
+      <li>“4 · Sesli kitap”: Dinle/Sona atla → “Dinlendi”; özette okunan kitap sayısı değişmez, dinlenen artar.</li>
+      <li>Rehberde “Kayıt hatası simüle et” açıkken bir cevap onayla → hata mesajı, seçim korunur; “Tekrar dene” ile devam.</li>
+      <li>Rehberde “B · Okuma adaları”: giriş haritaya döner; 4 ada, Görev Limanı ve Okuma Ligi görünür. Bir adaya gir → o türün kitapları ve ilerlemesi; kitap bitirince lig puanın ve sıran değişir.</li>
+      <li>390 px genişlikte (mobil) liste, detay ve soru ekranlarında yatay kaydırma olmamalı.</li>
+    </ol>
+  </details>
+</div>

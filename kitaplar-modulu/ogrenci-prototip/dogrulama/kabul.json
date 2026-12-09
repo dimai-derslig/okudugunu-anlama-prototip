@@ -1,0 +1,198 @@
+[
+  {
+    "id": "REQ-01",
+    "scope": "ui",
+    "action": "Kitaplar sayfasının altındaki Tüm kitaplar bölümünde tür sekmesi, arama ve durum filtresini kullan",
+    "expected": "Kartlar tür şeridi, durum rozeti ve görevdeyse son günle listelenir",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T01",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-02",
+    "scope": "ui",
+    "action": "Bir kitabın kartına tıkla",
+    "expected": "Künye (yazar, yayınevi, sayfa, sınıf, tür), tip açıklaması, ödev uyarısı ve tipe göre ana eylem görünür",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T02",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-03",
+    "scope": "ui",
+    "action": "Standart kitapta “Okudum, değerlendirmeye geç”",
+    "expected": "“Kitabı baştan sona okudum” işaretlenmeden değerlendirme başlamaz",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T03",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-04",
+    "scope": "ui",
+    "action": "Değerlendirmede soruları cevapla",
+    "expected": "Sorular tek tek; seçim yapmadan onay pasif; sayaç ve ilerleme çubuğu ilerler",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T04",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-05",
+    "scope": "ui",
+    "action": "Değerlendirmeyi eşik altı ve üstü bitir",
+    "expected": "<%70: Okundu yazmaz, tekrar dene; ≥%70: Okundu rozeti ve kitap beceri dağılımı",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T05",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-06",
+    "scope": "ui",
+    "action": "Zenginleştirilmiş kitapta bölüm sorularını çöz",
+    "expected": "Sonraki bölümler ve final kilitli; 3 sorudan en az 2 doğru ile sonraki bölüm açılır",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T06",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-07",
+    "scope": "ui",
+    "action": "Bölüm geçilince açılan içeriğe git",
+    "expected": "Bölümün zenginleştirme içeriği (bilgi kartı, eşleştirme, video, sıralama) açılır",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T07",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-08",
+    "scope": "ui",
+    "action": "Tüm bölümlerden sonra finali çöz",
+    "expected": "Final ≥%70 → kitap Okundu",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T08",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-09",
+    "scope": "ui",
+    "action": "Tam dijital kitabı oku ve bitir",
+    "expected": "Sayfa çevirme, ilerleme, son sayfada “Okumayı bitir”; değerlendirme sonrası içerikler açılır",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T09",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-10",
+    "scope": "ui",
+    "action": "Sesli kitabı dinle",
+    "expected": "Oynatıcı; bitince “Dinlendi”, değerlendirme yok",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T10",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-11",
+    "scope": "ui",
+    "action": "Sayfa içi “Beceri karnem” düğmesine ya da sonuç ekranındaki “Beceri karneme bak”a tıkla",
+    "expected": "Ayrı karne sayfası yok; Kitaplar sayfasındaki Beceri karnem bölümüne kaydırır: 6 beceri çubuğu, en zayıf beceri ve önerilere bağlantı",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T11",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-12",
+    "scope": "ui",
+    "action": "Boş filtre sonucu ve cevap kaydı hatası",
+    "expected": "Boş durum + filtre temizle; kayıt hatasında seçim korunur, tekrar dene",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T12b",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-15",
+    "scope": "ui",
+    "action": "Kitaplar sayfasını aç; kitap bitirip geri dön",
+    "expected": "Sayfa içi bölüm düğmeleri; Okuma özetim (kitap, sayfa, anlama %, sesli); kaldığın yerden devam; beceriye göre 4 öneri. Seri ve hedef yok. Tüm kitaplar en altta; okuma sonrası güncellenir",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T15",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-16",
+    "scope": "ui",
+    "action": "Dijital kitabı ve açılan bir içeriği aç",
+    "expected": "Tüm içerikler Derslig H5P oynatıcı çerçevesinde açılır; içerik tipine göre H5P kütüphanesi (InteractiveBook, Accordion, DragText, InteractiveVideo, SortParagraphs, ImageHotspots, BranchingScenario, Blanks, ImageSlider)",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T16",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-17",
+    "scope": "ui",
+    "action": "Aylık okuma grafiğinde aylara tıkla, Kitap/Sayfa arasında geç",
+    "expected": "Eylül–Haziran 10 ay; gelecek aylar pasif; bu ay işaretli; seçili ayın okunan kitapları puanıyla listelenir (okuma geçmişi); ölçü kitap sayısı veya sayfa",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T17",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-18",
+    "scope": "ui",
+    "action": "Okuma görevlerim bölümünde Aktif/Tamamlanan arasında geç",
+    "expected": "Öğretmenin verdiği okuma görevleri: kitap, görev metni, veren, ilerleme (sayfa/bölüm/durum), son gün ve kalan gün (≤3 pembe); sayfa içi menüde aktif görev sayısı; tamamlanınca Tamamlanan sekmesine geçer",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T18",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-19",
+    "scope": "ui",
+    "action": "Giriş tasarımı B’de haritadan bir adaya gir, geri dön",
+    "expected": "Deniz haritasında 4 ada (Zenginleştirilmiş, Dijital, Değerlendirme, Sesli) okundu/toplam ilerlemesiyle; Görev Limanı aktif görev sayısı ve en yakın son günle; ada sayfasında o türün kitapları, okundu sayısı ve adadan gelen lig puanı; “Haritaya dön”",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T19",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-20",
+    "scope": "ui",
+    "action": "Okuma Ligi kartına bak; kitap bitir ve geri dön",
+    "expected": "Grup tablosu (10 kişi), öğrencinin sırası ve puanı vurgulu, ilk 3 üst grup çizgisi, puan kuralı yazılı; kitap bitince puan ve sıra güncellenir",
+    "method": "playwright-otomatik",
+    "status": "GEÇTİ",
+    "test_id": "T20",
+    "evidence": "dogrulama/islev.json"
+  },
+  {
+    "id": "REQ-13",
+    "scope": "backend",
+    "action": "Öğrenci değerlendirmeyi bitirir",
+    "expected": "Cevaplar ve sonuç sunucuda kaydedilir; aynı deneme iki kez gönderilirse tek kayıt; Okundu durumu geri alınmaz",
+    "method": "API/entegrasyon testi",
+    "status": "KOŞULMADI"
+  },
+  {
+    "id": "REQ-14",
+    "scope": "backend",
+    "action": "Öğretmen kitabı okuma görevi olarak atar",
+    "expected": "Öğrencinin Okuma görevlerim bölümünde son gün ile görünür; yalnız kendi sınıf/şubesindeki öğrenciler görür",
+    "method": "API/yetki testi",
+    "status": "KOŞULMADI"
+  }
+]
