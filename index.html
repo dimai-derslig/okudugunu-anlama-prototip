@@ -3206,6 +3206,7 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
         ? '<button type="button" class="btn kp-btn-pembe" data-test="final">Final değerlendirmesine başla</button>'
         : '<span class="kp-kucuk">Sıradaki: Bölüm ' + (acik + 1) + " · sayfa " + esc(k.bolumler[acik].sayfalar) + "</span>";
     }
+    if (k.id === "horoz-zo") cta += '<a class="btn kp-btn-ikincil" href="oyunlar/" target="_blank" rel="noopener">🎮 Kitabın oyunları (H5P)</a>';
     $("kp-d-cta").innerHTML = cta;
     var bl = $("kp-bolumler");
     bl.hidden = k.tip !== "zengin";
