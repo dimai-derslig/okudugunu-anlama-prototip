@@ -79,9 +79,19 @@
     yanlis: function () { ton(300, 200, 0.3, "square", 0, 0.06); },
     bitti: function () { [523, 659, 784, 1047].forEach(function (f, i) { ton(f, f, 0.22, "triangle", i * 0.14, 0.1); }); }
   };
-  function oku(t) {
-    if (!sesAcik || !window.speechSynthesis) return;
-    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "tr-TR"; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) { }
+  // seslendirme: ElevenLabs kayıtları (g/ses/<anahtar>.mp3); anlatım tek kanal, karakter sözleri ayrı
+  var SESLER = {}, anlatim = null;
+  ["giris", "b1", "b2", "b3a", "b3b", "b3c", "son", "h1", "h2", "h3", "h4", "q1", "q2", "q3", "q4", "gunaydin", "obur", "tesekkur",
+    "gidak", "civciv", "hindi", "kaz", "dogru", "yanlis", "kolye", "tebrik"].forEach(function (k) {
+    var a = new Audio("g/ses/" + k + ".mp3"); a.preload = "auto"; SESLER[k] = a;
+  });
+  function sustur() { for (var k in SESLER) try { SESLER[k].pause(); } catch (e) { } }
+  function oku(k, karakter) {
+    var a = SESLER[k]; if (!sesAcik || !a) return;
+    try {
+      if (!karakter) { if (anlatim && anlatim !== a) anlatim.pause(); anlatim = a; }
+      a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () { });
+    } catch (e) { }
   }
 
   // ---------------- giriş ----------------
@@ -149,20 +159,20 @@
 
   // ---------------- hikâye sahneleri ----------------
   var SAHNE = {
-    giris: [["s1_sabah", "Çiftliğin en meraklı horozu ZO'dur. Her sabah güneş doğarken öter ve bütün çiftliği uyandırır."]],
-    b1: [["s2_gece", "ZO bir sabah çitin dibinde 3D gözlük buldu! Gözlüğü takınca televizyondaki her şey ekrandan fırlıyordu. O gece ekranın başından hiç kalkmadı..."]],
-    b2: [["s3_uyku", "Ertesi gün öğle oldu ama ZO ötmedi. Kümeste herkes hâlâ uyuyordu! Yalnız Obur Civciv uyanmıştı, karnı da çok açtı."]],
-    b3: [["s4_panik", "Herkes telaşla uyandı ama çok geç kalmışlardı. Civcivler okula, kazlar dereye, Hindi Kırmızı İbik de veterinere yetişemedi."],
-      ["s5_bilge", "Bilge Horoz ZO'yu uyardı. Ama söylenenler ZO'nun bir kulağından girip öbüründen çıktı."],
-      ["s6_pisman", "Arkadaşları ondan uzaklaşınca ZO yalnız kaldı. Yaptığına pişman oldu ve 3D gözlüğünü fırlatıp attı."]],
-    son: [["s7_kolye", "Arkadaşları ZO'yu affetti ve ona saatli bir kolye hediye etti. Artık ZO her sabah tam zamanında ötüyor!"]]
+    giris: [["s1_sabah", "Çiftliğin en meraklı horozu ZO'dur. Her sabah güneş doğarken öter ve bütün çiftliği uyandırır.", "giris"]],
+    b1: [["s2_gece", "ZO bir sabah çitin dibinde 3D gözlük buldu! Gözlüğü takınca televizyondaki her şey ekrandan fırlıyordu. O gece ekranın başından hiç kalkmadı...", "b1"]],
+    b2: [["s3_uyku", "Ertesi gün öğle oldu ama ZO ötmedi. Kümeste herkes hâlâ uyuyordu! Yalnız Obur Civciv uyanmıştı, karnı da çok açtı.", "b2"]],
+    b3: [["s4_panik", "Herkes telaşla uyandı ama çok geç kalmışlardı. Civcivler okula, kazlar dereye, Hindi Kırmızı İbik de veterinere yetişemedi.", "b3a"],
+      ["s5_bilge", "Bilge Horoz ZO'yu uyardı. Ama söylenenler ZO'nun bir kulağından girip öbüründen çıktı.", "b3b"],
+      ["s6_pisman", "Arkadaşları ondan uzaklaşınca ZO yalnız kaldı. Yaptığına pişman oldu ve 3D gözlüğünü fırlatıp attı.", "b3c"]],
+    son: [["s7_kolye", "Arkadaşları ZO'yu affetti ve ona saatli bir kolye hediye etti. Artık ZO her sabah tam zamanında ötüyor!", "son"]]
   };
   var sahneKuyruk = [], sahneSonra = null, sahneSure = 0;
-  function sahneBaslat(liste, sonra) { sahneKuyruk = liste.slice(); sahneSonra = sonra; durum = "sahne"; sahneSure = 0; oku(sahneKuyruk[0][1]); }
+  function sahneBaslat(liste, sonra) { sahneKuyruk = liste.slice(); sahneSonra = sonra; durum = "sahne"; sahneSure = 0; oku(sahneKuyruk[0][2]); }
   function sahneIleri() {
     sahneKuyruk.shift(); sahneSure = 0;
-    if (sahneKuyruk.length) oku(sahneKuyruk[0][1]);
-    else { if (window.speechSynthesis) speechSynthesis.cancel(); sahneSonra(); }
+    if (sahneKuyruk.length) oku(sahneKuyruk[0][2]);
+    else { if (anlatim) anlatim.pause(); sahneSonra(); }
   }
 
   // ---------------- bölümler ----------------
@@ -193,10 +203,10 @@
     ad: "3. Bölüm · Kümeste Telaş", hedef: "Uyuyanların yanında ★ ile öt, Obur Civciv'e 3 mısır götür!", gozluk: true,
     ekran: [
       { bg: "b3a", z: 640, kati: [["sandik", 720, 0]], esya: [M(720, 145)],
-        npc: [{ ad: "obur", x: 170, obur: 1 }, { ad: "gidak_uyur", uyanik: "gidak", x: 460, soz: "Eyvah, öğle olmuş!" },
-          { ad: "civciv_uyur", uyanik: "civciv", x: 1000, soz: "Okula geç kaldık!" }] },
+        npc: [{ ad: "obur", x: 170, obur: 1 }, { ad: "gidak_uyur", uyanik: "gidak", x: 460, soz: "Eyvah, öğle olmuş!", ses: "gidak" },
+          { ad: "civciv_uyur", uyanik: "civciv", x: 1000, soz: "Okula geç kaldık!", ses: "civciv" }] },
       { bg: "b3b", z: 640, kati: [["saman", 520, 0]], esya: [M(520, 145), M(760, 45)],
-        npc: [{ ad: "hindi_uyur", uyanik: "hindi", x: 300, soz: "Veteriner randevum!" }, { ad: "kaz_uyur", uyanik: "kaz", x: 1040, soz: "Dereye geç kaldık!" }] }
+        npc: [{ ad: "hindi_uyur", uyanik: "hindi", x: 300, soz: "Veteriner randevum!", ses: "hindi" }, { ad: "kaz_uyur", uyanik: "kaz", x: 1040, soz: "Dereye geç kaldık!", ses: "kaz" }] }
     ]
   };
   var B4 = {
@@ -213,7 +223,7 @@
     efekt = { safak: n === 0 ? 1 : 0, otuldu: false, gozlukDus: null, zaman: 0, uretim: 2, toplam: 0, tasinan: 0, beslendi: false,
       soru: 0, ilkDeneme: true, gelen: 0, kolye: null, sarsinti: 0 };
     P = { x: 110, y: 640, vx: 0, vy: 0, yon: 1, yerde: true, kilit: 0, ot: 0, koruma: 0, adim: 0 };
-    durum = "oyun"; baslikSure = 2.6; oku(bol.hedef);
+    durum = "oyun"; baslikSure = 2.6; oku("h" + (n + 1));
   }
   var baslikSure = 0;
   function E() { return bol.ekran[ekranNo]; }
@@ -272,12 +282,12 @@
   }
   function eylem() {
     var e = E(), ip = ipucu(); if (!ip) return;
-    if (bolumNo === 0) { otus(); efekt.otuldu = true; efekt.gozlukDus = { x: 760, y: -60, vy: 0, yerde: false }; yazilar.push({ t: "Güüünaydııın!", x: 1010, y: 280, s: 2.2, buyuk: 1 }); return; }
+    if (bolumNo === 0) { otus(); efekt.otuldu = true; setTimeout(function () { oku("gunaydin", 1); }, 1100); efekt.gozlukDus = { x: 760, y: -60, vy: 0, yerde: false }; yazilar.push({ t: "Güüünaydııın!", x: 1010, y: 280, s: 2.2, buyuk: 1 }); return; }
     if (bolumNo === 2) {
       e.npc.forEach(function (n) {
         if (Math.abs(n.x - P.x) >= 150) return;
-        if (n.obur && efekt.tasinan >= 3 && !efekt.beslendi) { efekt.beslendi = true; efekt.tasinan -= 3; SES.dogru(); n.soz = "Teşekkürler ZO!"; n.sozSure = 2.5; }
-        else if (n.uyanik && !n.uyandi) { otus(); n.uyandi = true; n.sozSure = 2.6; n.zip = 0.35; SKOR.uyanan++; }
+        if (n.obur && efekt.tasinan >= 3 && !efekt.beslendi) { efekt.beslendi = true; efekt.tasinan -= 3; SES.dogru(); n.soz = "Teşekkürler ZO!"; n.sozSure = 2.5; oku("tesekkur", 1); }
+        else if (n.uyanik && !n.uyandi) { otus(); n.uyandi = true; n.sozSure = 2.6; (function (k) { setTimeout(function () { oku(k, 1); }, 900); })(n.ses); n.zip = 0.35; SKOR.uyanan++; }
       });
     }
   }
@@ -318,7 +328,7 @@
       if (!bolumBitti && SKOR.uyanan >= 4 && efekt.beslendi) bitir();
     }
     if (bolumNo === 3) {
-      if (!efekt.soru && !bolumBitti && durum === "oyun" && Math.abs(P.x - 1080) < 230) { durum = "soru"; efekt.soru = 1; oku(SORULAR[0].s); }
+      if (!efekt.soru && !bolumBitti && durum === "oyun" && Math.abs(P.x - 1080) < 230) { durum = "soru"; efekt.soru = 1; oku("q1"); }
       var k = efekt.kolye;
       if (k && !k.alindi) { k.vy += 900 * dt; k.y += k.vy * dt; if (k.y >= P.y - PH * 0.55) { k.alindi = true; SES.bitti(); bitir(); } }
     }
@@ -338,11 +348,11 @@
   function cevapla(i) {
     var q = SORULAR[efekt.soru - 1];
     if (i === q.d) {
-      SES.dogru(); if (efekt.ilkDeneme) SKOR.dogru++;
+      SES.dogru(); if (anlatim) anlatim.pause(); oku("dogru", 1); if (efekt.ilkDeneme) SKOR.dogru++;
       efekt.gelen++; efekt.ilkDeneme = true; efekt.cevap = { t: "Aferin, doğru!", s: 1.4, iyi: 1 };
-      if (efekt.soru < SORULAR.length) { efekt.soru++; setTimeout(function () { oku(SORULAR[efekt.soru - 1].s); }, 600); }
-      else { durum = "oyun"; efekt.soru = 99; efekt.kolye = { x: P.x, y: -80, vy: 0 }; P.kilit = 9; }
-    } else { SES.yanlis(); efekt.ilkDeneme = false; efekt.cevap = { t: "Bir daha düşün...", s: 1.4 }; }
+      if (efekt.soru < SORULAR.length) { efekt.soru++; setTimeout(function () { if (durum === "soru") oku("q" + efekt.soru); }, 1500); }
+      else { durum = "oyun"; efekt.soru = 99; efekt.kolye = { x: P.x, y: -260, vy: 0 }; P.kilit = 9; setTimeout(function () { oku("kolye", 1); }, 900); }
+    } else { SES.yanlis(); oku("yanlis", 1); efekt.ilkDeneme = false; efekt.cevap = { t: "Bir daha düşün...", s: 1.4 }; }
   }
 
   // ---------------- çizim: oyun ----------------
@@ -372,6 +382,7 @@
       if (ad === "civciv") { [-50, 0, 50].forEach(function (d, j) { ciz("civciv", n.x + d, e.z - zip * (1 - j * 0.2), BOY.civciv); }); }
       else ciz(ad, n.x, e.z - zip, BOY[ad] || 100);
       if (!n.uyandi && n.uyanik) { var a = (zt * 0.8) % 1; yazi("z", n.x + 30 + a * 30, e.z - (BOY[ad] || 90) - a * 50, "bold " + (20 + a * 14) + "px " + FONT, "rgba(255,255,255," + (1 - a) + ")", "center", 1); }
+      if (n.obur && !efekt.beslendi && !efekt.oburKonustu && ekranNo === 0 && P.x < 520 && baslikSure <= 0 && (!anlatim || anlatim.paused || anlatim.ended)) { efekt.oburKonustu = 1; oku("obur", 1); }
       if (n.obur && !efekt.beslendi && Math.floor(zt / 3) % 2 === 0) balon("Acıktım! 3 mısır getir!", n.x, e.z - BOY.obur);
       if (n.sozSure > 0) balon(n.soz, n.x, e.z - (BOY[ad] || 90) - 6);
     });
@@ -429,7 +440,7 @@
       var dk = 22 * 60 + Math.min(1, efekt.zaman / bol.sure) * 5 * 60, sa = Math.floor(dk / 60) % 24, d = Math.floor(dk % 60);
       yazi("🕙 " + (sa < 10 ? "0" : "") + sa + ":" + (d < 10 ? "0" : "") + d, x + 10, 40, "bold 26px " + FONT, sa < 22 && sa > 0 ? "#ff8a8a" : "#fff", "right");
     }
-    dugme(sesAcik ? "🔊" : "🔇", W / 2 + 250, 14, 58, 50, function () { sesAcik = !sesAcik; if (!sesAcik && window.speechSynthesis) speechSynthesis.cancel(); }, "#7a5a2e");
+    dugme(sesAcik ? "🔊" : "🔇", W / 2 + 250, 14, 58, 50, function () { sesAcik = !sesAcik; if (!sesAcik) sustur(); }, "#7a5a2e");
   }
   function kontroller() {
     KONTROL.forEach(function (c) {
@@ -488,7 +499,7 @@
   function oyunSonu() {
     durum = "son"; var p = puan10();
     try { parent.postMessage({ kaynak: "horoz-zo-macera", olay: "bitti", dogru: p }, "*"); } catch (e) { }
-    oku("Tebrikler! Horoz ZO'nun macerasını bitirdin.");
+    oku("tebrik");
   }
   function sonCiz() {
     kapla("s7_kolye"); ctx.fillStyle = "rgba(20,10,0,.35)"; ctx.fillRect(0, 0, W, H);
