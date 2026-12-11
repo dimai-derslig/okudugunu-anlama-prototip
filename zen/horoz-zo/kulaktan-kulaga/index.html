@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kulaktan Kulağa</title>
+<!--
+  Kulaktan Kulağa · 3D Gözlüklü Horoz ZO kitap zenginleştirmesi · 1. parça (s. 4-21) oyunu
+  Cümle kurma oyunu: komşuların öğütleri ZO&#x27;nun bir kulağından girip öbüründen çıkar ve sözcüklerine dağılır; uçuşan sözcüklere sırayla dokunup cümleyi Söz Kavanozu&#x27;nda yeniden kurarız. Bilge Horoz&#x27;un &#x27;Görev Çilli&#x27;ye verilecek!&#x27; sözü ise ZO&#x27;nun aklında kalır (kitap s. 14-21).
+  Puansız oyun; soru ve Kontrol Et yoktur. Katalogda karşılığı olmayan özel içerik;
+  HTML Block 1.0.75 kurallarına göre yazıldı (font yok, dış bağlantı yok, gömülü dosya yok).
+-->
+<link rel="stylesheet" href="style.css">
+<style id="dsl-loader-v2-kritik">
+.dsl-loader[data-dsl-loader="dsl-loader-v2"]{position:absolute;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;background:#fff;opacity:1;animation:dslLoaderGuvenlikAgi .35s ease 8s forwards}
+.dsl-loader[data-dsl-loader="dsl-loader-v2"].dsl-loader-js{animation:none}
+.dsl-loader[data-dsl-loader="dsl-loader-v2"].dsl-loader-cik{opacity:0;pointer-events:none;transition:opacity .35s ease}
+.dsl-loader[data-dsl-loader="dsl-loader-v2"]>span{display:block;width:18px;height:18px;border-radius:50%;background:#12bec8;animation:dslLoaderNokta 1.05s ease-in-out infinite both}
+.dsl-loader[data-dsl-loader="dsl-loader-v2"]>span:nth-child(2){animation-delay:.16s}
+.dsl-loader[data-dsl-loader="dsl-loader-v2"]>span:nth-child(3){animation-delay:.32s}
+@keyframes dslLoaderNokta{0%,80%,100%{transform:scale(.5);opacity:.3}40%{transform:scale(1);opacity:1}}
+@keyframes dslLoaderGuvenlikAgi{to{opacity:0;visibility:hidden;pointer-events:none}}
+</style>
+<style>body{font-family:"Nunito",system-ui,sans-serif}</style></head>
+<body>
+<div class="hm-kap" id="hmKap" data-dl-app data-dsl-loader-kok="1" tabindex="0">
+  <canvas class="hm-tuval" id="hmTuval" aria-label="Kulaktan Kulağa oyun sahnesi"></canvas>
+  <div class="hm-stage" id="hmStage">
+    <button class="hm-yardim" id="hmYardim" type="button" aria-label="Oyunu duraklat, nasıl oynanır?">?</button>
+    <div class="hm-gorev" id="hmGorev" role="status" aria-live="polite"><b id="hmGorevBas"></b><span id="hmGorevYazi"></span></div>
+    <div class="hm-ilerleme" id="hmIlerleme" aria-hidden="true"><div><div id="hmIlerlemeDolu"></div></div><span id="hmIlerlemeYazi"></span></div>
+
+    <div class="hm-tost" id="hmTost" role="status" aria-live="polite"></div>
+    <div class="hm-perde" id="hmKart">
+      <div class="hm-kart">
+        <figure class="hm-sayfa"><img id="hmKartResim" alt=""><figcaption id="hmKartSayfa"></figcaption></figure>
+        <div class="hm-kart-yazi">
+          <div class="hm-kart-ust" id="hmKartUst"></div>
+          <h2 id="hmKartBas"></h2>
+          <p id="hmKartMetin"></p>
+          <p class="hm-kart-gorev" id="hmKartGorev"></p>
+          <button type="button" class="hm-devam" id="hmDevam"><span id="hmDevamYazi">Başlayalım</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="hm-perde" id="hmNasil">
+      <div class="hm-nasil-kart">
+        <button class="hm-kapat" id="hmNasilKapat" type="button" aria-label="Kapat ve devam et">×</button>
+        <div class="hm-durak" id="hmDurak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>Oyun duraklatıldı</div>
+        <h3>Nasıl oynanır?</h3>
+        <ol><li>Komşular ZO’ya öğüt verir. Söz ZO’nun <b>bir kulağından girip öbüründen çıkar</b> ve sözcüklerine dağılır.</li><li>Uçuşan sözcüklere <b>cümledeki sırasıyla</b> dokunalım. Doğru sözcük üstteki şeride yerleşir.</li><li>Sıra karışırsa sözcük sallanır; cümlenin başını düşünüp yeniden deneyelim.</li><li>Son cümleyi Bilge Horoz söyler. Bakalım bu söz ZO’nun aklında kalacak mı?</li></ol>
+        <p class="hm-nasil-ek">Bu oyunda puan yoktur. Kitabın 14-21. sayfalarında ZO’nun komşularını ve Bilge Horoz’u okuyabiliriz.</p>
+        <button type="button" class="hm-devam" id="hmNasilDevam"><span>Oyuna devam et</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="dsl-loader" data-dsl-loader="dsl-loader-v2"><span></span><span></span><span></span></div>
+</div>
+<script src="oyun.js"></script>
+</body>
+</html>

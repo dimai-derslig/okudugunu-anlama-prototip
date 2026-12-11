@@ -2545,6 +2545,9 @@ body,html{font-family:Nunito,sans-serif}
 .kp-oynatici{width:100%;height:100%;display:block;border-radius:12px;background:#000}
 .kp-ipucu-isaret{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;color:#15803d;background:#dcfce7;border-radius:999px;padding:2px 10px;white-space:nowrap}
 .kp-yonerge .kp-ipucu-isaret{margin-left:6px}
+.kp-video:has(.kp-zen-cerceve){padding:0;background:#fff;aspect-ratio:16/9;display:block;overflow:hidden}
+.kp-zen-cerceve{width:100%;height:100%;border:0;display:block}
+.kp-zen:has(.kp-zen-cerceve){max-width:1000px}
 
 </style>
 <div id="kp" class="kp">
@@ -2920,7 +2923,7 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
   var H5P = {liste: ["H5P.Accordion", "Akordeon"], eslestir: ["H5P.DragText", "Sürükle-bırak eşleştirme"], video: ["H5P.InteractiveVideo", "Etkileşimli video"],
     sirala: ["H5P.SortParagraphs", "Sıralama"], harita: ["H5P.ImageHotspots", "Görsel üzerinde noktalar"], secim: ["H5P.BranchingScenario", "Dallanan senaryo"],
     harf: ["H5P.Blanks", "Boşluk doldurma"], ay: ["H5P.ImageSlider", "Görsel kaydırıcı"]};
-  function h5pTip(z) { var c = z.icerik; for (var k in H5P) if (c[k]) return H5P[k]; return ["H5P.Column", "İçerik"]; }
+  function h5pTip(z) { var c = z.icerik; if (c.oyun) return [c.h5pTur, z.tur + " · " + c.bolum + ". bölüm"]; for (var k in H5P) if (c[k]) return H5P[k]; return ["H5P.Column", "İçerik"]; }
   var AKIS = {
     standart: {kitap: "bulut", adimlar: [["liste", "Kitaplar"], ["detay", "Kitap detayı"], ["onay", "Okudum onayı"], ["soru", "Değerlendirme"], ["sonuc", "Sonuç / Okundu"], ["karne", "Özet & beceri karnem"]]},
     zengin: {kitap: "tosbi", adimlar: [["liste", "Kitaplar"], ["detay", "Bölümler"], ["soru:bolum", "Bölüm soruları"], ["zen", "Açılan içerik"], ["soru:final", "Final"], ["sonuc", "Sonuç / Okundu"]]},
@@ -2930,6 +2933,7 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
   };
 
   var KITAPLAR = (window.KITAP_VERI || []).slice();
+  KITAPLAR.forEach(function (k) { if (k.id === "horoz-zo") k.zen = [{"tur": "3B koşu oyunu", "ad": "Güneşe Yarış", "icerik": {"oyun": "gunese-yaris", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 1}}, {"tur": "Dokun-patlat oyunu", "ad": "Kümes Uyanıyor", "icerik": {"oyun": "kumes-uyaniyor", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 1}}, {"tur": "Cümle kurma oyunu", "ad": "Kulaktan Kulağa", "icerik": {"oyun": "kulaktan-kulaga", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 1}}, {"tur": "3B oda keşfi", "ad": "Uyandır ZO'yu!", "icerik": {"oyun": "uyandir-zo", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 1}}, {"tur": "Yakalama oyunu", "ad": "Çift Sarılı Yumurta", "icerik": {"oyun": "cift-sarili-yumurta", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 2}}, {"tur": "Oyunlaştırılmış etkinlik", "ad": "Tören Hazırlığı", "icerik": {"oyun": "toren-hazirligi", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 2}}, {"tur": "Uçuş oyunu", "ad": "Postacı Lili", "icerik": {"oyun": "postaci-lili", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 2}}, {"tur": "Platform oyunu", "ad": "ZO'nun Macerası", "icerik": {"oyun": "zonun-macerasi", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 2}}]; });
   (window.SESLI || []).forEach(function (ad, i) {
     var id = "ses" + (i < 9 ? "0" : "") + (i + 1);
     KITAPLAR.push({id: id, tip: "sesli", ad: ad, yazar: "Derslig Sesli Kitap", yayinevi: "Derslig", sayfa: 0, sinif: "1-2. Sınıf", tur: "Sesli öykü", ozet: ""});
@@ -3206,7 +3210,6 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
         ? '<button type="button" class="btn kp-btn-pembe" data-test="final">Final değerlendirmesine başla</button>'
         : '<span class="kp-kucuk">Sıradaki: Bölüm ' + (acik + 1) + " · sayfa " + esc(k.bolumler[acik].sayfalar) + "</span>";
     }
-    if (k.id === "horoz-zo") cta += '<a class="btn kp-btn-ikincil" href="oyunlar/" target="_blank" rel="noopener">🎮 Kitabın oyunları</a>';
     $("kp-d-cta").innerHTML = cta;
     var bl = $("kp-bolumler");
     bl.hidden = k.tip !== "zengin";
@@ -3340,7 +3343,8 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
     $("kp-z-tur").textContent = z.tur; $("kp-z-ad").textContent = z.ad;
     var ht = h5pTip(z); $("kp-z-h5p").textContent = ht[0]; $("kp-z-h5p-ad").textContent = ht[1];
     var c = z.icerik, html = "";
-    $("kp-z-video").hidden = !c.video;
+    $("kp-z-video").hidden = !(c.video || c.oyun);
+    if (c.oyun) $("kp-z-video").innerHTML = '<iframe class="kp-zen-cerceve" src="zen/horoz-zo/' + encodeURIComponent(c.oyun) + '/index.html" title="' + esc(z.ad) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
     if (c.video) $("kp-z-video").innerHTML = c.src ? '<video class="kp-oynatici" controls playsinline preload="metadata" src="' + esc(c.src) + '" poster="' + esc(c.poster || "") + '"></video>' : "▶ " + esc(z.tur) + " · " + esc(c.video);
     if (c.liste) html = c.liste.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
     else if (c.eslestir) html = c.eslestir.map(function (p) { return "<li><b>" + esc(p[0]) + "</b> — " + esc(p[1]) + "</li>"; }).join("");
