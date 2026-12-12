@@ -1,0 +1,18 @@
+
+/* cozum soru ekraninda: alt serit (Geri bildirim | aciklama | Puanini Gor) - kullanici 12.10 */
+.cozSerit{position:absolute;bottom:22px;left:210px;right:190px;z-index:44;min-height:45px;display:none;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#fff;border:2px solid #cdeff1;border-radius:16px;padding:6px 8px 6px 16px;box-shadow:0 6px 20px rgba(20,60,70,.10);transition:left .3s ease,right .3s ease;}
+.cozSerit.gorunur{display:flex;animation:cozSeritBelir .35s ease;}
+@keyframes cozSeritBelir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cozSeritMetin{flex:1 1 230px;min-width:0;font-weight:600;font-size:14px;line-height:1.4;color:#1A2B3C;}
+.cozSeritMetin b{color:var(--turkuaz-koyu);margin-right:4px;}
+.cozSeritMetin .ok{margin:0 5px;color:var(--yesil);font-weight:800;}
+.cozSeritDug{display:none;flex-direction:column;gap:6px;flex:0 0 auto;margin-left:auto;}
+.cozSerit.bitti .cozSeritDug{display:flex;}
+.cozSerit.tostYaninda .cozSeritDug{display:none;}
+.cozSeritBtn{height:31px;padding:0 11px;border:2px solid var(--turkuaz);border-radius:999px;background:#fff;color:var(--turkuaz-koyu);font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;}
+.cozSeritBtn:hover{background:#f0fbfc;}
+.cozSeritBtn .nokta{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.item.vurgu{border-color:var(--turkuaz);box-shadow:0 0 0 4px rgba(13,191,199,.30),0 6px 14px rgba(20,60,70,.16);transform:scale(1.03);z-index:5;}
+.match-area.yerDokun .item{cursor:pointer;}
+svg.lines path.yerSon{opacity:0!important;transition:opacity .35s ease;}
+.dl-cozum-gorunumu .cozSerit{display:none!important}

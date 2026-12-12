@@ -1,0 +1,7 @@
+
+/* v1.6.6 buton standardı · Kontrol/Puanını Gör/Geri bildirim 62px yükseklik, 36px yatay boşluk, tam yuvarlak; Geri bildirim magenta yanıp sönme */
+#tostAc,#btnKontrol,#skorPopAc{height:62px!important;min-height:0!important;padding:0 36px!important;border-radius:999px!important;box-sizing:border-box!important;line-height:1.2!important}
+#tostAc.gorunur{animation:dlGbBelir .35s ease, dlGbParla 2s ease-in-out .4s infinite!important}
+#tostAc.acildi.gorunur{animation:dlGbBelir .35s ease!important}
+@keyframes dlGbBelir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes dlGbParla{0%,100%{box-shadow:0 6px 18px rgba(20,60,70,.18),0 0 0 0 rgba(229,0,105,0)}50%{box-shadow:0 6px 18px rgba(20,60,70,.18),0 0 0 5px rgba(229,0,105,.22)}}

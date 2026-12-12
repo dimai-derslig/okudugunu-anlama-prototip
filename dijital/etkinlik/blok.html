@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Etkinlik</title>
+<!-- Prototip için Derslig HTML Block taklidi: blok.html?yol=<kitap>/<tur>/
+     Merkez'den gelen ZIP App'i (index.html) gölge DOM'a kurar, betikleri sırayla çalıştırır, sahneyi genişliğe sığdırır,
+     yazı tipini kökten miras verir. Puan/durum bu prototipte saklanmaz (gerçek kayıt Derslig'dedir). -->
+<style>
+  html, body { margin: 0; background: #fff; overflow: hidden; }
+  #sahne { position: relative; width: 100vw; height: 100vh; overflow: hidden;
+    font-family: "Nunito H5P", "Nunito", "Segoe UI", system-ui, sans-serif; font-weight: 400; }
+  #ic { position: absolute; top: 0; left: 0; transform-origin: 0 0; width: max-content; }
+</style>
+</head><body>
+<div id="sahne"><div id="ic"></div></div>
+<script>
+(function () {
+  var yol = (new URLSearchParams(location.search).get("yol") || "").replace(/[^a-z0-9\-\/]/gi, "");
+  if (!yol || /\.\./.test(yol)) return;
+  if (yol.slice(-1) !== "/") yol += "/";
+  var taban = new URL(yol, location.href).href;
+  var sahne = document.getElementById("sahne"), ic = document.getElementById("ic"), sh = ic.attachShadow({ mode: "open" });
+  var dinleyici = {}, durum = null;
+  var blok = { root: sh, zipBaseUrl: taban, previousState: null,
+    getCurrentState: function () { return durum; }, setState: function (s) { durum = s; },
+    setScore: function () { }, complete: function () { }, triggerXAPI: function () { },
+    on: function (ad, f) { (dinleyici[ad] = dinleyici[ad] || []).push(f); },
+    off: function (ad, f) { dinleyici[ad] = (dinleyici[ad] || []).filter(function (x) { return x !== f; }); } };
+  window.DersligHtmlBlockFor = function () { return blok; };
+  window.__derslighCurrent = blok;
+  function sigdir() {
+    var kok = sh.querySelector(".sahne,.mkw-wrap,.app-root,[data-dsl-loader-kok]") || sh.firstElementChild;
+    if (!kok) return;
+    var w = kok.offsetWidth || 1280, h = kok.offsetHeight || 640, o = Math.min(sahne.clientWidth / w, sahne.clientHeight / h);
+    ic.style.transform = "translate(" + (sahne.clientWidth - w * o) / 2 + "px," + (sahne.clientHeight - h * o) / 2 + "px) scale(" + o + ")";
+  }
+  addEventListener("resize", sigdir);
+  fetch(taban + "index.html").then(function (r) { return r.text(); }).then(function (t) {
+    var d = new DOMParser().parseFromString(t, "text/html"), betikler = [];
+    [].forEach.call(d.querySelectorAll("script"), function (s) {
+      betikler.push({ src: s.getAttribute("src"), metin: s.textContent });
+      var yer = document.createComment("betik"); s.parentNode.replaceChild(yer, s);
+    });
+    [].forEach.call(d.head.querySelectorAll('link[rel="stylesheet"],style'), function (e) {
+      var k = document.importNode(e, true);
+      if (k.tagName === "LINK") k.href = new URL(e.getAttribute("href"), taban).href;
+      sh.appendChild(k);
+    });
+    [].forEach.call(d.body.querySelectorAll("link[href],img[src]"), function (e) {  // gövde yollarını içe almadan önce ZIP tabanına bağla
+      var a = e.tagName === "LINK" ? "href" : "src", v = e.getAttribute(a);
+      if (v && !/^(data:|https?:|\/)/.test(v)) e.setAttribute(a, new URL(v, taban).href);
+    });
+    [].slice.call(d.body.childNodes).forEach(function (n) { sh.appendChild(document.importNode(n, true)); });
+    (function sira(i) {
+      if (i >= betikler.length) { sigdir(); setTimeout(sigdir, 300); setTimeout(sigdir, 1200); return; }
+      var b = betikler[i], s = document.createElement("script");
+      if (b.src) { s.src = new URL(b.src, taban).href; s.onload = s.onerror = function () { sira(i + 1); }; sh.appendChild(s); }
+      else { s.textContent = b.metin; sh.appendChild(s); sira(i + 1); }
+    })(0);
+    sigdir();
+  });
+})();
+</script>
+</body></html>
