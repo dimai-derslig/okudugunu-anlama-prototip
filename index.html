@@ -2966,6 +2966,55 @@ button.ko-h{cursor:pointer;min-width:64px}button.ko-h:hover,.ko-h.ko-secili{box-
 .mk .ko-tablo .ky-fark{font-size:12px}
 @media (max-width:700px){.mk-yol li{grid-template-columns:minmax(0,1fr) auto}.mk-iz{grid-column:1/-1;grid-row:2}.mk-olcek{margin:0}}
 
+/* 22) Anaokulu (22.12.2026): büyük dokunma alanları, resim öncelikli */
+.an-ust{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.an-ust .ko-bosluk{flex:1}
+.an button{font-family:Nunito,sans-serif;cursor:pointer}
+.an-geri,.an-ok{width:64px;height:64px;border:0;border-radius:50%;background:#03858c;color:#fff;font-size:28px;font-weight:900}.an-ok{width:76px;height:76px}.an button:disabled{opacity:.35;cursor:default}
+.an-tekrar{min-height:56px;border:0;border-radius:999px;background:#ffd43b;color:#3b2a00;font-size:20px;font-weight:900;padding:0 22px}
+.an-ses-not{background:#fff4e0;border-radius:12px;padding:10px 14px;font-weight:700;color:#6b4300}
+.an-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.an-yonerge{font-size:26px;font-weight:900;color:#111827;text-align:center;margin:6px 0 14px!important;text-wrap:balance}
+.an-metin{font-size:24px;font-weight:800;line-height:1.45;color:#111827;text-align:center;max-width:760px;margin:14px auto!important;text-wrap:balance}
+.an-kucuk{font-size:13px;color:#5b6472;text-align:center;margin-top:12px!important}
+.an-sahne{display:block;width:100%;height:auto;border-radius:20px}
+.an-kitaplar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.an-kitap{border:4px solid #fff;border-radius:28px;padding:14px;box-shadow:0 4px 14px #0000001a;display:flex;flex-direction:column;gap:12px;align-items:center;transition:transform .15s}
+.an-kitap:hover{transform:translateY(-4px)}.an-kitap b{font-size:22px;font-weight:900;color:#111827}
+.an-noktalar{display:flex;gap:7px;justify-content:center}.an-noktalar i{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #7b8794;box-sizing:border-box}.an-noktalar .dolu{background:#2b8a3e;border-color:#2b8a3e}.an-noktalar .simdi{background:#ffd43b;border-color:#b07900}
+.an-adim{margin-bottom:12px}
+.an-raf{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:14px 22px;margin-top:22px;font-size:20px;color:#111827;flex-wrap:wrap}
+.an-raf span{width:72px;height:72px;border-radius:50%;border:3px dashed #a3aebb;display:grid;place-items:center;font-size:30px;color:#6b7280}.an-raf .var{border:3px solid #ffd43b;background:#fffbe6;font-size:42px}
+.an-yol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:860px;margin:0 auto}
+.an-durak{position:relative;width:180px;height:168px;border:4px solid #dbe3ea;border-radius:32px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.an-durak span{font-size:58px;line-height:1.1}.an-durak b{font-size:18px;font-weight:900;color:#111827}
+.an-durak.bitti{background:#ebfbee;border-color:#69c97f}.an-durak em{position:absolute;top:-10px;right:-10px;width:38px;height:38px;border-radius:50%;background:#2b8a3e;color:#fff;font:900 22px/38px Nunito,sans-serif}
+.an-durak.sira{border-color:#ffc53d;background:#fffbe6;animation:an-nabiz 1.6s ease-in-out infinite}
+.an-kutla{text-align:center;margin-bottom:18px}.an-kutla span{display:block;font-size:96px;line-height:1.2}.an-kutla b{font-size:26px;font-weight:900;color:#111827}
+.an-tablo{position:relative;max-width:680px;margin:0 auto 14px}.an-tablo.ara .an-n{cursor:pointer}
+.an-n{position:absolute;border:0;background:transparent;border-radius:28px;padding:0}.an-n.dogru{box-shadow:0 0 0 6px #fff,0 0 0 12px #2b8a3e}.an-n.ipucu{box-shadow:0 0 0 5px #fff,0 0 0 10px #ffc53d;animation:an-nabiz 1s ease-in-out infinite}
+.an-secenekler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:800px;margin:0 auto}
+.an-sec{border:5px solid #dbe3ea;border-radius:30px;background:#fff;padding:18px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:190px;justify-content:center}
+.an-sec span{font-size:84px;line-height:1.15}.an-sec svg{width:96px;height:96px}.an-sec b{font-size:20px;font-weight:900;color:#111827}
+.an-sec:hover{border-color:#8fd3d7}.an-sec.okunan{border-color:#ffc53d;background:#fffbe6}.an-sec.dogru,.an-kare.tamam{border-color:#2b8a3e;background:#ebfbee}.an-sec.ipucu,.an-kare.ipucu{border-color:#ffc53d;animation:an-nabiz 1s ease-in-out infinite}
+.an .salla{animation:an-salla .4s}
+.an-ornek{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}.an-ornek span{font-size:72px;line-height:1.15}.an-ornek b{font-size:28px;font-weight:900;color:#111827}
+.an-sirala{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:720px;margin:0 auto}
+.an-kare{position:relative;padding:6px;border:5px solid #dbe3ea;border-radius:26px;background:#fff}.an-kare.tamam:disabled{opacity:1}.an-kare em{position:absolute;left:14px;top:14px;width:54px;height:54px;border-radius:50%;background:#2b8a3e;color:#fff;font:900 30px/54px Nunito,sans-serif}
+.an-alkislar{font-size:52px;text-align:center;min-height:72px}
+.an-dugmeler{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.an-buyuk{display:block;margin:0 auto;min-height:76px;border:0;border-radius:999px;background:#03858c;color:#fff;font-size:24px;font-weight:900;padding:0 34px}.an-dugmeler .an-buyuk{margin:0}
+.an-buyuk.ikinci{background:#fff;color:#03666c;border:3px solid #03858c}.an-buyuk.kayitta{background:#c92a2a}.an-cirp{font-size:44px}
+.an-serit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.an-kapi{max-width:520px}.an-liste{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+@keyframes an-nabiz{50%{transform:scale(1.05)}}@keyframes an-salla{25%{translate:-6px 0}75%{translate:6px 0}}
+@media (max-width:700px){.an-kitaplar{grid-template-columns:1fr}.an-secenekler{gap:10px}.an-sec{min-height:130px;border-radius:20px;padding:10px 4px}.an-sec span{font-size:52px}.an-sec svg{width:60px;height:60px}.an-sec b{font-size:15px;overflow-wrap:anywhere}.an-yonerge{font-size:21px}.an-metin{font-size:20px}.an-durak{width:142px;height:136px}.an-durak span{font-size:44px}.an-durak b{font-size:15px}.an-yol{gap:14px}.an-sirala{gap:10px}.an-serit{grid-template-columns:repeat(2,minmax(0,1fr))}.an-tekrar span{display:none}}
+@media (prefers-reduced-motion:reduce){.an *{animation:none!important;transition:none!important}}
+#an-govde>*+.ko-iki,#an-govde>.ko-kart+*{margin-top:16px}#bl-zil span[hidden]{display:none!important}
+.an button:focus-visible,.an .an-n:focus-visible{outline:4px solid #6c5ce7;outline-offset:3px}
+.an-nesne{width:112px;height:112px;object-fit:contain;display:block}.an-ornek .an-nesne{width:104px;height:104px}.an-durak .an-nesne{width:84px;height:84px}.an-raf .an-nesne{width:54px;height:54px}.an-kutla .an-nesne{width:150px;height:150px;margin:0 auto}
+.an-alkislar{display:flex;justify-content:center;gap:8px}.an-alkislar .an-nesne{width:64px;height:64px}.an-cirp{padding:8px 34px;background:#fff;border:4px solid #03858c}.an-cirp .an-nesne{width:84px;height:84px}
+@media (max-width:700px){.an-sec .an-nesne{width:76px;height:76px}.an-durak .an-nesne{width:64px;height:64px}}
+
 </style>
 <div id="kp" class="kp">
 
@@ -3387,7 +3436,7 @@ button.ko-h{cursor:pointer;min-width:64px}button.ko-h:hover,.ko-h.ko-secili{box-
 
 <label class="ky-sec" id="ky-sec"><span>Görünüm</span>
   <select id="ky-rol" aria-label="Prototip görünümü">
-    <option value="ogrenci">🎒 Öğrenci</option><option value="ogretmen">👩‍🏫 Öğretmen</option><option value="veli">👪 Veli</option><option value="okul">🏫 Okul yönetimi</option><option value="merkez">🏛️ Genel merkez</option><option value="icerik">✍️ İçerik yönetimi</option><option value="kurum">🏢 Kurum ve lisans</option>
+    <option value="ogrenci">🎒 Öğrenci</option><option value="anaokulu">🧸 Anaokulu (5–6 yaş)</option><option value="ogretmen">👩‍🏫 Öğretmen</option><option value="veli">👪 Veli</option><option value="okul">🏫 Okul yönetimi</option><option value="merkez">🏛️ Genel merkez</option><option value="icerik">✍️ İçerik yönetimi</option><option value="kurum">🏢 Kurum ve lisans</option>
   </select>
 </label>
 <div id="ky" class="ko ky" hidden>
@@ -3443,6 +3492,19 @@ button.ko-h{cursor:pointer;min-width:64px}button.ko-h:hover,.ko-h.ko-secili{box-
     </div>
   </div>
   <div id="mk-govde" class="ko-govde"></div>
+</div>
+
+<div id="an" class="ko an" hidden>
+  <div class="an-ust">
+    <button type="button" class="an-geri" id="an-geri" hidden aria-label="Geri dön">⬅</button>
+    <div><span class="kp-taslak">TASLAK</span><h1 id="an-baslik">Minik Okurlar</h1></div>
+    <span class="ko-bosluk"></span>
+    <button type="button" class="an-tekrar" id="an-tekrar" aria-label="Sesi yeniden dinle">🔊 <span>Dinle</span></button>
+    <button type="button" class="ko-btn ko-btn-ince" id="an-yetiskin">🔒 Yetişkin</button>
+  </div>
+  <p id="an-ses-not" class="an-ses-not" hidden></p>
+  <div id="an-govde"></div>
+  <p id="an-canli" class="an-gizli" aria-live="polite"></p>
 </div>
 
 <script>
@@ -5422,9 +5484,10 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
     $("ci").hidden = ad !== "icerik"; if (ad === "icerik") { $("kp").hidden = true; window.CI_CIZ(); }
     $("lk").hidden = ad !== "kurum"; if (ad === "kurum") { $("kp").hidden = true; window.LK_CIZ(); }
     $("mk").hidden = ad !== "merkez"; if (ad === "merkez") { $("kp").hidden = true; window.MK_CIZ(); }
+    $("an").hidden = ad !== "anaokulu"; if (window.AN_SUS) window.AN_SUS(); if (ad === "anaokulu") { $("kp").hidden = true; if (!(window.LISANS && window.LISANS(ad))) window.AN_CIZ(); }
     var eng = window.LISANS && window.LISANS(ad), ek = $("lk-engel");      /* lisans dışı erişim engellenir */
     ek.hidden = !eng;
-    if (eng) { ["kp", "ko", "kv", "ky", "mk"].forEach(function (i) { $(i).hidden = true; }); ek.innerHTML = '<section class="ko-kart lk-engel-kart"><span aria-hidden="true">🔒</span><h2>' + esc(eng[0]) + "</h2><p>" + esc(eng[1]) + "</p></section>"; }
+    if (eng) { ["kp", "ko", "kv", "ky", "mk", "an"].forEach(function (i) { $(i).hidden = true; }); ek.innerHTML = '<section class="ko-kart lk-engel-kart"><span aria-hidden="true">🔒</span><h2>' + esc(eng[0]) + "</h2><p>" + esc(eng[1]) + "</p></section>"; }
     $("ky-rol").value = ad; if (window.BL_TAZELE) window.BL_TAZELE();
   }
   window.GORUNUM = gorunum;
@@ -6016,6 +6079,7 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
     okul: function (b) {
       window.KY_BILDIRIM().forEach(function (x) { b(x.tur, x.id, x.simge, x.ad, x.acik, function () { window.GORUNUM("okul"); }); });
     },
+    anaokulu: function () {},                              /* küçük çocuğa bildirim gösterilmez */
     merkez: function (b) { window.MK_BILDIRIM().forEach(function (x) { b(x[0], x[1], x[2], x[3], x[4], function () { window.GORUNUM("merkez"); }); }); },
     icerik: function (b) {
       window.CI_BILDIRIM().forEach(function (f) { b(f.tur, "i" + f.no + f.durum + (f.duzelt ? "d" : ""), f.duzelt ? "↩️" : "🗂️", f.duzelt ? "Düzeltme istendi: " + f.ad : f.tur + " bekliyor: " + f.ad, f.acik, function () { window.CI_AC(f.no); }); });
@@ -6165,6 +6229,237 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
     return r;
   };
   if (/[?&#]merkez\b/.test(location.search + location.hash)) window.GORUNUM("merkez");
+})();
+
+/* 22) Anaokulu görselleri (22.12.2026): ../anaokulu-gorsel/web/*.webp (uret.py + yerlestir.py), web çıktısında anaokulu/.
+   BOLGE = "bak ve bul" dokunma alanları, yüzde: [ad, sol, üst, en, boy]. Sahne yeniden çizilirse bu alanlar da ölçülür. */
+window.AN_CIZIM = (function () {
+  "use strict";
+  var BOLGE = {
+    "tohum-4": [["Elif", 12, 13, 33, 78], ["çiçek", 45, 3, 26, 85], ["kelebek", 72, 11, 17, 28], ["güneş", 88, 0, 12, 19]],
+    "top-2": [["kedi", 3, 20, 31, 35], ["top", 52, 51, 14, 19], ["ördek", 79, 37, 19, 25]],
+    "yagmur-2": [["salyangoz", 3, 31, 37, 42], ["uğur böceği", 43, 52, 17, 24], ["mantar", 62, 16, 37, 50]]
+  };
+  function sahne(h, i, ad) { return '<img class="an-sahne" src="anaokulu/' + h + "-" + (i + 1) + '.webp" width="1200" height="800" alt="' + (ad || "Hikâye resmi") + '">'; }
+  return {
+    sahne: sahne,
+    ara: function (h, i) { return sahne(h, i) + BOLGE[h + "-" + (i + 1)].map(function (b) { return '<button type="button" class="an-n" data-n="' + b[0] + '" aria-label="' + b[0] + '" style="left:' + b[1] + "%;top:" + b[2] + "%;width:" + b[3] + "%;height:" + b[4] + '%"></button>'; }).join(""); },
+    nesne: function (ad) { return '<img class="an-nesne" src="anaokulu/' + ad + '.webp" width="240" height="240" alt="">'; }
+  };
+})();
+
+/* 22) Anaokulu "Minik Okurlar" (22.12.2026, Kidabu belgesi 3.1 "Anaokulu 5 ve 6 yaş"): okuma bilmeyen çocuk için sesli yönergeli
+   3 özgün hikâye x 7 durak. Çocuğa puan/yüzde gösterilmez; yetişkin ekranı beceri gözlemini gösterir. Durum bellektedir. */
+(function () {
+  "use strict";
+  var $ = function (i) { return document.getElementById(i); }, C = window.AN_CIZIM;
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  /* s: sesli soru, o: [[simge, ad]...], d: doğru sıra */
+  var HIKAYE = [
+    {id: "tohum", ad: "Elif’in Tohumu", cikartma: "cicek", renk: "#fff3bf", yas: "5 yaş",
+      sayfa: ["Elif toprağa minik bir tohum ekti.", "Her gün tohumunu suladı.", "Güneş toprağı ısıttı. Topraktan yeşil bir filiz çıktı.", "Filiz büyüdü, kocaman sarı bir çiçek oldu. Elif çok sevindi. Bir kelebek de çiçeği görmeye geldi."],
+      bul: [[3, "kelebek", "Kelebeği"], [3, "güneş", "Güneşi"], [3, "çiçek", "Sarı çiçeği"]], bak: "Resme bak. Sence burada neler oluyor? Yanındakine anlat.",
+      anla: [{b: "Dinlediğini anlama", s: "Elif toprağa ne ekti?", o: [["top", "top"], ["tohum", "tohum"], ["muz", "muz"]], d: 1}, {b: "Olay ve karakter tanıma", s: "Çiçeği görmeye kim geldi?", o: [["kelebek", "kelebek"], ["balik", "balık"], ["tavsan", "tavşan"]], d: 0}, {b: "Olay ve karakter tanıma", s: "Çiçek açınca Elif nasıl hissetti?", o: [["uzgun", "üzgün"], ["kizgin", "kızgın"], ["mutlu", "mutlu"]], d: 2}],
+      ses: [{s: "Hangisi çiçek ile aynı sesle başlar?", o: [["elma", "elma"], ["cilek", "çilek"], ["balik", "balık"]], d: 1, k: ["cicek", "çiçek"]}, {s: "Hangisinin sonu muz gibi biter?", o: [["buz", "buz"], ["ev", "ev"], ["elma", "elma"]], d: 0, k: ["muz", "muz"]}], hece: ["kelebek", "kelebek", ["ke", "le", "bek"]],
+      kelime: [{s: "Gündüz gökyüzünde parlar, bizi ısıtır. Hangisi?", o: [["ay", "ay"], ["yildiz", "yıldız"], ["gunes", "güneş"]], d: 2}, {s: "Renkli kanatları vardır, çiçekten çiçeğe uçar. Hangisi?", o: [["kelebek", "kelebek"], ["kaplumbaga", "kaplumbağa"], ["kedi", "kedi"]], d: 0}],
+      ev: "Birlikte bir bardağa fasulye ekin; her gün ne değiştiğini çocuğunuz anlatsın."},
+    {id: "top", ad: "Pamuk’un Topu", cikartma: "kedi", renk: "#ffe3e3", yas: "5 yaş",
+      sayfa: ["Kedi Pamuk, kırmızı topuyla bahçede oynuyordu.", "Top yuvarlandı, yuvarlandı. Cup! Suya düştü. Pamuk çok üzüldü.", "Ördek Vakvak topu gagasıyla itti. Topu Pamuk’a getirdi.", "Pamuk çok sevindi. Artık topla birlikte oynuyorlar."],
+      bul: [[1, "top", "Kırmızı topu"], [1, "ördek", "Ördeği"], [1, "kedi", "Kediyi"]], bak: "Resme bak. Kedi neden böyle duruyor olabilir? Yanındakine anlat.",
+      anla: [{b: "Dinlediğini anlama", s: "Pamuk’un topu nereye düştü?", o: [["agac", "ağaca"], ["ev", "eve"], ["su", "suya"]], d: 2}, {b: "Olay ve karakter tanıma", s: "Topu Pamuk’a kim getirdi?", o: [["ordek", "ördek"], ["kopek", "köpek"], ["tavsan", "tavşan"]], d: 0}, {b: "Olay ve karakter tanıma", s: "Top suya düşünce Pamuk nasıl hissetti?", o: [["mutlu", "mutlu"], ["uzgun", "üzgün"], ["uykulu", "uykulu"]], d: 1}],
+      ses: [{s: "Hangisi top ile aynı sesle başlar?", o: [["tavsan", "tavşan"], ["kedi", "kedi"], ["muz", "muz"]], d: 0, k: ["top", "top"]}, {s: "Hangisinin sonu kedi gibi biter?", o: [["balik", "balık"], ["top", "top"], ["yedi", "yedi"]], d: 2, k: ["kedi", "kedi"]}], hece: ["ordek", "ördek", ["ör", "dek"]],
+      kelime: [{s: "Suda yüzer, vak vak der. Hangisi?", o: [["tavuk", "tavuk"], ["ordek", "ördek"], ["koyun", "koyun"]], d: 1}, {s: "Yuvarlaktır, yere vurunca zıplar. Hangisi?", o: [["top", "top"], ["kitap", "kitap"], ["ayakkabi", "ayakkabı"]], d: 0}],
+      ev: "“Bir arkadaşın sana ne zaman yardım etti?” diye sorun ve sözünü kesmeden dinleyin."},
+    {id: "yagmur", ad: "Tıpış ile Benek", cikartma: "gokkusagi", renk: "#d3f9d8", yas: "6 yaş",
+      sayfa: ["Salyangoz Tıpış ormanda yavaş yavaş yürüyordu.", "Birden yağmur başladı. Uğur böceği Benek ıslandı ve üşüdü.", "Tıpış, Benek’i büyük mantarın altına götürdü. “Burada ıslanmayız.” dedi.", "Yağmur dindi, gökkuşağı çıktı. İki arkadaş gökyüzüne mutlulukla baktı."],
+      bul: [[1, "uğur böceği", "Uğur böceğini"], [1, "mantar", "Mantarı"], [1, "salyangoz", "Salyangozu"]], bak: "Resme bak. Hava nasıl? Sence şimdi ne olacak? Yanındakine anlat.",
+      anla: [{b: "Dinlediğini anlama", s: "İki arkadaş yağmurda nereye saklandı?", o: [["araba", "arabaya"], ["mantar", "mantarın altına"], ["ev", "eve"]], d: 1}, {b: "Olay ve karakter tanıma", s: "Yağmurda kim ıslandı ve üşüdü?", o: [["balik", "balık"], ["tavsan", "tavşan"], ["ugur", "uğur böceği"]], d: 2}, {b: "Olay ve karakter tanıma", s: "Gökkuşağına bakarken iki arkadaş nasıl hissetti?", o: [["mutlu", "mutlu"], ["kizgin", "kızgın"], ["uzgun", "üzgün"]], d: 0}],
+      ses: [{s: "Hangisi salyangoz ile aynı sesle başlar?", o: [["araba", "araba"], ["ev", "ev"], ["saat", "saat"]], d: 2, k: ["salyangoz", "salyangoz"]}, {s: "Hangisinin sonu ay gibi biter?", o: [["kus", "kuş"], ["cay", "çay"], ["araba", "araba"]], d: 1, k: ["ay", "ay"]}], hece: ["gokkusagi", "gökkuşağı", ["gök", "ku", "şa", "ğı"]],
+      kelime: [{s: "Yağmur yağınca açarız, ıslanmayız. Hangisi?", o: [["semsiye", "şemsiye"], ["sapka", "şapka"], ["corap", "çorap"]], d: 0}, {s: "Yağmurdan sonra gökyüzünde renk renk görünür. Hangisi?", o: [["ay", "ay"], ["kardanadam", "kardan adam"], ["gokkusagi", "gökkuşağı"]], d: 2}],
+      ev: "Pencereden havaya birlikte bakın; “yağmurlu, güneşli, rüzgârlı” sözcüklerini kullanarak havayı anlatsın."}
+  ];
+  var DURAK = [["bak", "bak", "Bak ve bul", "Görsel okuma ve yorumlama"], ["dinle", "dinle", "Hikâyeyi dinle", "Kitap sevgisi ve okuma kültürü"], ["anla", "anla", "Düşün", "Dinlediğini anlama"], ["sirala", "sirala", "Sırala", "Hikâye sıralama"], ["ses", "ses", "Ses oyunu", "Ses farkındalığı"], ["kelime", "kelime", "Kelimeler", "Kelime dağarcığı"], ["anlat", "anlat", "Sen anlat", "Kendini sözlü ifade etme"]];
+  var BECERI = ["Görsel okuma ve yorumlama", "Ses farkındalığı", "Dinlediğini anlama", "Hikâye sıralama", "Kelime dağarcığı", "Olay ve karakter tanıma"];
+  var KARISIK = [2, 0, 3, 1];
+  var S = {ekran: "ev", h: null, durak: null, i: 0, biten: {}, goz: {}, kayit: {}, adim: null, kilit: false}, zaman = [];
+
+  /* ---------- ses ---------- */
+  var sozNo = 0, soz = null;
+  function sus() { sozNo++; zaman.forEach(clearTimeout); zaman = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); vurgu(-1); }
+  function sonra(f, ms) { zaman.push(setTimeout(f, ms)); }
+  function vurgu(i) { var l = document.querySelectorAll("#an-govde [data-an-sec]"); for (var j = 0; j < l.length; j++) l[j].classList.toggle("okunan", j === i); }
+  /* parcalar: [metin, seçenek sırası?]; bitince: isteğe bağlı */
+  function soyle(parcalar, bitince) {
+    sus(); if (typeof parcalar === "string") parcalar = [[parcalar]];
+    var no = sozNo, k = 0;
+    $("an-canli").textContent = parcalar.map(function (p) { return p[0]; }).join(" ");
+    var var_ = window.speechSynthesis && window.SpeechSynthesisUtterance, sesler = var_ ? window.speechSynthesis.getVoices() : [], tr = sesler.filter(function (v) { return /^tr/i.test(v.lang); })[0];
+    var not = $("an-ses-not"); not.hidden = !!var_ && (!!tr || !sesler.length);
+    not.textContent = "Yetişkine not: Bu cihazda Türkçe ses bulunamadı. Yönergeleri çocuğa siz okuyabilirsiniz; her yönerge ekranda yazıyor.";
+    if (!var_) { if (bitince) sonra(bitince, 1200); return; }
+    (function sirada() {
+      if (no !== sozNo) return;
+      if (k >= parcalar.length) { vurgu(-1); if (bitince) bitince(); return; }
+      var p = parcalar[k++], u = new SpeechSynthesisUtterance(p[0]), gecti = false; soz = u;             /* başvuru tutulmazsa Chrome onend olayını düşürebiliyor */
+      u.lang = "tr-TR"; if (tr) u.voice = tr; u.rate = 0.85; u.pitch = 1.1;
+      vurgu(p[1] === undefined ? -1 : p[1]);          /* onstart her tarayıcıda gelmiyor */
+      u.onend = u.onerror = function () { if (gecti || no !== sozNo) return; gecti = true; sonra(sirada, 180); };
+      window.speechSynthesis.speak(u);
+    })();
+  }
+
+  /* ---------- gözlem: ilk denemede mi, ipucuyla mı ---------- */
+  function isle(anahtar, beceri, ilk) { var k = S.h.id + ":" + anahtar; if (!S.goz[k]) S.goz[k] = {b: beceri, ilk: ilk}; }
+  function bitti(h, d) { return !!S.biten[h.id + ":" + d]; }
+  function sayi(h) { return DURAK.filter(function (d) { return bitti(h, d[0]); }).length; }
+  function resim(x) { return C.nesne(x); }
+
+  /* ---------- ekranlar ---------- */
+  function ciz() {
+    var g = $("an-govde"); $("an-geri").hidden = S.ekran === "ev"; $("an-tekrar").hidden = S.ekran === "yetiskin" || S.ekran === "kapi";
+    $("an-yetiskin").hidden = S.ekran === "yetiskin" || S.ekran === "kapi";
+    $("an-baslik").textContent = S.ekran === "yetiskin" || S.ekran === "kapi" ? "Yetişkin alanı" : S.h && S.ekran !== "ev" ? S.h.ad : "Minik Okurlar";
+    g.innerHTML = {ev: ev, yol: yolu, durak: durak, kapi: kapi, yetiskin: yetiskin}[S.ekran]();
+  }
+  function ev() {
+    return '<p class="an-yonerge">Bir hikâye seç!</p><div class="an-kitaplar">' + HIKAYE.map(function (h) {
+      var n = sayi(h);
+      return '<button type="button" class="an-kitap" data-an-h="' + h.id + '" style="background:' + h.renk + '">' + C.sahne(h.id, 0, h.ad + " kapağı") + "<b>" + esc(h.ad) + '</b><span class="an-noktalar" role="img" aria-label="' + n + ' durak tamamlandı, toplam 7">' + DURAK.map(function (d) { return "<i" + (bitti(h, d[0]) ? ' class="dolu"' : "") + "></i>"; }).join("") + "</span></button>";
+    }).join("") + '</div><section class="an-raf" aria-label="Çıkartmalarım"><b>Çıkartmalarım</b>' + HIKAYE.map(function (h) { var v = sayi(h) === 7; return '<span class="' + (v ? "var" : "") + '" role="img" aria-label="' + (v ? esc(h.ad) + " çıkartması kazanıldı" : "Boş çıkartma yeri") + '">' + (v ? resim(h.cikartma) : "?") + "</span>"; }).join("") + "</section>";
+  }
+  function sonrakiDurak() { return DURAK.filter(function (d) { return !bitti(S.h, d[0]); })[0]; }
+  function yolu() {
+    var sn = sonrakiDurak();
+    return (sn ? '<p class="an-yonerge">Sıradaki oyuna dokun!</p>' : '<div class="an-kutla">' + resim(S.h.cikartma) + "<b>Hikâyeyi bitirdin! Bu çıkartma senin.</b></div>") + '<ol class="an-yol">' + DURAK.map(function (d) {
+      var b = bitti(S.h, d[0]);
+      return '<li><button type="button" class="an-durak' + (b ? " bitti" : sn && sn[0] === d[0] ? " sira" : "") + '" data-an-d="' + d[0] + '" aria-label="' + d[2] + (b ? ", tamamlandı" : "") + '">' + resim(d[1]) + (b ? '<em aria-hidden="true">✓</em>' : "") + "<b>" + d[2] + "</b></button></li>";
+    }).join("") + "</ol>";
+  }
+  function secenek(q) {
+    return (q.k ? '<div class="an-ornek">' + resim(q.k[0]) + "<b>" + q.k[1] + "</b></div>" : "") + '<p class="an-yonerge">' + esc(q.s) + '</p><div class="an-secenekler">' + q.o.map(function (o, i) { return '<button type="button" class="an-sec" data-an-sec="' + i + '">' + resim(o[0]) + "<b>" + o[1] + "</b></button>"; }).join("") + "</div>";
+  }
+  function ilerle(n, i) { var r = ""; for (var j = 0; j < n; j++) r += "<i" + (j < i ? ' class="dolu"' : j === i ? ' class="simdi"' : "") + "></i>"; return '<div class="an-noktalar an-adim" role="img" aria-label="' + n + " adımdan " + Math.min(i + 1, n) + '. adım">' + r + "</div>"; }
+  function sorular() { return S.durak === "anla" ? S.h.anla : S.durak === "ses" ? S.h.ses : S.h.kelime; }
+  function durak() {
+    var h = S.h, a = S.adim, i = S.i;
+    if (S.durak === "bak") {
+      if (i === 0) return ilerle(4, 0) + '<div class="an-tablo">' + C.sahne(h.id, h.bul[0][0]) + '</div><p class="an-yonerge">' + h.bak + '</p><button type="button" class="an-buyuk" data-an-ileri>👍 Anlattım</button>';
+      var b = h.bul[i - 1]; return ilerle(4, i) + '<div class="an-tablo ara">' + C.ara(h.id, b[0]) + '</div><p class="an-yonerge">' + b[2] + " bul ve dokun!</p>";
+    }
+    if (S.durak === "dinle") return ilerle(4, i) + '<div class="an-tablo">' + C.sahne(h.id, i) + '</div><p class="an-metin">' + esc(h.sayfa[i]) + '</p><div class="an-dugmeler"><button type="button" class="an-ok" data-an-sayfa="-1" aria-label="Önceki sayfa"' + (i ? "" : " disabled") + '>⬅</button><button type="button" class="an-ok" data-an-sayfa="1" aria-label="' + (i < 3 ? "Sonraki sayfa" : "Hikâyeyi bitir") + '">' + (i < 3 ? "➡" : "✓") + "</button></div>";
+    if (S.durak === "sirala") return '<p class="an-yonerge">Önce ne oldu? Resimlere sırayla dokun!</p><div class="an-sirala">' + KARISIK.map(function (s) { var y = s < i; return '<button type="button" class="an-kare' + (y ? " tamam" : "") + '" data-an-kare="' + s + '"' + (y ? " disabled" : "") + ' aria-label="' + esc(h.sayfa[s]) + '">' + C.sahne(h.id, s) + (y ? "<em>" + (s + 1) + "</em>" : "") + "</button>"; }).join("") + "</div>";
+    if (S.durak === "ses" && i === 2) {
+      var hc = h.hece; return ilerle(3, 2) + '<div class="an-ornek">' + resim(hc[0]) + "<b>" + hc[1] + '</b></div><p class="an-yonerge">Kelimeyi söylerken her parçada bir kez el çırp!</p><div class="an-alkislar" aria-live="polite">' + (a.n ? new Array(a.n + 1).join(resim("alkis")) : "&nbsp;") + '</div><div class="an-dugmeler"><button type="button" class="an-buyuk an-cirp" data-an-cirp aria-label="El çırp">' + resim("alkis") + '</button><button type="button" class="an-buyuk ikinci" data-an-cirp-bitti' + (a.n ? "" : " disabled") + ">✓ Bitti</button></div>";
+    }
+    if (S.durak === "anlat") {
+      var k = S.kayit[h.id];
+      return '<div class="an-serit">' + [0, 1, 2, 3].map(function (s) { return C.sahne(h.id, s, "Sahne " + (s + 1)); }).join("") + '</div><p class="an-yonerge">Şimdi hikâyeyi sen anlat!</p><div class="an-dugmeler"><button type="button" class="an-buyuk ' + (kaydeden ? "kayitta" : "") + '" data-an-kayit>' + (kaydeden ? "⏹ Bitir" : k ? "🎤 Yeniden" : "🎤 Anlat") + "</button>" + (k && !kaydeden ? '<button type="button" class="an-buyuk ikinci" data-an-cal>▶ Dinle</button>' : "") + '<button type="button" class="an-buyuk ikinci" data-an-ileri>👍 Anlattım</button></div>' + (a.not ? '<p class="an-ses-not">' + a.not + "</p>" : "") + '<p class="an-kucuk">Ses kaydı yalnız bu cihazda tutulur, sayfa kapanınca silinir.</p>';
+    }
+    return ilerle(S.durak === "ses" ? 3 : sorular().length, i) + secenek(sorular()[i]);
+  }
+  /* o ekranın sesli yönergesi */
+  function anlat() {
+    var h = S.h, i = S.i;
+    if (S.ekran === "ev") return soyle("Merhaba! Bir hikâye seç!");
+    if (S.ekran === "yol") return soyle(sonrakiDurak() ? h.ad + ". Sıradaki oyun: " + sonrakiDurak()[2] : "Yaşasın! Hikâyeyi bitirdin. Bu çıkartma senin.");
+    if (S.ekran !== "durak") return sus();
+    if (S.durak === "bak") return soyle(i === 0 ? h.bak : h.bul[i - 1][2] + " bul ve dokun!");
+    if (S.durak === "dinle") return soyle(h.sayfa[i]);
+    if (S.durak === "sirala") return soyle("Önce ne oldu? Resimlere sırayla dokun!");
+    if (S.durak === "anlat") return soyle("Şimdi hikâyeyi sen anlat!");
+    if (S.durak === "ses" && i === 2) return soyle([[h.hece[1] + "."], [h.hece[2].join(", ") + "."], ["Her parçada bir kez el çırp!"]]);
+    var q = sorular()[i]; soyle([[q.s]].concat(q.o.map(function (o, j) { return [o[1] + "?", j]; })));
+  }
+  function git(ekran, ek) { kayitBirak(); S.ekran = ekran; Object.keys(ek || {}).forEach(function (k) { S[k] = ek[k]; }); S.kilit = false; S.adim = {yanlis: 0, n: 0}; ciz(); anlat(); }
+  function ileri() {
+    var son = {bak: 4, dinle: 4, anla: 3, sirala: 4, ses: 3, kelime: 2, anlat: 1}[S.durak];
+    if (S.i + 1 < son) git("durak", {i: S.i + 1}); else { S.biten[S.h.id + ":" + S.durak] = true; git("yol"); }
+  }
+  function dogru(anahtar, beceri, el) { S.kilit = true; isle(anahtar, beceri, S.adim.yanlis === 0); if (el) el.classList.add("dogru"); soyle(["Aferin!", "Harika!", "Çok güzel!"][S.i % 3]); sonra(ileri, 1300); }
+  function yanlis(el, ipucu, dogruEl) {
+    S.adim.yanlis++; if (el) { el.classList.remove("salla"); void el.getBoundingClientRect(); el.classList.add("salla"); }
+    if (S.adim.yanlis >= 2 && dogruEl) dogruEl.classList.add("ipucu");
+    soyle(ipucu);
+  }
+
+  /* ---------- ses kaydı ---------- */
+  var kaydeden = null, calan = null;
+  function kayitBirak() { if (calan) { calan.pause(); calan = null; } if (kaydeden) { var r = kaydeden; kaydeden = null; r.iptal = true; r.stop(); } }
+  function kayitBas() {
+    if (kaydeden) { kaydeden.stop(); return; }
+    var a = S.adim, h = S.h; sus(); if (calan) { calan.pause(); calan = null; }
+    function yaz() { if (S.adim === a) ciz(); }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { a.not = "Bu cihazda ses kaydı yapılamıyor. Hikâyeyi yanındakine anlat, sonra “Anlattım”a bas."; return yaz(); }
+    navigator.mediaDevices.getUserMedia({audio: true}).then(function (akis) {
+      if (S.adim !== a || kaydeden) return akis.getTracks().forEach(function (t) { t.stop(); });
+      var parca = [], r = new MediaRecorder(akis);
+      r.ondataavailable = function (e) { if (e.data.size) parca.push(e.data); };
+      r.onstop = function () {
+        akis.getTracks().forEach(function (t) { t.stop(); }); if (kaydeden === r) kaydeden = null; if (r.iptal) return;
+        if (S.kayit[h.id]) URL.revokeObjectURL(S.kayit[h.id]);
+        S.kayit[h.id] = URL.createObjectURL(new Blob(parca, {type: r.mimeType || "audio/webm"})); yaz();
+      };
+      kaydeden = r; r.start(); a.not = ""; yaz(); setTimeout(function () { if (kaydeden === r) r.stop(); }, 90000);
+    }).catch(function () { a.not = "Mikrofon açılamadı. Hikâyeyi yanındakine anlat, sonra “Anlattım”a bas."; yaz(); });
+  }
+
+  /* ---------- yetişkin alanı ---------- */
+  function kapi() {
+    return '<section class="ko-kart an-kapi"><h2>Bu bölüm yetişkinler için</h2><p>Devam etmek için sonucu yazın: <b>' + S.adim.a + " × " + S.adim.b + '</b></p><div class="ko-satir"><input class="ko-girdi" id="an-cevap" inputmode="numeric" autocomplete="off" aria-label="İşlemin sonucu"><button type="button" class="ko-btn" data-an-kapi>Aç</button></div><p class="ko-aciklama" id="an-kapi-not" role="status"></p></section>';
+  }
+  function yetiskin() {
+    var g = Object.keys(S.goz).map(function (k) { return S.goz[k]; });
+    var top = HIKAYE.reduce(function (t, h) { return t + sayi(h); }, 0);
+    return '<section class="ko-kart"><h2>Beceri gözlemi</h2><p class="ko-aciklama">Bu bir not ya da sınav sonucu değildir. Çocuğun bu oturumda etkinlikleri kendi başına mı, ipucuyla mı yaptığını gösterir. Çocuğun ekranında puan görünmez.</p><div class="ko-tablo-sar"><table class="ko-tablo"><thead><tr><th>Beceri</th><th>Kendi başına</th><th>İpucuyla</th><th>Gözlem</th></tr></thead><tbody>' + BECERI.map(function (b) {
+      var l = g.filter(function (x) { return x.b === b; }), k = l.filter(function (x) { return x.ilk; }).length;
+      return "<tr><td>" + b + "</td><td>" + k + "</td><td>" + (l.length - k) + "</td><td>" + (!l.length ? "Henüz denemedi" : l.length < 3 ? "Gözlem için daha fazla etkinlik gerekli" : k / l.length >= 0.7 ? "Çoğunu kendi başına yapıyor" : "Birlikte tekrar etmek iyi gelir") + "</td></tr>";
+    }).join("") + '</tbody></table></div></section><div class="ko-iki"><section class="ko-kart"><h2>Neler yaptı?</h2><p>' + top + " / 21 durak tamamlandı.</p><ul class=\"an-liste\">" + HIKAYE.map(function (h) { return "<li><b>" + esc(h.ad) + "</b> (" + h.yas + "): " + sayi(h) + " / 7 durak · Sözlü anlatım: " + (S.kayit[h.id] ? "ses kaydı var" : bitti(h, "anlat") ? "yanındakine anlattı" : "henüz yok") + "</li>"; }).join("") + '</ul><p class="ko-aciklama">Sözlü anlatım otomatik puanlanmaz; kaydı “Sen anlat” durağından dinleyebilirsiniz.</p></section><section class="ko-kart"><h2>Evde birlikte</h2><ul class="an-liste">' + HIKAYE.map(function (h) { return "<li><b>" + esc(h.ad) + ":</b> " + esc(h.ev) + "</li>"; }).join("") + "</ul></section></div>";
+  }
+  function kapiDene() { if (+$("an-cevap").value === S.adim.a * S.adim.b) git("yetiskin"); else { $("an-kapi-not").textContent = "Sonuç doğru değil, yeniden deneyin."; $("an-cevap").select(); } }
+
+  /* ---------- tıklamalar ---------- */
+  $("an").addEventListener("click", function (e) {
+    var t = e.target.closest("button"), n = e.target.closest(".an-tablo.ara .an-n"), h = S.h, a;
+    if (n) {
+      if (S.kilit) return;
+      var b = h.bul[S.i - 1], ad = n.getAttribute("data-n");
+      if (ad === b[1]) return dogru("bak" + S.i, "Görsel okuma ve yorumlama", n);
+      return yanlis(n, "Bu " + ad + ". " + b[2] + " bul!", $("an").querySelector('.an-tablo.ara [data-n="' + b[1] + '"]'));
+    }
+    if (!t) return;
+    if (t.id === "an-geri") return S.ekran === "durak" ? git("yol") : S.ekran === "yol" ? git("ev") : git("ev");
+    if (t.id === "an-tekrar") return kaydeden ? null : anlat();
+    if (t.id === "an-yetiskin") { git("kapi"); S.adim.a = 6 + Math.floor(Math.random() * 4); S.adim.b = 3 + Math.floor(Math.random() * 6); ciz(); return $("an-cevap").focus(); }
+    if (t.hasAttribute("data-an-kapi")) return kapiDene();
+    if ((a = t.getAttribute("data-an-h"))) return git("yol", {h: HIKAYE.filter(function (x) { return x.id === a; })[0]});
+    if ((a = t.getAttribute("data-an-d"))) return git("durak", {durak: a, i: 0});
+    if (S.kilit) return;
+    if (t.hasAttribute("data-an-ileri")) return ileri();
+    if ((a = t.getAttribute("data-an-sayfa"))) return +a < 0 ? git("durak", {i: S.i - 1}) : ileri();
+    if ((a = t.getAttribute("data-an-sec")) !== null) {
+      var q = sorular()[S.i];
+      if (+a === q.d) return dogru(S.durak + S.i, S.durak === "anla" ? q.b : S.durak === "ses" ? "Ses farkındalığı" : "Kelime dağarcığı", t);
+      return yanlis(t, q.o[+a][1].charAt(0).toLocaleUpperCase("tr") + q.o[+a][1].slice(1) + " değil. Bir daha düşün. " + q.s, $("an").querySelector('[data-an-sec="' + q.d + '"]'));
+    }
+    if ((a = t.getAttribute("data-an-kare")) !== null) {
+      if (+a !== S.i) return yanlis(t, S.i ? "Bundan önce bir şey daha oldu. Tekrar bak!" : "Hikâyenin başını bul!", $("an").querySelector('[data-an-kare="' + S.i + '"]'));
+      if (S.i === 3) { isle("sirala", "Hikâye sıralama", S.adim.yanlis === 0); S.kilit = true; S.i = 4; ciz(); S.i = 3; soyle("Harika! Hikâyeyi sıraladın."); return sonra(ileri, 1700); }
+      S.i++; soyle(h.sayfa[+a]); return ciz();
+    }
+    if (t.hasAttribute("data-an-cirp")) { if (S.adim.n < 6) S.adim.n++; soyle(h.hece[2][S.adim.n - 1] || "çırp"); ciz(); return $("an").querySelector("[data-an-cirp]").focus(); }
+    if (t.hasAttribute("data-an-cirp-bitti")) {
+      if (S.adim.n === h.hece[2].length) return dogru("hece", "Ses farkındalığı", t);
+      S.adim.n = 0; S.adim.yanlis++; ciz(); return soyle([["Bir daha deneyelim."], [h.hece[2].join(", ") + "."]]);
+    }
+    if (t.hasAttribute("data-an-kayit")) return kayitBas();
+    if (t.hasAttribute("data-an-cal")) { sus(); if (calan) calan.pause(); calan = new Audio(S.kayit[h.id]); return calan.play(); }
+  });
+  $("an").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "an-cevap") kapiDene(); });
+
+  window.AN_CIZ = function () { if (S.ekran === "yetiskin" || S.ekran === "kapi") S.ekran = "ev"; git(S.ekran); };
+  window.AN_SUS = function () { kayitBirak(); sus(); };
+  if (/[?&#]anaokulu\b/.test(location.search + location.hash)) window.GORUNUM("anaokulu");
 })();
 
 </script>
