@@ -1,0 +1,22 @@
+
+/*dl-cozum-havuzda*/ /*dl-cozum-havuzda-v3*/ /* çözüm ÜST YUVALARDA (sürükleme alanı) oynar; açıklama alttaki boş HAVUZ KUTUSUNDA büyük puntoyla (kullanıcı 14.10) */
+.mkw-wrap.hvAcik .havuzSar > .havuz{display:none!important;}
+.mkw-wrap .hvCozum{display:none;box-sizing:border-box;height:max(214px, calc(var(--kH,198px) + 16px));margin-right:223px;background:#f4fbfb;border:2px dashed #cfe6e8;border-radius:18px;padding:14px 26px;flex-direction:column;justify-content:center;overflow:hidden;}
+.mkw-wrap.hvAcik .hvCozum{display:flex;}
+.mkw-wrap .hvYazi{font-size:26px;font-weight:600;line-height:1.35;color:#1A2B3C;text-align:left;overflow-wrap:break-word;}
+.mkw-wrap .hvYazi b{color:#0a9aa0;font-weight:800;}
+.mkw-wrap .hvYazi.hvYeni{animation:hvYaziBelir .35s ease;}
+@keyframes hvYaziBelir{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* şeritte açıklama metni yok: yalnız Cevabım / Doğru cevap ve Tekrar izle (Geri bildirim ile Puanını Gör arasında) */
+.mkw-wrap .cozSerit.hvMetinsiz{right:auto!important;width:auto;padding:6px 10px;}
+.mkw-wrap .cozSerit.hvMetinsiz .cozSeritMetin{display:none!important;}
+.mkw-wrap .cozSerit.hvMetinsiz .cozSeritDug{flex-direction:row;margin-left:0;}
+.mkw-wrap .cozSerit.hvMetinsiz:not(.bitti),.mkw-wrap .cozSerit.hvMetinsiz.tostYaninda{display:none!important;}
+.mkw-wrap .karti.hvUcan{position:absolute!important;z-index:80;margin:0;pointer-events:none;transition:none!important;background:#fff;border-color:#0DBFC7!important;box-shadow:0 16px 32px rgba(20,60,70,.28),0 0 0 4px rgba(13,191,199,.28)!important;}
+.mkw-wrap .karti.hvUcan .etk{color:#1a3a4a!important;}
+.mkw-wrap .hvParmak{position:absolute;right:-8px;bottom:-10px;width:26px;height:26px;border-radius:50%;background:rgba(13,191,199,.55);border:3px solid #fff;box-shadow:0 2px 6px rgba(20,60,70,.25);pointer-events:none;box-sizing:border-box;}
+.mkw-wrap .yuva .karti.hvGizli{visibility:hidden;}
+.mkw-wrap .yuva .karti.hvOtur{animation:hvOtur .3s ease-out;}
+@keyframes hvOtur{0%{transform:scale(1.06)}100%{transform:scale(1)}}
+.dl-cozum-gorunumu .hvUcan{display:none!important}
+@media (prefers-reduced-motion:reduce){.mkw-wrap .yuva .karti.hvOtur{animation:none}.mkw-wrap .hvYazi.hvYeni{animation:none}}

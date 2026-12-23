@@ -1,0 +1,34 @@
+/* Kidabu uygulama kabuğu: Derslig sitesinin stil dosyaları kullanılmaz */
+:root{--gece:#2a1a5e;--mor:#6a3fd6;--pembe:#ff6b9d;--sari:#ffc94d}
+*,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}
+body,h1,h2,h3,h4,p,ul,ol,figure,dl,dd,blockquote{margin:0}
+ul,ol{padding:0}
+img,svg,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;cursor:pointer;padding:0}
+table{border-collapse:collapse}
+body.uyg{font-family:Andika,sans-serif;font-size:16px;line-height:1.5;color:#33294f;background:#f3effc}
+body.uyg .kp,body.uyg .ko,body.uyg .an,body.uyg #bl{font-family:Andika,sans-serif}
+body.uyg h1,body.uyg h2,body.uyg h3{font-family:Gabarito,sans-serif}
+.form-control{height:40px;border:1px solid #d9d0ee;border-radius:10px;padding:0 12px;background:#fff}
+:focus-visible{outline:3px solid var(--sari);outline-offset:2px}
+.atla{position:absolute;left:-999px}.atla:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:99}
+.uk{position:sticky;top:0;z-index:40;background:var(--gece);color:#fff;display:flex;align-items:center;gap:24px;padding:12px max(20px,calc((100vw - 1240px)/2))}
+.uk-logo img{height:30px;width:auto}
+.uk-rol .ky-sec{all:unset;display:flex;align-items:center;gap:10px;font-size:14px}
+.uk-rol .ky-sec span{color:#cfc3f3}
+.uk-rol select{height:40px;border-radius:12px;background:#43318a;color:#fff;border:0;padding:0 12px;font-weight:700}
+.uk-rol select option{background:#fff;color:#241a45}
+.uk-sag{margin-left:auto;display:flex;align-items:center;gap:16px}
+.uk-zil{position:relative;width:40px;height:40px;border-radius:50%;background:#43318a;display:grid;place-items:center}
+.uk-zil span{position:absolute;top:-4px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--pembe);color:#2a1a5e;font-size:12px;font-weight:700;line-height:20px;text-align:center;padding:0 5px}
+.uk-kim{font-weight:700}
+.uk-cik{color:#fff;text-underline-offset:4px;font-size:15px}
+.uk-ana{max-width:1240px;margin:0 auto;padding:28px 20px 80px;min-height:80vh}
+.kp-rehber-ac{display:none!important}
+@media(max-width:720px){.uk{flex-wrap:wrap;gap:10px 14px;padding:10px 14px}.uk-rol{order:3;flex:1 0 100%}.uk-rol .ky-sec{display:flex}.uk-rol .ky-sec span{display:none}.uk-rol select{width:100%}.uk-kim{display:none}.uk-ana{padding:18px 14px 60px}}
+
+.kp-test{display:none}
+body.uyg .kp-kart.kp-oynatici{background:#fff;height:auto;display:flex}
+body.uyg .kp-d-kapak{aspect-ratio:auto;height:auto;align-self:flex-start}
+body.uyg .kp-a-kapak{height:auto}

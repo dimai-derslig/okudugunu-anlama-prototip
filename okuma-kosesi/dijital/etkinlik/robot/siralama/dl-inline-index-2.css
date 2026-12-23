@@ -1,0 +1,19 @@
+
+/* kart sayısı serbest: ölçüler kart sayısına göre JS ile hesaplanır (olcuKur) - kullanıcı 11.10 */
+.mkw-wrap .yuvalar{flex-wrap:wrap;row-gap:24px;}
+.mkw-wrap .yuva{width:var(--yW,236px);height:var(--yH,212px);}
+.mkw-wrap .karti,.mkw-wrap .yuva .karti,.mkw-wrap .cozYuva .karti{width:var(--kW,222px);height:var(--kH,198px);}
+.mkw-wrap .karti img{width:var(--img,128px);height:var(--img,128px);}
+.mkw-wrap .karti .etk{font-size:var(--etkF,20px);}
+.mkw-wrap .karti.yaziKart .etk{font-size:var(--yaziF,24px);}
+.mkw-wrap .havuz{flex-wrap:wrap;row-gap:12px;min-height:calc(var(--kH,198px) + 16px);}
+.mkw-wrap .cozSira{flex-wrap:wrap;row-gap:30px;align-content:center;flex:0 0 auto;margin-top:22px;}
+.mkw-wrap .havuzYer{width:var(--kW,222px);height:var(--kH,198px);flex:0 0 auto;display:flex;}
+.mkw-wrap .havuz .havuzYer .karti{width:100%;height:100%;}
+.mkw-wrap .cozHavuz{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;row-gap:12px;margin-top:22px;padding:8px 12px;border:2px dashed #cfe6e8;border-radius:18px;background:rgba(244,251,251,.7);}
+.mkw-wrap .cozHavuz .karti{width:100%;height:100%;cursor:default;}
+.mkw-wrap .cozYuva{width:var(--yW,222px);height:var(--yH,198px);}
+/* kart ile yuva AYNI boyut: yerleşince daralma/genişleme olmaz (kart yuvanın kenarını tam örter) - kullanıcı 11.10 */
+.mkw-wrap .yuva .karti,.mkw-wrap .cozYuva .karti{position:absolute;left:-2.5px;top:-2.5px;width:var(--kW,222px);height:var(--kH,198px);}
+.mkw-wrap .yuva.dolu{border-color:transparent;}
+.mkw-wrap .yuva .karti,.mkw-wrap .cozYuva .karti{padding-top:16px;}   /* numara rozeti yazının üstüne binmesin */
