@@ -1,0 +1,31 @@
+
+/* çözüm ekranı (yanlış/boşta) · ekranda: başlık 24px-800, kart 20.6px-600, açıklama 19.3px-600, Cevaplarıma dön 20px-800 52px, Çözümü izle 24px-700 62px 36px yatay (sahne ölçeği x1.376) */
+.cozEkran{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;padding:20px 34px 80px;background:linear-gradient(160deg,#eef9fb 0%,#f2f8f4 55%,#fff6ec 100%);opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .35s ease,transform .35s ease,visibility .35s;}
+.cozEkran.acik{opacity:1;visibility:visible;transform:none;}
+.cozBaslik{font-weight:800;font-size:17.4px;line-height:1.35;color:#000;padding-right:210px;min-height:38px;display:flex;align-items:center;flex-shrink:0;}
+.cozDon{position:absolute;right:24px;top:16px;height:38px;padding:0 16px 0 11px;border:2px solid var(--turkuaz);border-radius:999px;background:#fff;color:var(--turkuaz-koyu);font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 9px rgba(20,60,70,.10);white-space:nowrap;}
+.cozDon:hover{background:#f0fbfc;}
+.cozAlan{position:relative;display:flex;justify-content:center;gap:180px;margin-top:6px;padding-top:14px;flex-shrink:0;}
+.cozSutun{display:flex;flex-direction:column;gap:9px;width:238px;z-index:2;}
+.cozKart{background:#fff;border:2px solid var(--sinir);border-radius:13px;padding:10px 16px;text-align:center;font-size:15px;font-weight:600;line-height:1.25;color:var(--metin);position:relative;z-index:2;transition:background .3s,border-color .3s,box-shadow .3s,transform .3s;}
+.cozKart.dogru{background:var(--yesil-acik);border-color:var(--yesil);}
+.cozKart.yanlis{background:var(--kirmizi-acik);border-color:var(--kirmizi);}
+.cozKart.dokun{cursor:pointer;}
+.cozKart.dokun:hover{box-shadow:0 0 0 3px rgba(13,191,199,.25);}
+.cozIpucu{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#7c8a8d;}
+.cozKart.vurgu{border-color:var(--turkuaz);box-shadow:0 0 0 4px rgba(13,191,199,.30),0 6px 14px rgba(20,60,70,.16);transform:scale(1.03);z-index:5;}
+.cozCizgiler{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;}
+.cozCizgiler path{fill:none;stroke-width:3;stroke-linecap:round;transition:opacity .35s ease;}
+.cozCizgiler path.dogru{stroke:var(--yesil);}
+.cozCizgiler path.yanlis{stroke:var(--kirmizi);}
+.cozCizgiler path.son{opacity:0;}
+.cozAciklama{position:absolute;left:34px;right:190px;bottom:22px;min-height:45px;display:flex;align-items:center;font-weight:600;font-size:14px;line-height:1.4;color:#1A2B3C;background:#fff;border-radius:14px;padding:8px 14px;box-shadow:0 6px 18px rgba(20,60,70,.10);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;}
+.cozAciklama.gorunur{opacity:1;transform:none;}
+.cozAciklama b{color:var(--turkuaz-koyu);margin-right:4px;}
+.cozAciklama .ok{margin:0 5px;color:var(--yesil);font-weight:800;}
+.cozIzle{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:45;height:45px;padding:0 26.1px;border:none;border-radius:999px;background:#fff;color:var(--turkuaz-koyu);font-family:inherit;font-weight:700;font-size:17.4px;cursor:pointer;box-shadow:0 6px 18px rgba(20,60,70,.14);display:none;align-items:center;gap:7px;white-space:nowrap;}
+.cozIzle:hover{background:#f0fbfc;}
+.cozIzle.gorunur{display:inline-flex;animation:cozBelirOrta .35s ease;}
+@keyframes cozBelirOrta{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+#skorPopAc{z-index:96!important;}
+#skorPop{z-index:97!important;}

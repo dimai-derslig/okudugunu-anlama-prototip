@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script id="dl-ekran-durdur" src="dl-inline-index-1.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Doğru / Yanlış Soru Seti - Derslig Etkinlik Şablonu</title>
+
+
+
+
+<link rel="stylesheet" href="dl-inline-index-2.css">
+<link rel="stylesheet" href="dl-inline-index-3.css" id="dl-punto-standardi">
+<link rel="stylesheet" href="dl-inline-index-4.css" id="dl-buton-standardi">
+<link rel="stylesheet" href="dl-inline-index-5.css" id="dl-tost-standardi">
+<link rel="stylesheet" href="dl-inline-index-6.css" id="dsl-loader-v2-kritik">
+<link rel="stylesheet" href="dl-inline-index-7.css" id="loader-kayma-yok">
+<link rel="stylesheet" href="dl-inline-index-8.css" id="dl-punto-18">
+</head>
+<body>
+<div class="sahne" id="sahne" data-dsl-loader-kok="1">
+<div class="dsl-loader" data-dsl-loader="dsl-loader-v2"
+     role="status" aria-live="polite" aria-label="İçerik yükleniyor">
+  <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+</div>
+<script src="assets/lib/dl-kabuk.js"></script>
+<script src="dl-inline-index-9.js"></script>
+
+
+  <div class="ilerleme" id="ilerleme"></div>
+
+  <div class="icerik" id="icerik">
+    <div class="kararGif" aria-hidden="true">
+      <div class="toggle">
+        <span class="ucon dgr"><svg class="btnIkon" width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M14 2.5A11.5 11.5 0 1 0 14 25.5A11.5 11.5 0 1 0 14 2.5ZM12.05 20.44L5.26 13.65L7.68 11.24L12.05 15.61L20.32 7.33L22.74 9.75Z"/></svg></span>
+        <span class="ucon yns"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        <span class="knob"></span>
+      </div>
+    </div>
+    <div class="baglamDiv" id="baglamDiv"></div>
+    <div class="ifadeAlani"><div class="ifade" id="ifade"></div></div>
+    <div class="butonlar" id="butonlar">
+      <button class="dy dogruBtn" id="btnDogru" type="button" role="radio" aria-checked="false"><span>Doğru</span></button>
+      <button class="dy yanlisBtn" id="btnYanlis" type="button" role="radio" aria-checked="false"><span>Yanlış</span></button>
+    </div>
+  </div>
+
+  <button class="tostAc" id="tostAc">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8h.01M11 11h1v5h1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Geri bildirim
+  </button>
+
+  <button class="btnKontrol" id="btnKontrol"><svg class="btnIkon" width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M14 2.5A11.5 11.5 0 1 0 14 25.5A11.5 11.5 0 1 0 14 2.5ZM12.05 20.44L5.26 13.65L7.68 11.24L12.05 15.61L20.32 7.33L22.74 9.75Z"/></svg>
+    <span class="btnYazi">Kontrol Et</span>
+  </button>
+
+  <div class="tost" id="tost" role="status" aria-live="polite">
+    <button class="tostKapat" id="tostKapat" aria-label="Geri bildirimi kapat">×</button>
+    <div class="tostBaslik" id="tostBaslik"></div>
+    <div class="tostGovde" id="tostGovde"></div>
+  </div>
+
+  <div class="skorPop" id="skorPop" role="status" aria-live="polite">
+    <button class="skorPopKapat" id="skorPopKapat" aria-label="Sonucu kapat">×</button>
+    <div class="skorPopBaslik">Puanını Gör</div>
+    <div class="skorPopGov"></div>
+  </div>
+  <button class="skorPopAc" id="skorPopAc">
+    Puanını Gör
+  </button>
+</div>
+
+<script src="dl-inline-index-10.js"></script>
+<script id="dl-puan-uyum" src="dl-inline-index-11.js"></script>
+<script id="dl-sonraki-gizle" src="dl-inline-index-12.js"></script>
+</body>
+</html>
+
+<script src="assets/lib/dl-font.js"></script>

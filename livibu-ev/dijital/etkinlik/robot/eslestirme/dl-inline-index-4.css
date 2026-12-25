@@ -1,0 +1,6 @@
+
+/* v1.6.6 buton standardı · ekranda: Kontrol/Devam/Sorulara geç/Puanını Gör/Geri bildirim 62px yükseklik, 36px yatay boşluk, tam yuvarlak; Geri bildirim girişi + magenta yanıp sönme kelime sıralama ile aynı · sahne ölçeği ×1.378 */
+#tostAc,#btnKontrol,#skorPopAc{height:45px!important;min-height:0!important;padding:0 26.1px!important;border-radius:999px!important;box-sizing:border-box!important;line-height:1.2!important}
+#tostAc.gorunur,#tostAc.goster,#tostAc.ex-gorunur,#tostAc.gor,#tostAc.var{animation:dlGbBelir .35s ease, dlGbParla 2s ease-in-out .4s infinite!important}
+@keyframes dlGbBelir{from{opacity:0;transform:translateY(7.3px)}to{opacity:1;transform:none}}
+@keyframes dlGbParla{0%,100%{box-shadow:0 4.4px 13.1px rgba(20,60,70,.18),0 0 0 0 rgba(229,0,105,0)}50%{box-shadow:0 4.4px 13.1px rgba(20,60,70,.18),0 0 0 3.6px rgba(229,0,105,.22)}}
