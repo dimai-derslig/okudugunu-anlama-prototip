@@ -1891,7 +1891,7 @@ body,html{font-family:Nunito,sans-serif}
 #sayfa-livibu .lv-yaz input,#sayfa-livibu .lv-yaz textarea,#sayfa-livibu .lv-form input:not([type=checkbox]),#sayfa-livibu .lv-form textarea,#sayfa-livibu .lv-kok select,#sayfa-livibu .lv-goz input{display:block;width:100%;min-height:40px;border:1.5px solid #cbd5e1;border-radius:12px;background-color:#fff;color:var(--i);padding:8px 12px;margin-top:4px;font-weight:600;font-size:15px}
 #sayfa-livibu .lv-durum{background:#dff5e7;color:#12703a;border-radius:12px;padding:12px 14px;font-weight:800}
 .lv-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;font-weight:700;font-size:14px;border-radius:12px;padding:12px 18px;z-index:100003;width:max-content;max-width:92vw;text-align:center}
-#lv-sec{bottom:20px}
+
 .lv-ip{position:fixed;z-index:100002;background:#111827;color:#fff;font-weight:700;font-size:13px;border-radius:8px;padding:5px 10px;pointer-events:none;max-width:280px}
 
 /* paneller */
@@ -1963,7 +1963,7 @@ body,html{font-family:Nunito,sans-serif}
 
 @media(max-width:1180px){.lv-temalar{grid-template-columns:repeat(3,minmax(0,1fr))}.lv-plan{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#sayfa-livibu .lv-vbec{grid-template-columns:1fr}.lv-bugun-kart{grid-template-columns:96px minmax(0,1fr)}.lv-bugun{grid-column:1/-1;grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
- #lv-sec{right:8px;bottom:10px;padding:4px}#lv-sec>span{display:none}
+ 
  .lv-kok{padding-bottom:64px}.lv-hap{gap:8px}
  .lv-bugun-kart{grid-template-columns:64px minmax(0,1fr);gap:14px}.lv-bugun-kart>img{width:64px}.lv-bugun{grid-template-columns:1fr}
  .lv-temalar{grid-template-columns:1fr 1fr;gap:16px}#sayfa-livibu .lv-tad{min-height:72px;font-size:16px}.lv-temalar .lv-ik{width:80px;height:80px}
@@ -2391,9 +2391,10 @@ body,html{font-family:Nunito,sans-serif}
     
     
     
-            </div><!--livibu--><div id="sayfa-livibu" class="sayfa" hidden>
+            </div>
+<!--livibu--><div id="sayfa-livibu" class="sayfa" hidden>
 <div id="lv-kok" class="lv-kok"></div>
-<label class="ky-sec" id="lv-sec"><span>Görünüm</span><select id="lv-rol" aria-label="Livibu görünümü"><option value="ogrenci">Öğrenci (1–4. sınıf)</option><option value="anaokulu">Anaokulu (5 yaş)</option><option value="ogretmen">Öğretmen</option><option value="veli">Veli</option><option value="okul">Okul yönetimi</option><option value="merkez">Livibu merkez</option></select></label>
+<label class="ky-sec" id="lv-sec"><span>Görünüm</span><select id="lv-rol" aria-label="Livibu görünümü"><option value="ogrenci">🎒 Öğrenci (1–4. sınıf)</option><option value="anaokulu">🧸 Anaokulu (5 yaş)</option><option value="ogretmen">👩‍🏫 Öğretmen</option><option value="veli">👪 Veli</option><option value="okul">🏫 Okul yönetimi</option><option value="merkez">🏛️ Livibu merkez</option></select></label>
 <div id="lv-pencere" class="lv-pencere" hidden></div>
 <div id="lv-toast" class="lv-toast" role="status" aria-live="polite" hidden></div>
 <div id="lv-ip" class="lv-ip" hidden></div>
@@ -2781,7 +2782,7 @@ body,html{font-family:Nunito,sans-serif}
 .kp-zen-cerceve{width:100%;height:100%;border:0;display:block}
 .kp-zen:has(.kp-zen-cerceve){max-width:1000px}
 .kp-video:has(.kp-zen-cerceve[src*="blok.html"]){aspect-ratio:2/1}
-.kp-rehber-ac{position:fixed;right:20px;bottom:20px;z-index:100000;border:0;border-radius:999px;background:#6c5ce7;color:#fff;font-weight:800;font-size:14px;padding:11px 18px;box-shadow:0 6px 18px rgba(40,30,120,.35);cursor:pointer}
+.kp-rehber-ac{position:fixed;left:12px;bottom:8px;z-index:100000;border:0;border-radius:999px;background:#6c5ce7;color:#fff;font-weight:800;font-size:14px;padding:11px 18px;box-shadow:0 6px 18px rgba(40,30,120,.35);cursor:pointer}
 .kp-rehber-ac:hover{background:#5a4bd6}
 .kp-rehber-perde{position:fixed;inset:0;z-index:100001;background:rgba(17,24,39,.45)}
 .kp .kp-rehber{position:fixed;z-index:100002;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;margin:0;box-shadow:0 20px 50px rgba(17,24,39,.35);border-style:solid}
@@ -3094,7 +3095,7 @@ button.ko-h{cursor:pointer;min-width:64px}button.ko-h:hover,.ko-h.ko-secili{box-
 
 /* 15) Okul yönetimi paneli + görünüm seçici (22.12.2026) */
 .kp-rol,.kv-rol{display:none!important}
-.ky-sec{position:fixed;right:20px;bottom:72px;z-index:100000;display:flex;align-items:center;gap:8px;background:#e50069;color:#fff;border-radius:999px;padding:4px 6px 4px 16px;font:800 14px Nunito,sans-serif;box-shadow:0 4px 14px #0000002e;margin:0}
+.ky-sec{position:fixed;left:12px;bottom:8px;z-index:100000;display:flex;align-items:center;gap:8px;background:#e50069;color:#fff;border-radius:999px;padding:4px 6px 4px 16px;font:800 14px Nunito,sans-serif;box-shadow:0 4px 14px #0000002e;margin:0}
 .ky-sec select{font:800 14px Nunito,sans-serif;color:#111827;background:#fff;border:0;border-radius:999px;padding:6px 10px;min-height:34px;cursor:pointer}
 .ky-sec select:focus-visible{outline:3px solid #6c5ce7;outline-offset:2px}
 .ky-filtre{display:flex;gap:12px;flex-wrap:wrap}.ky-filtre label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;margin:0}
@@ -3112,6 +3113,14 @@ button.ko-h{cursor:pointer;min-width:64px}button.ko-h:hover,.ko-h.ko-secili{box-
 .ky-grafik i{display:block;width:100%;max-width:48px;background:#b6dfe2;border-radius:6px 6px 0 0}
 .ky-grafik .ref i{background:#6cc5cb}.ky-grafik .son i{background:#03858c}
 .ky-grafik small{color:#5b6472;font-weight:700;padding-bottom:4px}
+/* 26.12.2026: kullanıcı değişimi üst menüde (telefonda yuvarlak simge), Akış rehberi sol altta */
+body:has(#sidebar) .ky-sec>span{display:none}
+body:has(#sidebar) .ky-sec{position:fixed;left:auto;bottom:auto;top:5px;right:calc(max(0px,(100vw - 1408px)/2) + 288px);width:auto;z-index:31;padding:0;background:none;box-shadow:none}body:has(#sidebar) .ky-sec select{width:200px;min-width:0;height:38px;min-height:0;border:0;border-radius:12px;background-color:#fff;color:#111827;font:800 14px Nunito,sans-serif;padding:0 10px;cursor:pointer}@media(max-width:991px){body:has(#sidebar) .ky-sec{right:278px;top:7px}body:has(#sidebar) .ky-sec select{-webkit-appearance:none;appearance:none;background-image:none;width:34px;height:34px;padding:0 0 0 8px;border-radius:50%;font-size:15px;text-overflow:clip}}@media(max-width:767px){body:has(#sidebar) .ky-sec{right:172px}}@media(max-width:639px){body:has(#sidebar) .ky-sec{right:158px}}
+#sidebar-contents{padding-bottom:60px}
+@media(max-width:991px){
+ .kp-rehber-ac{left:8px;width:42px;height:42px;padding:0;overflow:hidden;white-space:nowrap;text-indent:11px;letter-spacing:24px}
+ #sayfa-kitaplar{padding-bottom:64px}
+}
 
 /* 16) İçerik yönetimi (22.12.2026) */
 .ci-filtre{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ci-filtre input{flex:1 1 220px;max-width:340px}
@@ -3286,7 +3295,7 @@ button.ko-h{cursor:pointer;min-width:64px}button.ko-h:hover,.ko-h.ko-secili{box-
       <button type="button" data-tasarim="B">B · Okuma adaları</button>
     </div>
     <div class="kp-rehber-alt">
-      <label class="kp-sec"><input type="checkbox" id="kp-ipucu" checked> Doğru cevapları göster</label>
+      <label class="kp-sec"><input type="checkbox" id="kp-ipucu"> Doğru cevapları göster</label>
       <label class="kp-sec"><input type="checkbox" id="kp-hata-sim"> Kayıt hatası simüle et</label>
       <button type="button" class="kp-link" id="kp-yeni-ogr">Yeni öğrenci (hiç kitap okumamış)</button>
       <button type="button" class="kp-link" id="kp-sifirla">Demoyu sıfırla</button>
@@ -3824,7 +3833,7 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
 /* Derslig Kitaplar — öğrenci akışı prototipi (TASLAK). Demo durum bellekte tutulur; gerçek kayıt yok. */
 (function () {
   "use strict";
-  var IPUCU = true;                    /* prototip: dogru cevaplari goster */
+  var IPUCU = false;                   /* dogru cevaplar gizli; Akis rehberinden acilir (26.12.2026) */
   var ESIK = 0.7;                       /* DEC-02 açık: Okundu eşiği */
   var BOLUM_ESIK = 2;                   /* DEC-05 açık: 3 sorudan en az 2 doğru */
   var TIP = {
@@ -7222,7 +7231,8 @@ window.AN_SES = {
   window.addEventListener("hashchange", goster);
   goster();
 })();
-</script><!--livibu--><script>
+</script>
+<!--livibu--><script>
 window.LV_SES={"Merhaba! Ben Livi. Bir oda seç!": "23681f57f776", "Aferin!": "be21cccf909f", "Harika!": "4902796859c9", "Bir daha düşün.": "372e15a55bd8", "Bir daha deneyelim.": "f15e198e009e", "Bundan önce bir şey daha var.": "3665f381931b", "Şimdi sıra gerçek hayatta! Bunu bir büyüğünle dene.": "569bf2d3f902", "Yaşasın! Bitirdin.": "3ac23cf3fb9d", "Limonata için bu gerekmiyor. Başka ne lazım?": "6ff2da15c9e3", "Burası mutfak. Evdeki işleri birlikte yapıyoruz.": "06beaa3d06e6", "Burası banyo. Kendimize iyi bakmayı öğreniyoruz.": "4f0f4944ea41", "Burası oturma odası. Birbirimizi dinliyor ve konuşuyoruz.": "a354175827a7", "Burası bahçe. Doğaya birlikte bakıyoruz.": "e9385b71031d", "Burası atölye. Aklımızdaki fikri burada yapıyoruz.": "88a15e8b8aae", "Akşam yemeği hazır! Sofrayı birlikte kuralım.": "37be72795dce", "Sofra hazır! Eline sağlık.": "44e0e666ac3d", "Tabağı ortaya koy.": "5095ac771135", "Çatal tabağın soluna gelir.": "5a7fac6abc65", "Kaşık tabağın sağına gelir.": "a939b7af0bb3", "Bardak kaşığın üstüne gelir.": "91e51ddc3924", "Peçete çatalın soluna gelir.": "7f37502332e4", "Ekmeği herkesin uzanabileceği yere, tabağın üstüne koy.": "45543692208d", "Ellerimizi nasıl yıkarız? Resimlere sırayla dokun!": "6b22c4f34788", "Ellerin tertemiz! Sırayı doğru buldun.": "5e7792ada79e", "Islat.": "a5b85fe86023", "Sabunla.": "37830c4d04f6", "Durula.": "cdd73a9fce06", "Kurula.": "a7c926eeb420", "Teneffüs oldu. Can bankta tek başına oturuyor. Sen ne yaparsın?": "5cc09ec7210e", "Artık hep birlikte oynuyorsunuz!": "6a0ee6c5acd4", "Yanına gidip “İyi misin?” diye sorarım.": "7fabbcb055bc", "Can gülümsedi. Fark edilmek ona iyi geldi.": "e5caa6e56751", "Oyunuma devam ederim.": "069f1e74cb74", "Can hâlâ yalnız. Onun yerinde olsan ne isterdin?": "447f5c66a7d7", "Öğretmenime haber veririm.": "23dfba0fcd82", "Yardım istemek de iyi bir yol. Öğretmenin seni Can’ın yanına götürdü.": "39cddcb192ad", "Can, “Oyuna nasıl katılacağımı bilmiyorum” dedi. Ona ne söylersin?": "881157ccd227", "“Gel, birlikte soralım!”": "0d8e0152941d", "Birlikte sormak ona cesaret verdi.": "a587bb304878", "“Sen sor, ben karışmam.”": "378eafa21e95", "Can yine çekindi. Ona nasıl yardım edebilirsin?": "7e1d4006df21", "“Önce ikimiz oynayalım mı?”": "419b6aa80208", "Küçük bir adımla başlamak iyi fikir.": "90904a45a6fb", "Bu atıklar çöp değil! Her birini doğru kutuya koyalım.": "06978441155c", "Bahçe tertemiz! Hepsi doğru kutuda.": "d91e90d4c4f4", "Gazete hangi kutuya gider?": "c0495b19965c", "Plastik şişe hangi kutuya gider?": "7121ac8d98ba", "Cam kavanoz hangi kutuya gider?": "3fe5b5828b18", "Muz kabuğu hangi kutuya gider?": "90d3c4b4fa9e", "Karton kutu hangi kutuya gider?": "4e9c2c035b26", "Yoğurt kabı hangi kutuya gider?": "d63e2d4c01f1", "Elma koçanı hangi kutuya gider?": "29e8ca6962a3", "Limonata satacağız! 20 altının var. Önce gerekenleri al.": "ec68981d53d2", "Tezgâh hazır! Bütçeni iyi planladın.": "1fa881f10af7", "Limonata yapacağız! Hangileri gerekiyor?": "39078382d81b", "Limon.": "33d42c7a5c69", "Balon.": "ee38b367c7ca", "Su.": "5ab44440b417", "Şeker.": "73e940292aa2", "Taç.": "c493e6cf8203", "Bardak.": "1b042d502731", "Tabela.": "920f2b591d31"};
 </script>
 <script>
