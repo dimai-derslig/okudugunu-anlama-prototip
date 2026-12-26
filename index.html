@@ -6216,7 +6216,7 @@ window.HOROZ={"sayfalar": ["data:image/webp;base64,UklGRhZpAABXRUJQVlA4IAppAAAQy
     var m = uret(metin), n = m.length, d = ""; m.forEach(function (s, y) { s.forEach(function (k, x) { if (k) d += "M" + (x + 4) + " " + (y + 4) + "h1v1h-1z"; }); });
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 8) + " " + (n + 8) + '" shape-rendering="crispEdges" role="img" aria-label="QR kod"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
   }
-  var CANLI = "https://dimai-derslig.github.io/okudugunu-anlama-prototip/";
+  var CANLI = "https://dimai-derslig.github.io/minibu/";
   function yerel() { return !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); }
   function adres(id) { return (yerel() ? CANLI : location.origin + location.pathname) + "?kitap=" + encodeURIComponent(id); }
   window.QR = {uret: uret, svg: svg, adres: adres, yerel: yerel};
